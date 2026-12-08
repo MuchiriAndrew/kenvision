@@ -1,0 +1,17 @@
+{
+  "homeHero": "workshop",
+  "securityFeature": "security",
+  "automotiveCourse": "automotive",
+  "powerCourse": "power",
+  "ictCourse": "ict",
+  "professionalCourse": "classroom",
+  "corporateHero": "classroom",
+  "dedicatedTraining": "classroom",
+  "aboutHero": "workshop",
+  "talentCentreIllustration": "classroom",
+  "contactPanel": "classroom",
+  "loginPanel": "social",
+  "verifyPanel": "social",
+  "applyPanel": "social",
+  "socialCard": "social"
+}

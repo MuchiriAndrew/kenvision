@@ -1,0 +1,20 @@
+FROM node:26-bookworm-slim AS builder
+WORKDIR /app
+RUN npm install -g pnpm@10.34.7
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
+COPY app ./app
+COPY server ./server
+COPY public ./public
+COPY nuxt.config.ts tsconfig.json ./
+ARG SITE_URL=https://kenvision.mkbuilds.live
+ARG CMS_URL=https://kenvision-cms.mkbuilds.live
+ENV NUXT_PUBLIC_SITE_URL=${SITE_URL} NUXT_PUBLIC_PAYLOAD_URL=${CMS_URL} NODE_OPTIONS=--max-old-space-size=1536
+RUN pnpm build
+FROM node:26-bookworm-slim
+WORKDIR /app
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000
+COPY --from=builder --chown=node:node /app/.output ./.output
+USER node
+EXPOSE 3000
+CMD ["node", ".output/server/index.mjs"]

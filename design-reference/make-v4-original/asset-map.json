@@ -1,0 +1,151 @@
+[
+  {
+    "file": "about-workshop.jpg",
+    "bytes": 187725,
+    "sha256": "a37730b28731ab975c1ae58248409f853a7e94fe6889aaee0af3be8399174aa2",
+    "usedBy": [
+      "About.html",
+      "Portal-Dashboard.html"
+    ]
+  },
+  {
+    "file": "disc-security.jpg",
+    "bytes": 118465,
+    "sha256": "9c0c6c7364f8171192e8bef717ac7a9751df25f36be622ef39c60078dcf48007",
+    "usedBy": [
+      "Admin-Dashboard-Staff.html",
+      "Admin-Dashboard.html",
+      "Portal-Dashboard.html",
+      "index.html"
+    ]
+  },
+  {
+    "file": "hdr-intake-ecu.jpg",
+    "bytes": 145752,
+    "sha256": "a4e70a0e16401cae5865db683454ab1ae4e2d7af3cab9c66c56e96bc3a8db2d1",
+    "usedBy": [
+      "Admin-Dashboard-Staff.html",
+      "Admin-Dashboard.html",
+      "Intake.html",
+      "Portal-Dashboard.html"
+    ]
+  },
+  {
+    "file": "hdr-schedule.jpg",
+    "bytes": 174569,
+    "sha256": "b31a0e77e7a16d352bcb87d6698672e77290c63f09ed4559ba76e2daa8db3491",
+    "usedBy": [
+      "Schedule.html"
+    ]
+  },
+  {
+    "file": "hero-cctv.mp4",
+    "bytes": 2233455,
+    "sha256": "69d2d11fda4c790c44e78f683de35cebeb24646943363cc85b761bf98a0cc06a",
+    "usedBy": [
+      "index.html"
+    ]
+  },
+  {
+    "file": "hero-poster.jpg",
+    "bytes": 93757,
+    "sha256": "4f9cd015ab9282da6c0877e51727a0184b4ac3b95431520d8e17135b7181acf4",
+    "usedBy": [
+      "index.html"
+    ]
+  },
+  {
+    "file": "logo-white.png",
+    "bytes": 49407,
+    "sha256": "880b640a07ac46fe7c3bed4059a4be3cc0727228160d7c347b7a9dd03738b4e6",
+    "usedBy": [
+      "About.html",
+      "Admin-Cash.html",
+      "Apply.html",
+      "Confirmation.html",
+      "Contact.html",
+      "Corporate.html",
+      "Intake.html",
+      "Login.html",
+      "Payment.html",
+      "Policies.html",
+      "Schedule.html",
+      "Services.html",
+      "Verify.html",
+      "index.html"
+    ]
+  },
+  {
+    "file": "logo.png",
+    "bytes": 48662,
+    "sha256": "de718f2bda9d47bf1ae338551657849ba644fd7d6cb461d9f5cc61831b115b75",
+    "usedBy": [
+      "About.html",
+      "Admin-Cash.html",
+      "Admin-Certificates.html",
+      "Admin-Dashboard-Staff.html",
+      "Admin-Dashboard.html",
+      "Admin-Intake.html",
+      "Admin-Payments.html",
+      "Admin-Schedule.html",
+      "Admin-Staff.html",
+      "Admin-Students.html",
+      "Apply.html",
+      "Confirmation.html",
+      "Contact.html",
+      "Corporate.html",
+      "Intake.html",
+      "Login.html",
+      "Payment.html",
+      "Policies.html",
+      "Portal-Book-Expired.html",
+      "Portal-Book.html",
+      "Portal-Certificates.html",
+      "Portal-Classes.html",
+      "Portal-Dashboard.html",
+      "Portal-Payments.html",
+      "Portal-Resources.html",
+      "Schedule.html",
+      "Services.html",
+      "Verify.html",
+      "index.html"
+    ]
+  },
+  {
+    "file": "svc-control-room.jpg",
+    "bytes": 124396,
+    "sha256": "94044fb817625b8d69e176b0bef03eed79bda5344cb930f9bb44624f478ad908",
+    "usedBy": [
+      "Admin-Dashboard-Staff.html",
+      "Admin-Dashboard.html",
+      "Portal-Dashboard.html",
+      "Services.html"
+    ]
+  },
+  {
+    "file": "svc-electric-fence.jpg",
+    "bytes": 239398,
+    "sha256": "03d1c6143bae122dcaa117abbd018f57dfe52f010aafe2bfd47f60841a3b7569",
+    "usedBy": [
+      "Admin-Dashboard-Staff.html",
+      "Admin-Dashboard.html",
+      "Services.html"
+    ]
+  },
+  {
+    "file": "svc-hero-cctv-exterior.jpg",
+    "bytes": 163930,
+    "sha256": "9d7d18af3ab9e0a1b40ee635e54cab8b5aa423f1b4e946a1d08108c512fc8b65",
+    "usedBy": [
+      "Services.html"
+    ]
+  },
+  {
+    "file": "svc-intruder-alarm.jpg",
+    "bytes": 90637,
+    "sha256": "fb37c8eae0d2a31efe5f5358a1ab746d964c57e242edcaa165a609a555ca61cd",
+    "usedBy": [
+      "Services.html"
+    ]
+  }
+]

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intake: Practical ECU Programming &amp; Remapping</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F3C9A}a:hover{color:#222C78}
+.h{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-0.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none;box-sizing:border-box}
+.btn-p{background:#2F3C9A;color:#fff}.btn-p:hover{background:#222C78;color:#fff}
+.btn-o{border:1.5px solid #2F3C9A;color:#2F3C9A;background:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.card{background:#fff;border:1px solid #E3E5EF;border-radius:10px;padding:32px}
+.ph{color:#5F6582;font-style:italic}
+@media (max-width:900px){.navlinks{display:none}}
+</style>
+
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<template id="dc-template">
+
+<div style="font-family:Inter,sans-serif;color:#12163A;background:#F5F6FA">
+<header class="kv-header"><div class="kv-wrap kv-header-row">
+<a href="index.html" aria-label="Kenvision Techniks home"><img src="assets/logo.png" alt="KenVision – Train. Equip. Perfect" style="height:52px;width:auto;display:block"></a>
+<nav class="kv-nav" aria-label="Main"><a href="Schedule.html" aria-current="page">Training schedule</a><a href="Corporate.html">Corporate training</a><a href="Services.html">Services</a><a href="About.html">About</a><a href="Contact.html">Contact</a></nav>
+<div class="kv-actions"><a class="kv-btn kv-btn-o" href="Login.html">Student login</a><a class="kv-btn kv-btn-p" href="Schedule.html">Apply now</a>
+<button type="button" class="kv-menu-btn" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12163A" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div>
+</div></header>
+
+<section style="background:linear-gradient(90deg,rgba(18,22,58,.94) 0%,rgba(18,22,58,.82) 45%,rgba(18,22,58,.45) 100%),url(assets/hdr-intake-ecu.jpg) center/cover no-repeat #12163A;color:#FFFFFF;padding:40px 0 56px">
+<div class="wrap">
+<nav aria-label="Breadcrumb" style="font-size:14px;color:rgba(255,255,255,.7)"><a href="Schedule.html" style="color:rgba(255,255,255,.85)">Training schedule</a> / Automotive Technology</nav>
+<div style="display:flex;gap:10px;margin-top:24px;flex-wrap:wrap">
+<span style="background:rgba(255,255,255,.12);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600">Automotive Technology</span>
+<span style="background:rgba(255,255,255,.12);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600">Intake AWEPR/06</span>
+<span style="background:#E3262E;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600">Run with Beam Auto</span>
+</div>
+<h1 class="h" style="margin:18px 0 0;font-size:54px;max-width:860px;line-height:1.05">Practical ECU Programming &amp; Remapping Skills</h1>
+<div style="display:flex;flex-wrap:wrap;gap:40px;margin-top:32px">
+<sc-for list="{{facts}}" as="f" hint-placeholder-count="5"><div><div style="font-size:13px;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:.08em;font-weight:600">{{f.k}}</div><div style="font-size:18px;font-weight:600;margin-top:6px">{{f.v}}</div></div></sc-for>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:40px;padding-bottom:96px;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div class="card">
+<h2 class="h" style="margin:0 0 14px;font-size:28px">About this course</h2>
+<p style="margin:0;line-height:1.7;font-size:17px;color:#3B4160">A five-day, hands-on master class in reading, programming and remapping engine control units, taught on real vehicles and bench equipment with Kenvision's automotive partner, Beam Auto.</p>
+<p class="ph" style="margin:16px 0 0;line-height:1.7">[Ken to add: who the course is for, entry requirements and the tools trainees use.]</p>
+</div>
+<div class="card">
+<h2 class="h" style="margin:0 0 20px;font-size:28px">Day by day</h2>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="5">
+<div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid #E3E5EF">
+<div><div style="font-weight:700">{{d.n}}</div><div style="color:#5F6582;font-size:14px">{{d.date}}</div></div>
+<div class="ph">[Topic for {{d.n}}]</div>
+</div>
+</sc-for>
+</div>
+</div>
+<div class="card">
+<h2 class="h" style="margin:0 0 20px;font-size:28px">What's included</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+<sc-for list="{{incl}}" as="x" hint-placeholder-count="4">
+<div style="display:flex;gap:12px;align-items:flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F3C9A" stroke-width="2.2" aria-hidden="true" style="flex:none"><path d="M5 12l5 5 9-10"></path></svg><div><div style="font-weight:600">{{x.t}}</div><div style="color:#5F6582;font-size:14px;margin-top:4px;line-height:1.5">{{x.d}}</div></div></div>
+</sc-for>
+</div>
+</div>
+<div class="card">
+<h2 class="h" style="margin:0 0 16px;font-size:28px">Booking policies</h2>
+<ul style="margin:0;padding-left:20px;line-height:1.8;color:#3B4160">
+<li>Register at least 5 days before the start date. Your place is confirmed by email.</li>
+<li>Cancel more than 10 working days before: refund less a 20% admin fee.</li>
+<li>Cancel 10 working days or less before: no refund.</li>
+<li>You can send a colleague in your place with 3 days' notice.</li>
+<li>If Kenvision cancels for low enrolment, you get a full refund.</li>
+</ul>
+</div>
+</div>
+
+<aside style="flex:1 1 340px;display:flex;flex-direction:column;gap:20px">
+<div class="card" style="box-shadow:0 16px 40px rgba(18,22,58,.08)">
+<div style="color:#5F6582;font-size:14px;font-weight:600">Course fee</div>
+<div class="h" style="font-size:44px;font-weight:700;margin-top:4px">USD 600</div>
+<div class="ph" style="font-size:14px;margin-top:4px">[KES price to confirm with Ken]</div>
+<div style="display:flex;flex-direction:column;gap:12px;margin:24px 0;padding:20px 0;border-top:1px solid #E3E5EF;border-bottom:1px solid #E3E5EF;font-size:15px">
+<div style="display:flex;justify-content:space-between"><span style="color:#5F6582">Dates</span><strong>16–20 Nov 2026</strong></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#5F6582">Class size</span><strong>5 trainees</strong></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#5F6582">Register by</span><strong>11 Nov 2026</strong></div>
+</div>
+<a class="btn btn-p" href="Apply.html" style="width:100%">Apply and pay</a>
+<a class="btn btn-o" href="Corporate.html" style="width:100%;margin-top:10px">Book for a team</a>
+</div>
+<div class="card">
+<div style="font-weight:700;margin-bottom:8px">Other dates for this course</div>
+<sc-for list="{{other}}" as="o" hint-placeholder-count="3">
+<a href="Intake.html" style="display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #E3E5EF;text-decoration:none;color:#12163A"><span>{{o.d}}</span><span style="color:#2F3C9A;font-weight:600">{{o.code}}</span></a>
+</sc-for>
+</div>
+</aside>
+</section>
+<footer class="kv-footer" style="background:#12163A;color:rgba(255,255,255,.75);padding:72px 0 32px;font-family:Inter,sans-serif">
+<div class="kv-wrap">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<a href="index.html" aria-label="Kenvision Techniks home" style="align-self:flex-start"><img src="assets/logo-white.png" alt="KenVision – Train. Equip. Perfect" style="height:60px;width:auto;display:block"></a>
+<p style="margin:0;line-height:1.6;font-size:14px">Q7–Q9 Feliz Building, Kahawa Sukari Avenue, Nairobi</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:15px"><div style="color:#FFFFFF;font-weight:600">Training</div><a href="Schedule.html">Training schedule</a><a href="Corporate.html">Corporate training</a><a href="Verify.html">Verify a certificate</a><a href="Login.html">Student login</a></div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:15px"><div style="color:#FFFFFF;font-weight:600">Company</div><a href="Services.html">Services</a><a href="About.html">About</a><a href="Policies.html">Terms, policies &amp; FAQ</a><a href="Contact.html">Contact us</a></div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:15px"><div style="color:#FFFFFF;font-weight:600">Contact</div><span>+254 725 579 251 (general)</span><span>+254 731 983 371 (training)</span><span>info@kenvisiontechniks.com</span><span>ken_trainers@kenvisiontechniks.com</span></div>
+</div>
+<div style="border-top:1px solid rgba(255,255,255,.12);margin-top:56px;padding-top:24px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px"><span>© 2026 Kenvision Techniks Ltd · Reg. No. C.140996</span><span>@Ken_Trainers</span></div>
+</div>
+</footer>
+</div>
+</template>
+<div id="dc-root"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      facts: [
+        { k: 'Dates', v: 'Mon 16 – Fri 20 Nov 2026' },
+        { k: 'Hours', v: '09:00 – 16:30 EAT' },
+        { k: 'Duration', v: '5 days' },
+        { k: 'Venue', v: 'Beam Auto & Talent Centre, Nairobi' },
+        { k: 'Class size', v: '5 trainees' }
+      ],
+      days: [
+        { n: 'Day 1', date: 'Mon 16 Nov' }, { n: 'Day 2', date: 'Tue 17 Nov' }, { n: 'Day 3', date: 'Wed 18 Nov' },
+        { n: 'Day 4', date: 'Thu 19 Nov' }, { n: 'Day 5', date: 'Fri 20 Nov' }
+      ],
+      incl: [
+        { t: 'Student portal access', d: 'Class times, venue map, trainer contact and announcements.' },
+        { t: 'Course materials', d: 'Notes and files to download from the portal.' },
+        { t: 'Digital certificate', d: 'Download it from the portal as soon as you finish.' },
+        { t: 'Printed certificate', d: 'Collect it from the Talent Centre once ready.' }
+      ],
+      other: [
+        { d: '30 Nov – 4 Dec 2026', code: 'AWEPR/07' },
+        { d: '4 – 8 Jan 2027', code: 'AWEPR/01' },
+        { d: '15 – 19 Feb 2027', code: 'AWEPR/08' }
+      ]
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+<script src="site.js"></script>
+<script src="screens.js"></script>
+</body>
+</html>

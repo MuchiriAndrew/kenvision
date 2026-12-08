@@ -1,0 +1,35 @@
+{
+  "home": {
+    "url": "http://localhost:3000/",
+    "measuredAt": "2026-12-03T07:52:45.885Z",
+    "categories": {
+      "performance": 93,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    }
+  },
+  "schedule": {
+    "url": "http://localhost:3000/schedule",
+    "measuredAt": "2026-12-03T07:52:58.374Z",
+    "categories": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    }
+  },
+  "intake": {
+    "url": "http://localhost:3000/schedule/awepr-01",
+    "measuredAt": "2026-12-03T07:53:10.316Z",
+    "categories": {
+      "performance": 98,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "agentic-browsing": 100
+    }
+  }
+}

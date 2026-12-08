@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training schedule 2026/27</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F3C9A}a:hover{color:#222C78}
+.h{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-0.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none;box-sizing:border-box}
+.btn-p{background:#2F3C9A;color:#fff}.btn-p:hover{background:#222C78;color:#fff}
+.btn-o{border:1.5px solid #2F3C9A;color:#2F3C9A;background:#fff}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;font:500 15px Inter,sans-serif;cursor:pointer}
+.irow{display:grid;grid-template-columns:110px minmax(0,1fr) 190px 110px 150px 110px;gap:20px;align-items:center;padding:22px 24px;background:#fff;border:1px solid #E3E5EF;border-radius:10px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#3B4160}
+.field select,.field input{height:44px;border:1px solid #CDD1E0;border-radius:6px;padding:0 12px;font:15px Inter,sans-serif;color:#12163A;background:#fff;min-width:200px}
+@media (max-width:900px){.irow{grid-template-columns:1fr 1fr}.navlinks{display:none}}
+</style>
+
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<template id="dc-template">
+
+<div style="font-family:Inter,sans-serif;color:#12163A;background:#F5F6FA;min-height:100%">
+<header class="kv-header"><div class="kv-wrap kv-header-row">
+<a href="index.html" aria-label="Kenvision Techniks home"><img src="assets/logo.png" alt="KenVision – Train. Equip. Perfect" style="height:52px;width:auto;display:block"></a>
+<nav class="kv-nav" aria-label="Main"><a href="Schedule.html" aria-current="page">Training schedule</a><a href="Corporate.html">Corporate training</a><a href="Services.html">Services</a><a href="About.html">About</a><a href="Contact.html">Contact</a></nav>
+<div class="kv-actions"><a class="kv-btn kv-btn-o" href="Login.html">Student login</a><a class="kv-btn kv-btn-p" href="Schedule.html">Apply now</a>
+<button type="button" class="kv-menu-btn" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12163A" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div>
+</div></header>
+
+<section style="background:linear-gradient(90deg,rgba(18,22,58,.94) 0%,rgba(18,22,58,.82) 45%,rgba(18,22,58,.45) 100%),url(assets/hdr-schedule.jpg) center/cover no-repeat #12163A;color:#FFFFFF;padding:88px 0 80px">
+<div class="wrap">
+<div style="font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#FF6B70">Kenvision Techniks Talent Centre</div>
+<h1 class="h" style="margin:12px 0 12px;font-size:56px">Training schedule 2026/27</h1>
+<p style="margin:0;color:rgba(255,255,255,.8);font-size:18px;max-width:720px;line-height:1.6">Every intake with its dates, venue, fee and class size. Classes run 09:00 to 16:30 (EAT). Register at least 5 days before the start date.</p>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:32px;padding-bottom:96px">
+<div style="background:#FFFFFF;border:1px solid #E3E5EF;border-radius:10px;padding:20px 24px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-wrap:wrap;gap:10px" role="group" aria-label="Filter by discipline">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6">
+<sc-if value="{{c.on}}" hint-placeholder-val="{{ false }}"><button type="button" class="chip" onClick="{{c.pick}}" aria-pressed="true" style="background:#2F3C9A;color:#FFFFFF;border:1.5px solid #2F3C9A">{{c.label}}</button></sc-if><sc-if value="{{c.off}}" hint-placeholder-val="{{ true }}"><button type="button" class="chip" onClick="{{c.pick}}" aria-pressed="false" style="background:#FFFFFF;color:#12163A;border:1.5px solid #CDD1E0">{{c.label}}</button></sc-if>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end">
+<label class="field">Month<select><option>All months</option><option>November 2026</option><option>December 2026</option><option>January 2027</option></select></label>
+<label class="field">Search<input type="search" placeholder="e.g. CCTV, ECU, generator"></label>
+<label class="field">Currency<select><option>Show KES and USD</option><option>KES</option><option>USD</option></select></label>
+<div style="margin-left:auto;color:#5F6582;font-size:15px;padding-bottom:12px">Showing <strong style="color:#12163A">{{count}}</strong> intakes</div>
+</div>
+</div>
+
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<div style="margin-top:40px">
+<h2 class="h" style="margin:0 0 16px;font-size:28px">{{g.month}}</h2>
+<div style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{g.items}}" as="i" hint-placeholder-count="4">
+<div class="irow">
+<div style="display:flex;flex-direction:column"><span class="h" style="font-size:22px;font-weight:700;color:#2F3C9A">{{i.dates}}</span><span style="color:#5F6582;font-size:14px">{{i.days}}</span></div>
+<div><div style="font-weight:600;font-size:17px">{{i.course}}</div><div style="color:#5F6582;font-size:14px;margin-top:4px">{{i.cat}} · {{i.code}}</div></div>
+<div style="font-size:14px;color:#3B4160;display:flex;gap:8px;align-items:flex-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F6582" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><span>{{i.venue}}</span></div>
+<div style="font-size:14px;color:#3B4160">Class of {{i.seats}}</div>
+<div><div style="font-weight:700;font-size:17px">{{i.fee}}</div><sc-if value="{{i.was}}" hint-placeholder-val="{{ false }}"><div style="color:#5F6582;font-size:13px;text-decoration:line-through">{{i.was}}</div></sc-if></div>
+<a class="btn btn-p" href="Intake.html">Apply</a>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+
+<nav aria-label="Pages" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px">
+<span style="color:#5F6582;font-size:15px">Showing {{from}}–{{to}} of {{count}} intakes</span>
+<div style="display:flex;gap:6px;align-items:center">
+<button type="button" class="chip" onClick="{{prev}}" disabled="{{atFirst}}" aria-label="Previous page" style="background:#FFFFFF;color:#12163A;border:1.5px solid #CDD1E0;border-radius:6px">← Prev</button>
+<sc-for list="{{pages}}" as="p" hint-placeholder-count="4">
+<sc-if value="{{p.on}}" hint-placeholder-val="{{ false }}"><button type="button" class="chip" aria-current="page" style="background:#2F3C9A;color:#FFFFFF;border:1.5px solid #2F3C9A;border-radius:6px;min-width:44px;padding:0">{{p.n}}</button></sc-if>
+<sc-if value="{{p.off}}" hint-placeholder-val="{{ true }}"><button type="button" class="chip" onClick="{{p.go}}" aria-label="Page {{p.n}}" style="background:#FFFFFF;color:#12163A;border:1.5px solid #CDD1E0;border-radius:6px;min-width:44px;padding:0">{{p.n}}</button></sc-if>
+</sc-for>
+<button type="button" class="chip" onClick="{{next}}" disabled="{{atLast}}" aria-label="Next page" style="background:#FFFFFF;color:#12163A;border:1.5px solid #CDD1E0;border-radius:6px">Next →</button>
+</div>
+</nav>
+
+<div style="margin-top:48px;background:#FFFFFF;border:1px solid #E3E5EF;border-radius:10px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+<div><div style="font-weight:700;font-size:19px">Training a team?</div><div style="color:#3B4160;margin-top:6px">Book several staff onto one intake, or ask for a dedicated session for 5–18 people.</div></div>
+<a class="btn btn-o" href="Corporate.html">Request corporate training</a>
+</div>
+</section>
+<footer class="kv-footer" style="background:#12163A;color:rgba(255,255,255,.75);padding:72px 0 32px;font-family:Inter,sans-serif">
+<div class="kv-wrap">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<a href="index.html" aria-label="Kenvision Techniks home" style="align-self:flex-start"><img src="assets/logo-white.png" alt="KenVision – Train. Equip. Perfect" style="height:60px;width:auto;display:block"></a>
+<p style="margin:0;line-height:1.6;font-size:14px">Q7–Q9 Feliz Building, Kahawa Sukari Avenue, Nairobi</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:15px"><div style="color:#FFFFFF;font-weight:600">Training</div><a href="Schedule.html">Training schedule</a><a href="Corporate.html">Corporate training</a><a href="Verify.html">Verify a certificate</a><a href="Login.html">Student login</a></div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:15px"><div style="color:#FFFFFF;font-weight:600">Company</div><a href="Services.html">Services</a><a href="About.html">About</a><a href="Policies.html">Terms, policies &amp; FAQ</a><a href="Contact.html">Contact us</a></div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:15px"><div style="color:#FFFFFF;font-weight:600">Contact</div><span>+254 725 579 251 (general)</span><span>+254 731 983 371 (training)</span><span>info@kenvisiontechniks.com</span><span>ken_trainers@kenvisiontechniks.com</span></div>
+</div>
+<div style="border-top:1px solid rgba(255,255,255,.12);margin-top:56px;padding-top:24px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px"><span>© 2026 Kenvision Techniks Ltd · Reg. No. C.140996</span><span>@Ken_Trainers</span></div>
+</div>
+</footer>
+</div>
+</template>
+<div id="dc-root"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2500}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { cat: 'All', page: 1 }; }
+  renderVals() {
+    const K = 'Talent Centre, Kahawa Sukari';
+    const S = 'Security Systems', A = 'Automotive', E = 'Electrical & Power', I = 'ICT & Technical', P = 'Professional';
+    const all = [
+      ['November 2026','9–13 Nov','5 days','Biometric Access Control & Time Attendance',S,'BAC-11/26',K,5,'KES 30,000',''],
+      ['November 2026','9–13 Nov','5 days','Fire Detection, Suppression & Alarm Systems',S,'FDSIM/2026/11',K,5,'USD 600',''],
+      ['November 2026','9–20 Nov','10 days','Car Alarm, Immobiliser & GPS Tracker Installation',A,'CAGT/2026/11',K,5,'USD 400',''],
+      ['November 2026','9–20 Nov','10 days','Comprehensive CCTV Design & Installation',S,'CCTVI-26/11',K,5,'KES 40,000',''],
+      ['November 2026','16–20 Nov','5 days','Practical ECU Programming & Remapping',A,'AWEPR/06','Beam Auto & Talent Centre',5,'USD 600',''],
+      ['November 2026','16–20 Nov','5 days','CCTV Control Room Operation & Management',S,'C-RM-26/11',K,5,'KES 28,000','KES 30,000'],
+      ['November 2026','16–20 Nov','5 days','Fibre Optic Installation, Maintenance & Repair',I,'FO/Ins/2026/11',K,10,'KES 40,400',''],
+      ['November 2026','16–27 Nov','10 days','Basic Electricity for the Non-Electrician',E,'BENE/2026/Nov',K,5,'USD 450',''],
+      ['November 2026','16–27 Nov','10 days','Generator Synchronisation & UPS (ComAp InteliGen 4 200)',E,'GENSYNK/2026/03','Dasu Tech, Kamulu',8,'USD 1,300','USD 1,800'],
+      ['November 2026','23–25 Nov','3 days','Intruder & Burglar Alarm Installation',S,'IAL-01/26',K,5,'KES 15,000',''],
+      ['November 2026','23–27 Nov','5 days','Car Key Programming & Duplication',A,'AKP-026/22/11',K,5,'KES 47,500',''],
+      ['November 2026','23–27 Nov','5 days','Hybrid Electric Vehicle Service, Diagnosis & Repair',A,'HEV11','Venue to be confirmed','—','USD 600',''],
+      ['November 2026','23 Nov–4 Dec','10 days','Emergency Power Generator Installation & Repair',E,'GREPM/2026/11',K,5,'USD 1,300',''],
+      ['November 2026','30 Nov–4 Dec','5 days','Practical ECU Programming & Remapping',A,'AWEPR/07','Beam Auto & Talent Centre',5,'USD 600',''],
+      ['November 2026','30 Nov–18 Dec','15 days','Integrated Facility Security Systems + Electric Fence',S,'IFSIM/2026/11',K,5,'USD 550',''],
+      ['December 2026','7–11 Dec','5 days','Biometric Access Control & Time Attendance',S,'BAC-12/26',K,5,'KES 25,000','KES 30,000'],
+      ['December 2026','7–11 Dec','5 days','Executive Public Speaking & Presentation Skills',P,'EPSP/10','Sunstar Hotel, Garden Estate',20,'USD 1,500',''],
+      ['December 2026','7–11 Dec','5 days','Fibre Optic Installation, Maintenance & Repair',I,'FO/Ins/2026/12',K,10,'KES 40,400',''],
+      ['December 2026','7–11 Dec','5 days','Fire Detection, Suppression & Alarm Systems',S,'FDSIM/2026/07',K,5,'USD 600',''],
+      ['December 2026','7–18 Dec','10 days','Generator Synchronisation & UPS (ComAp InteliGen 4 200)',E,'GENSYNK/2026/05',K,8,'USD 1,300','USD 1,800'],
+      ['December 2026','7–18 Dec','10 days','Car Alarm, Immobiliser & GPS Tracker Installation',A,'CAGT/2026/12',K,5,'USD 400',''],
+      ['December 2026','9–11 Dec','3 days','Intruder & Burglar Alarm Installation',S,'IAL-12/26',K,5,'KES 15,000',''],
+      ['December 2026','14–18 Dec','5 days','Premier Electric Fence Construction & Installation',S,'PEF-26/12',K,5,'KES 18,000',''],
+      ['December 2026','14–18 Dec','5 days','CCTV Installation over IP & Basic Networking',S,'CCTVI-26/12',K,5,'KES 20,000',''],
+      ['January 2027','4–8 Jan','5 days','Practical ECU Programming & Remapping',A,'AWEPR/01','Beam Auto & Talent Centre',5,'USD 600',''],
+      ['January 2027','4–8 Jan','5 days','CCTV Control Room Operation & Management',S,'C-RM-27/1',K,5,'KES 30,000',''],
+      ['January 2027','4–8 Jan','5 days','Fibre Optic Installation, Maintenance & Repair',I,'FO/Ins/2027/01',K,10,'KES 40,400',''],
+      ['January 2027','4–8 Jan','5 days','Premier Electric Fence Construction & Installation',S,'PEF-27/01',K,5,'KES 18,000',''],
+      ['January 2027','18–29 Jan','10 days','Emergency Power Generator Installation & Repair',E,'GREPM/2027/8',K,5,'USD 1,300',''],
+      ['January 2027','18–29 Jan','10 days','Car Alarm, Immobiliser & GPS Tracker Installation',A,'CAGT/2027/1',K,5,'USD 400',''],
+      ['January 2027','18–29 Jan','10 days','Auto (Car) Electrical Systems',A,'EAS','Venue to be confirmed','—','USD 950',''],
+      ['January 2027','25–29 Jan','5 days','Practical Car Engine Component Diagnostics',A,'AED-26/8',K,5,'USD 790','']
+    ].map(r => ({ month: r[0], dates: r[1], days: r[2], course: r[3], cat: r[4], code: r[5], venue: r[6], seats: r[7], fee: r[8], was: r[9] }));
+    const cat = this.state.cat;
+    const shown = cat === 'All' ? all : all.filter(i => i.cat === cat);
+    const per = 10, nPages = Math.max(1, Math.ceil(shown.length / per));
+    const pg = Math.min(this.state.page, nPages);
+    const slice = shown.slice((pg - 1) * per, pg * per);
+    const months = [];
+    slice.forEach(i => { let g = months.find(m => m.month === i.month); if (!g) { g = { month: i.month, items: [] }; months.push(g); } g.items.push(i); });
+    const labels = ['All', S, A, E, I, P];
+    return {
+      count: shown.length,
+      from: shown.length ? (pg - 1) * per + 1 : 0, to: Math.min(pg * per, shown.length),
+      atFirst: pg <= 1, atLast: pg >= nPages,
+      prev: () => this.setState({ page: Math.max(1, pg - 1) }), next: () => this.setState({ page: Math.min(nPages, pg + 1) }),
+      pages: Array.from({ length: nPages }, (_, i) => ({ n: i + 1, on: i + 1 === pg, off: i + 1 !== pg, go: () => this.setState({ page: i + 1 }) })),
+      groups: months,
+      cats: labels.map(l => ({
+        label: l === 'All' ? 'All disciplines' : l,
+        on: l === cat,
+        off: l !== cat,
+        pick: () => this.setState({ cat: l, page: 1 })
+      }))
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+<script src="site.js"></script>
+<script src="screens.js"></script>
+</body>
+</html>

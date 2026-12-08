@@ -1,0 +1,83 @@
+[
+  {
+    "slot": "workshop",
+    "file": "workshop.jpg",
+    "alt": "Mechanic working on a vehicle engine in a workshop",
+    "credit": "Matt Jerome Connor",
+    "sourceUrl": "https://www.pexels.com/photo/concentrated-ethnic-repairman-fixing-car-in-workshop-4439588/",
+    "license": "Pexels License \u2014 https://www.pexels.com/license/",
+    "downloadUrl": "https://images.pexels.com/photos/4439588/pexels-photo-4439588.jpeg?auto=compress&cs=tinysrgb&w=2000"
+  },
+  {
+    "slot": "automotive",
+    "file": "automotive.jpg",
+    "alt": "Mechanics working with vehicles in a garage",
+    "credit": "Jose Ricardo Barraza Morachis",
+    "sourceUrl": "https://www.pexels.com/photo/mechanics-working-with-cars-4116231/",
+    "license": "Pexels License \u2014 https://www.pexels.com/license/",
+    "downloadUrl": "https://images.pexels.com/photos/4116231/pexels-photo-4116231.jpeg?auto=compress&cs=tinysrgb&w=2000"
+  },
+  {
+    "slot": "security",
+    "file": "security.jpg",
+    "alt": "Security camera mounted on an exterior wall",
+    "credit": "Sami Aksu",
+    "sourceUrl": "https://www.pexels.com/photo/white-concrete-wall-with-security-camera-11109946/",
+    "license": "Pexels License \u2014 https://www.pexels.com/license/",
+    "downloadUrl": "https://images.pexels.com/photos/11109946/pexels-photo-11109946.jpeg?auto=compress&cs=tinysrgb&w=2000"
+  },
+  {
+    "slot": "power",
+    "file": "power.jpg",
+    "alt": "Solar panels beneath a blue sky",
+    "credit": "Pixabay",
+    "sourceUrl": "https://www.pexels.com/photo/blue-solar-panel-board-356036/",
+    "license": "Pexels License \u2014 https://www.pexels.com/license/",
+    "downloadUrl": "https://images.pexels.com/photos/356036/pexels-photo-356036.jpeg?auto=compress&cs=tinysrgb&w=2000"
+  },
+  {
+    "slot": "classroom",
+    "file": "classroom.jpg",
+    "alt": "Adults learning computer skills with an instructor",
+    "credit": "Kampus Production",
+    "sourceUrl": "https://www.pexels.com/photo/man-conducting-classes-for-elderly-people-learning-to-use-computers-7983586/",
+    "license": "Pexels License \u2014 https://www.pexels.com/license/",
+    "downloadUrl": "https://images.pexels.com/photos/7983586/pexels-photo-7983586.jpeg?auto=compress&cs=tinysrgb&w=2000"
+  },
+  {
+    "slot": "ict",
+    "file": "ict.jpg",
+    "alt": "Instructor assisting a learner at a computer",
+    "credit": "Haidar Azmi",
+    "sourceUrl": "https://www.pexels.com/photo/teacher-assisting-student-in-computer-lab-classroom-32394664/",
+    "license": "Pexels License \u2014 https://www.pexels.com/license/",
+    "downloadUrl": "https://images.pexels.com/photos/32394664/pexels-photo-32394664.jpeg?auto=compress&cs=tinysrgb&w=2000"
+  },
+  {
+    "slot": "social",
+    "file": "social.jpg",
+    "alt": "Kenvision Techniks \u2014 Train. Equip. Perfect.",
+    "credit": "Kenvision composition; photograph by Matt Jerome Connor / Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/concentrated-ethnic-repairman-fixing-car-in-workshop-4439588/",
+    "license": "Pexels License \u2014 https://www.pexels.com/license/",
+    "derivedFrom": "workshop.jpg"
+  },
+  {
+    "slot": "fire",
+    "file": "fire.jpg",
+    "credit": "Joshua Brown",
+    "alt": "Red fire alarm mounted on an exterior wall",
+    "sourceUrl": "https://www.pexels.com/photo/fire-alarm-on-a-wall-12997193/",
+    "license": "Pexels License \u2014 https://www.pexels.com/license/",
+    "downloadUrl": "https://images.pexels.com/photos/12997193/pexels-photo-12997193.jpeg?auto=compress&cs=tinysrgb&w=2000"
+  },
+  {
+    "slot": "electrical",
+    "file": "electrical.jpg",
+    "credit": "Pixabay",
+    "alt": "Electrician working on a circuit breaker panel",
+    "sourceUrl": "https://www.pexels.com/photo/electrician-fixing-an-opened-switchboard-257736/",
+    "license": "Pexels License \u2014 https://www.pexels.com/license/",
+    "downloadUrl": "https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&w=2000"
+  }
+]

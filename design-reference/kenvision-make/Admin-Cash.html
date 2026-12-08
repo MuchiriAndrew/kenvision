@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin – Record cash payment</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F3C9A}a:hover{color:#222C78}
+.h{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-0.02em}
+.kd-bg{min-height:100vh;overflow-x:clip;padding:0;background:#F6F7FB;box-sizing:border-box;font-family:Inter,sans-serif;color:#12163A;
+}
+.kd-shell{width:100%;min-height:100vh;margin:0;background:#F6F7FB;border:0;border-radius:0;box-shadow:none;padding:24px 40px 48px;box-sizing:border-box}
+.kd-top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.kd-pills{display:flex;gap:4px;background:#fff;border-radius:999px;padding:6px;box-shadow:0 1px 2px rgba(18,22,58,.04);overflow-x:auto;max-width:100%}
+.kd-pills>a,.kd-pills>span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;min-height:40px;padding:0 14px;border-radius:999px;font:500 15px Inter,sans-serif;color:#3B4160;text-decoration:none;transition:background .2s ease,color .2s ease}
+.kd-pills a:hover{background:#F1F3F9;color:#12163A}
+.kd-pills a.on{background:#2F3C9A;color:#fff}
+.kd-pills span.soon{color:#8A8FA8}
+.kd-soon{font-size:11px;font-weight:600;background:#F1F3F9;color:#5F6582;border-radius:999px;padding:2px 8px}
+.kd-right{display:flex;align-items:center;gap:12px}
+.kd-icon{width:48px;height:48px;border-radius:50%;background:#fff;border:none;display:inline-flex;align-items:center;justify-content:center;position:relative;cursor:pointer;box-shadow:0 1px 2px rgba(18,22,58,.05);color:#12163A}
+.kd-dot{position:absolute;top:12px;right:13px;width:8px;height:8px;border-radius:50%;background:#E3262E;border:2px solid #fff}
+.kd-user{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:6px 14px 6px 6px;box-shadow:0 1px 2px rgba(18,22,58,.05)}
+.kd-av{width:38px;height:38px;border-radius:50%;background:#2F3C9A;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.kd-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:32px 0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;box-sizing:border-box;border:none;cursor:pointer;white-space:nowrap}
+.btn-p{background:#2F3C9A;color:#fff}.btn-p:hover{background:#222C78;color:#fff}
+.btn-o{background:#fff;color:#12163A;border:1px solid #E3E5EF}.btn-o:hover{background:#F7F8FC}
+.btn-w{background:#fff;color:#12163A}
+.btn-g{background:#1E6B35;color:#fff}
+.btn-r{background:#fff;color:#9B2A22;border:1px solid #F0C9C5}
+.btn-q{background:#fff;color:#2F3C9A;border:1px solid #E3E5EF}
+.card{background:#fff;border-radius:22px;padding:24px;box-shadow:0 1px 2px rgba(18,22,58,.04)}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5F6582}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F4EA;color:#1E6B35}.warn{background:#FFF1DB;color:#8A4B00}.bad{background:#FDECEA;color:#9B2A22}.info{background:#EEF0F8;color:#2F3C9A}.mute{background:#F1F2F7;color:#4A4F6A}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:12px;color:#5F6582;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:12px 16px;border-bottom:1px solid #EEF0F5;white-space:nowrap}
+.tbl td{padding:14px 16px;border-bottom:1px solid #EEF0F5;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.ph{color:#5F6582;font-style:italic}
+.tabs{display:flex;gap:4px;background:#fff;border-radius:999px;padding:5px;margin-bottom:20px;width:max-content;max-width:100%;overflow-x:auto}
+.tabs a{padding:9px 16px;border-radius:999px;text-decoration:none;color:#5F6582;font-weight:600;font-size:14px;white-space:nowrap}
+.tabs a.on{background:#12163A;color:#fff}
+.bar{height:6px;border-radius:3px;background:#E9ECF4;overflow:hidden;width:90px}
+.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#3B4160}
+/* KPI cards */
+.kpi{display:flex;flex-direction:column;gap:18px;text-decoration:none;color:#12163A}
+.kpi-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:17px;color:#3B4160}
+.kpi-ic{width:46px;height:46px;border-radius:50%;background:#F1F3F9;color:#12163A;display:flex;align-items:center;justify-content:center;flex:none}
+.kpi-n{font-family:'Inter Tight',Inter,sans-serif;font-size:44px;font-weight:700;letter-spacing:-0.03em;line-height:1}
+.kpi-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:#5F6582;flex-wrap:wrap}
+.up{color:#1E7B3C;font-weight:600}.down{color:#C81E27;font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700}
+.chip-up{background:#DFF5E5;color:#14612C}
+.more{width:36px;height:36px;border-radius:50%;border:none;background:transparent;cursor:pointer;color:#5F6582;font-size:20px;line-height:1}
+/* bar chart */
+.chart{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;margin-top:20px}
+.yax{display:flex;flex-direction:column;justify-content:space-between;height:240px;font-size:13px;color:#8A8FA8;text-align:right}
+.plot{position:relative;height:240px;display:flex;align-items:flex-end;gap:12px;border-bottom:1px dashed #E3E5EF;background:repeating-linear-gradient(180deg,transparent 0 59px,#EEF0F5 59px 60px)}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;cursor:pointer;background:none;border:none;padding:0}
+.barv{width:100%;border-radius:10px 10px 6px 6px;background:repeating-linear-gradient(135deg,#EEF0F5 0 6px,#F7F8FB 6px 12px);transition:height .6s cubic-bezier(.2,.7,.2,1),background .2s ease}
+.col:hover .barv:not(.sel){background:repeating-linear-gradient(135deg,#DCE2F2 0 6px,#EEF1F9 6px 12px)}
+.barv.sel{background:repeating-linear-gradient(135deg,#E3262E 0 7px,#EC4D53 7px 14px)}
+.xax{display:flex;gap:12px;margin-left:52px;margin-top:10px}
+.xax span{flex:1;min-width:0;overflow:hidden;text-align:center;font-size:13px;color:#8A8FA8}
+.xax span.sel{color:#12163A;font-weight:600}
+.tip{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);background:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(18,22,58,.16);padding:10px 14px;font-size:13px;white-space:nowrap;z-index:2;text-align:left}
+.tip b{display:block;font-size:12px;color:#5F6582;font-weight:500;margin-bottom:4px}
+.dotc{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+/* lists */
+.li{display:flex;align-items:center;gap:16px;padding:12px;border-radius:18px;background:#F7F8FB}
+.thumb{width:72px;height:72px;border-radius:14px;object-fit:cover;flex:none;background:#E9ECF4}
+.flag{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+.hbar{height:8px;border-radius:999px;background:#EEF0F5;overflow:hidden}
+.hbar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2F3C9A,#6B76D1)}
+@media (max-width:900px){.kd-shell{padding:16px 16px 32px}.kpi-n{font-size:36px}}
+@media (max-width:600px){.plot,.xax{gap:4px}.xax span{font-size:11px}.barv{border-radius:6px 6px 3px 3px}.card{padding:18px}.tip{left:auto;right:0;transform:none}.kd-head h1{font-size:30px}}
+</style>
+
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<template id="dc-template">
+
+<div class="kd-bg">
+<div class="kd-shell">
+<div class="kd-top">
+<a href="Admin-Dashboard.html" aria-label="Kenvision home"><img src="assets/logo.svg" alt="KenVision – Train. Equip. Perfect" style="height:48px;width:auto;display:block"></a>
+<nav class="kd-pills" aria-label="Sections"><a href="Admin-Dashboard.html">Dashboard</a>
+<a href="Admin-Schedule.html">Schedule</a>
+<a href="Admin-Intake.html">Bookings</a>
+<a class="on" href="Admin-Payments.html" aria-current="page">Payments</a>
+<a href="Admin-Students.html">Students</a>
+<a href="Admin-Certificates.html">Certificates</a>
+<span class="soon" aria-disabled="true">Reports<span class="kd-soon">Soon</span></span>
+<a href="Admin-Staff.html">Staff</a></nav>
+<div class="kd-right">
+<button type="button" class="kd-icon" aria-label="Notifications, 3 new"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"></path></svg><span class="kd-dot"></span></button>
+<div class="kd-user"><span class="kd-av" aria-hidden="true">K</span><span style="display:flex;flex-direction:column;line-height:1.2"><strong style="font-size:15px">Ken</strong><span style="font-size:12px;color:#5F6582">Super admin</span></span><a href="Login.html" aria-label="Account menu" style="color:#5F6582;display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a></div>
+</div>
+</div>
+<main>
+<div class="kd-head">
+<div><h1 class="h" style="margin:0;font-size:32px">Record cash payment</h1><p style="margin:8px 0 0;color:#5F6582;font-size:16px"><span class="lbl" style="letter-spacing:.08em">Payments &amp; finance / Super admin only</span></p></div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"></div>
+</div>
+
+<div style="background:#EEF0F8;border-radius:10px;padding:12px 16px;margin-bottom:20px;font-size:14px;color:#2F3C9A;display:flex;gap:10px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg>Only super admins can accept cash. Every cash payment is logged with who received it and when.</div>
+<sc-if value="{{form}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+<section style="flex:3 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div class="card" style="display:flex;flex-direction:column;gap:16px">
+<h2 class="h" style="margin:0;font-size:20px">1. Who is paying?</h2>
+<div role="group" aria-label="Payer type" style="display:flex;gap:8px">
+<sc-if value="{{existing}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn-p" aria-pressed="true">Existing student</button><button type="button" class="btn btn-o" aria-pressed="false" onClick="{{toNew}}">New walk-in</button></sc-if>
+<sc-if value="{{walkin}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn btn-o" aria-pressed="false" onClick="{{toExisting}}">Existing student</button><button type="button" class="btn btn-p" aria-pressed="true">New walk-in</button></sc-if>
+</div>
+<sc-if value="{{existing}}" hint-placeholder-val="{{ true }}">
+<label class="f">Find student<input type="search" value="[Student name]"></label>
+<div style="display:flex;gap:12px;align-items:center;padding:12px 14px;border:1.5px solid #2F3C9A;border-radius:8px;background:#F7F8FD"><span style="width:36px;height:36px;border-radius:50%;background:#EEF0F8;color:#2F3C9A;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center" aria-hidden="true">SN</span><div style="flex:1"><div style="font-weight:600">[Student name]</div><div style="color:#5F6582;font-size:13px">Booked BAC-11/26 online, chose cash at office</div></div><span class="pill warn">Unpaid</span></div>
+</sc-if>
+<sc-if value="{{walkin}}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<label class="f">Full name<input type="text"></label>
+<label class="f">Phone<input type="tel" placeholder="+254 7…"></label>
+<label class="f">Email<input type="email"></label>
+<label class="f">Organisation (optional)<input type="text"></label>
+</div>
+<div style="font-size:13px;color:#5F6582">A student account is created; the portal login goes to this email.</div>
+</sc-if>
+</div>
+
+<div class="card" style="display:flex;flex-direction:column;gap:16px">
+<h2 class="h" style="margin:0;font-size:20px">2. What is it for?</h2>
+<label class="f">Intake<select><option>BAC-11/26 · Biometric Access Control &amp; Time Attendance · 9–13 Nov · KES 30,000</option><option>FO/Ins/2026/11 · Fibre Optic Installation · 16–20 Nov · KES 40,400</option><option>IAL-01/26 · Intruder &amp; Burglar Alarm · 23–25 Nov · KES 15,000</option></select></label>
+<div role="group" aria-label="Amount" style="display:flex;gap:8px;flex-wrap:wrap">
+<sc-if value="{{full}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn-p" aria-pressed="true">Full fee</button><button type="button" class="btn btn-o" aria-pressed="false" onClick="{{toPart}}">Part payment</button></sc-if>
+<sc-if value="{{part}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn btn-o" aria-pressed="false" onClick="{{toFull}}">Full fee</button><button type="button" class="btn btn-p" aria-pressed="true">Part payment</button></sc-if>
+</div>
+<div style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px">
+<label class="f">Currency<select><option>KES</option><option>USD</option></select></label>
+<label class="f">Amount received<input type="text" value="{{amountTxt}}"></label>
+</div>
+</div>
+
+<div class="card" style="display:flex;flex-direction:column;gap:16px">
+<h2 class="h" style="margin:0;font-size:20px">3. Receipt</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<label class="f">Received by<input type="text" value="Ken (super admin)" readonly style="background:#F5F6FA"></label>
+<label class="f">Date and time<input type="text" value="Fri 6 Nov 2026, 08:40" readonly style="background:#F5F6FA"></label>
+</div>
+<label class="f">Note (optional)<textarea rows="2" placeholder="e.g. paid by employer's representative"></textarea></label>
+</div>
+</section>
+
+<aside class="card" style="flex:1 1 320px;display:flex;flex-direction:column;gap:14px">
+<div class="lbl">Summary</div>
+<div style="font-weight:700;font-size:17px;line-height:1.35">Biometric Access Control &amp; Time Attendance</div>
+<div style="color:#5F6582;font-size:13px;margin-top:-8px">BAC-11/26 · 9–13 Nov 2026</div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:15px;padding:14px 0;border-top:1px solid #E3E5EF;border-bottom:1px solid #E3E5EF">
+<div style="display:flex;justify-content:space-between"><span style="color:#5F6582">Course fee</span><span>KES 30,000</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#5F6582">Cash received</span><strong>{{amountTxt}}</strong></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#5F6582">Balance</span><strong>{{balanceTxt}}</strong></div>
+</div>
+<div class="lbl">What happens next</div>
+<ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.7;color:#3B4160">
+<li>Booking marked <strong>{{statusTxt}}</strong></li>
+<li>Receipt printed and emailed</li>
+<sc-if value="{{full}}" hint-placeholder-val="{{ true }}"><li>Portal login sent to the student</li></sc-if>
+<sc-if value="{{part}}" hint-placeholder-val="{{ false }}"><li>Portal login sent when the balance is cleared <span class="ph" style="color:#5F6582;font-style:italic">[or on first payment: Ken to decide]</span></li></sc-if>
+</ul>
+<button type="button" class="btn btn-g" onClick="{{record}}" style="min-height:46px">Record {{amountTxt}} cash</button>
+<a class="btn btn-o" href="Admin-Payments.html">Cancel</a>
+</aside>
+</div>
+</sc-if>
+
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<section class="card" style="flex:1 1 420px;max-width:520px;padding:32px;display:flex;flex-direction:column;gap:16px;border-top:4px solid #2F3C9A">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div style="background:#12163A;border-radius:6px;padding:8px 10px"><img src="assets/logo-white.svg" alt="KenVision" style="height:34px;width:auto;display:block"></div><div style="text-align:right"><div class="lbl">Cash receipt</div><div style="font-family:monospace;font-weight:700;margin-top:4px">KVT-RC-0153</div><div style="color:#5F6582;font-size:12px">sample number</div></div></div>
+<dl style="margin:0;display:grid;grid-template-columns:130px minmax(0,1fr);row-gap:10px;column-gap:16px;font-size:14px">
+<dt style="color:#5F6582">Date</dt><dd style="margin:0">6 Nov 2026, 08:40</dd>
+<dt style="color:#5F6582">Received from</dt><dd style="margin:0">[Student name]</dd>
+<dt style="color:#5F6582">For</dt><dd style="margin:0">BAC-11/26 · Biometric Access Control &amp; Time Attendance, 9–13 Nov 2026</dd>
+<dt style="color:#5F6582">Method</dt><dd style="margin:0">Cash</dd>
+<dt style="color:#5F6582">Amount</dt><dd style="margin:0;font-weight:700;font-size:18px">{{amountTxt}}</dd>
+<dt style="color:#5F6582">Balance</dt><dd style="margin:0">{{balanceTxt}}</dd>
+<dt style="color:#5F6582">Received by</dt><dd style="margin:0">Ken</dd>
+</dl>
+<div style="font-size:12px;color:#5F6582;border-top:1px solid #E3E5EF;padding-top:12px">Kenvision Techniks Ltd · Q7–Q9 Feliz Building, Kahawa Sukari Avenue, Nairobi · +254 725 579 251</div>
+</section>
+<aside class="card" style="flex:1 1 300px;display:flex;flex-direction:column;gap:14px">
+<div style="width:48px;height:48px;border-radius:50%;background:#E6F4EA;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E7B3C" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div>
+<h2 class="h" style="margin:0;font-size:22px">Cash recorded</h2>
+<div style="color:#3B4160;line-height:1.6">Booking marked <strong>{{statusTxt}}</strong>. The receipt has been emailed to the student.</div>
+<button type="button" class="btn btn-p">Print receipt</button>
+<button type="button" class="btn btn-o" onClick="{{again}}">Record another</button>
+<a href="Admin-Payments.html" style="font-weight:600;font-size:14px">Back to payments</a>
+</aside>
+</div>
+</sc-if>
+
+</main>
+</div>
+</div>
+</template>
+<div id="dc-root"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { who: 'existing', amt: 'full', done: false }; }
+  renderVals() {
+    const fee = 30000, paid = this.state.amt === 'full' ? fee : 15000, bal = fee - paid;
+    const k = (n) => 'KES ' + n.toLocaleString('en-US');
+    return {
+      form: !this.state.done, done: this.state.done,
+      existing: this.state.who === 'existing', walkin: this.state.who === 'walkin',
+      toNew: () => this.setState({ who: 'walkin' }), toExisting: () => this.setState({ who: 'existing' }),
+      full: this.state.amt === 'full', part: this.state.amt === 'part',
+      toPart: () => this.setState({ amt: 'part' }), toFull: () => this.setState({ amt: 'full' }),
+      amountTxt: k(paid), balanceTxt: bal ? k(bal) : 'Nothing due',
+      statusTxt: bal ? 'part-paid' : 'paid in full',
+      record: () => this.setState({ done: true }), again: () => this.setState({ done: false, amt: 'full' })
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+<script src="site.js"></script>
+<script src="screens.js"></script>
+<script src="cms-overrides.js"></script>
+</body>
+</html>

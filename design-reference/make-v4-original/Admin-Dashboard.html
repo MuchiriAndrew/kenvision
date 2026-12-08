@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin – Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F3C9A}a:hover{color:#222C78}
+.h{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-0.02em}
+.kd-bg{min-height:100vh;overflow-x:clip;padding:0;background:#F6F7FB;box-sizing:border-box;font-family:Inter,sans-serif;color:#12163A;
+}
+.kd-shell{width:100%;min-height:100vh;margin:0;background:#F6F7FB;border:0;border-radius:0;box-shadow:none;padding:24px 40px 48px;box-sizing:border-box}
+.kd-top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.kd-pills{display:flex;gap:4px;background:#fff;border-radius:999px;padding:6px;box-shadow:0 1px 2px rgba(18,22,58,.04);overflow-x:auto;max-width:100%}
+.kd-pills>a,.kd-pills>span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;min-height:40px;padding:0 14px;border-radius:999px;font:500 15px Inter,sans-serif;color:#3B4160;text-decoration:none;transition:background .2s ease,color .2s ease}
+.kd-pills a:hover{background:#F1F3F9;color:#12163A}
+.kd-pills a.on{background:#2F3C9A;color:#fff}
+.kd-pills span.soon{color:#8A8FA8}
+.kd-soon{font-size:11px;font-weight:600;background:#F1F3F9;color:#5F6582;border-radius:999px;padding:2px 8px}
+.kd-right{display:flex;align-items:center;gap:12px}
+.kd-icon{width:48px;height:48px;border-radius:50%;background:#fff;border:none;display:inline-flex;align-items:center;justify-content:center;position:relative;cursor:pointer;box-shadow:0 1px 2px rgba(18,22,58,.05);color:#12163A}
+.kd-dot{position:absolute;top:12px;right:13px;width:8px;height:8px;border-radius:50%;background:#E3262E;border:2px solid #fff}
+.kd-user{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:6px 14px 6px 6px;box-shadow:0 1px 2px rgba(18,22,58,.05)}
+.kd-av{width:38px;height:38px;border-radius:50%;background:#2F3C9A;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.kd-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:32px 0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;box-sizing:border-box;border:none;cursor:pointer;white-space:nowrap}
+.btn-p{background:#2F3C9A;color:#fff}.btn-p:hover{background:#222C78;color:#fff}
+.btn-o{background:#fff;color:#12163A;border:1px solid #E3E5EF}.btn-o:hover{background:#F7F8FC}
+.btn-w{background:#fff;color:#12163A}
+.btn-g{background:#1E6B35;color:#fff}
+.btn-r{background:#fff;color:#9B2A22;border:1px solid #F0C9C5}
+.btn-q{background:#fff;color:#2F3C9A;border:1px solid #E3E5EF}
+.card{background:#fff;border-radius:22px;padding:24px;box-shadow:0 1px 2px rgba(18,22,58,.04)}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5F6582}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F4EA;color:#1E6B35}.warn{background:#FFF1DB;color:#8A4B00}.bad{background:#FDECEA;color:#9B2A22}.info{background:#EEF0F8;color:#2F3C9A}.mute{background:#F1F2F7;color:#4A4F6A}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:12px;color:#5F6582;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:12px 16px;border-bottom:1px solid #EEF0F5;white-space:nowrap}
+.tbl td{padding:14px 16px;border-bottom:1px solid #EEF0F5;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.ph{color:#5F6582;font-style:italic}
+.tabs{display:flex;gap:4px;background:#fff;border-radius:999px;padding:5px;margin-bottom:20px;width:max-content;max-width:100%;overflow-x:auto}
+.tabs a{padding:9px 16px;border-radius:999px;text-decoration:none;color:#5F6582;font-weight:600;font-size:14px;white-space:nowrap}
+.tabs a.on{background:#12163A;color:#fff}
+.bar{height:6px;border-radius:3px;background:#E9ECF4;overflow:hidden;width:90px}
+.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#3B4160}
+/* KPI cards */
+.kpi{display:flex;flex-direction:column;gap:18px;text-decoration:none;color:#12163A}
+.kpi-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:17px;color:#3B4160}
+.kpi-ic{width:46px;height:46px;border-radius:50%;background:#F1F3F9;color:#12163A;display:flex;align-items:center;justify-content:center;flex:none}
+.kpi-n{font-family:'Inter Tight',Inter,sans-serif;font-size:44px;font-weight:700;letter-spacing:-0.03em;line-height:1}
+.kpi-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:#5F6582;flex-wrap:wrap}
+.up{color:#1E7B3C;font-weight:600}.down{color:#C81E27;font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700}
+.chip-up{background:#DFF5E5;color:#14612C}
+.more{width:36px;height:36px;border-radius:50%;border:none;background:transparent;cursor:pointer;color:#5F6582;font-size:20px;line-height:1}
+/* bar chart */
+.chart{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;margin-top:20px}
+.yax{display:flex;flex-direction:column;justify-content:space-between;height:240px;font-size:13px;color:#8A8FA8;text-align:right}
+.plot{position:relative;height:240px;display:flex;align-items:flex-end;gap:12px;border-bottom:1px dashed #E3E5EF;background:repeating-linear-gradient(180deg,transparent 0 59px,#EEF0F5 59px 60px)}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;cursor:pointer;background:none;border:none;padding:0}
+.barv{width:100%;border-radius:10px 10px 6px 6px;background:repeating-linear-gradient(135deg,#EEF0F5 0 6px,#F7F8FB 6px 12px);transition:height .6s cubic-bezier(.2,.7,.2,1),background .2s ease}
+.col:hover .barv:not(.sel){background:repeating-linear-gradient(135deg,#DCE2F2 0 6px,#EEF1F9 6px 12px)}
+.barv.sel{background:repeating-linear-gradient(135deg,#E3262E 0 7px,#EC4D53 7px 14px)}
+.xax{display:flex;gap:12px;margin-left:52px;margin-top:10px}
+.xax span{flex:1;min-width:0;overflow:hidden;text-align:center;font-size:13px;color:#8A8FA8}
+.xax span.sel{color:#12163A;font-weight:600}
+.tip{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);background:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(18,22,58,.16);padding:10px 14px;font-size:13px;white-space:nowrap;z-index:2;text-align:left}
+.tip b{display:block;font-size:12px;color:#5F6582;font-weight:500;margin-bottom:4px}
+.dotc{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+/* lists */
+.li{display:flex;align-items:center;gap:16px;padding:12px;border-radius:18px;background:#F7F8FB}
+.thumb{width:72px;height:72px;border-radius:14px;object-fit:cover;flex:none;background:#E9ECF4}
+.flag{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+.hbar{height:8px;border-radius:999px;background:#EEF0F5;overflow:hidden}
+.hbar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2F3C9A,#6B76D1)}
+@media (max-width:900px){.kd-shell{padding:16px 16px 32px}.kpi-n{font-size:36px}}
+@media (max-width:600px){.plot,.xax{gap:4px}.xax span{font-size:11px}.barv{border-radius:6px 6px 3px 3px}.card{padding:18px}.tip{left:auto;right:0;transform:none}.kd-head h1{font-size:30px}}
+</style>
+
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<template id="dc-template">
+
+<div class="kd-bg">
+<div class="kd-shell">
+<div class="kd-top">
+<a href="Admin-Dashboard.html" aria-label="Kenvision home"><img src="assets/logo.png" alt="KenVision – Train. Equip. Perfect" style="height:48px;width:auto;display:block"></a>
+<nav class="kd-pills" aria-label="Sections"><a class="on" href="Admin-Dashboard.html" aria-current="page">Dashboard</a>
+<a href="Admin-Schedule.html">Schedule</a>
+<a href="Admin-Intake.html">Bookings</a>
+<a href="Admin-Payments.html">Payments</a>
+<a href="Admin-Students.html">Students</a>
+<a href="Admin-Certificates.html">Certificates</a>
+<span class="soon" aria-disabled="true">Reports<span class="kd-soon">Soon</span></span>
+<a href="Admin-Staff.html">Staff</a></nav>
+<div class="kd-right">
+<button type="button" class="kd-icon" aria-label="Notifications, 3 new"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"></path></svg><span class="kd-dot"></span></button>
+<div class="kd-user"><span class="kd-av" aria-hidden="true">K</span><span style="display:flex;flex-direction:column;line-height:1.2"><strong style="font-size:15px">Ken</strong><span style="font-size:12px;color:#5F6582">Super admin</span></span><a href="Login.html" aria-label="Account menu" style="color:#5F6582;display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a></div>
+</div>
+</div>
+<main>
+<div class="kd-head">
+<div><h1 class="h" style="margin:0;font-size:32px">Welcome back, Ken</h1><p style="margin:8px 0 0;color:#5F6582;font-size:16px">Bookings, revenue and trainees across every course. <span class="pill mute">Sample figures</span></p></div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="btn btn-o"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0l-4 4m4-4l4 4M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"></path></svg> Export report</button></div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
+<a class="card kpi" href="Admin-Intake.html">
+<div class="kpi-top"><span>Bookings this month</span><span class="kpi-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"></path></svg></span></div>
+<div class="kpi-n">64</div>
+<div class="kpi-foot"><span><span class="up">▲ +12%</span> vs October</span><span style="display:inline-flex;align-items:center;gap:4px;color:#12163A">View details <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></div>
+</a>
+<a class="card kpi" href="Admin-Students.html">
+<div class="kpi-top"><span>Active students</span><span class="kpi-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 010 7M21.5 20c-.4-2.4-1.6-4-3.3-4.9"></path></svg></span></div>
+<div class="kpi-n">412</div>
+<div class="kpi-foot"><span><span class="up">▲ +38</span> new this month</span><span style="display:inline-flex;align-items:center;gap:4px;color:#12163A">View details <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></div>
+</a>
+<a class="card kpi" href="Admin-Payments.html">
+<div class="kpi-top"><span>Revenue this month</span><span class="kpi-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M15 8.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.3 0 3.2 6 1.8 6 5 0 1.4-1.3 2.4-3 2.4-1.4 0-2.6-.6-3.1-1.7M12 5.5v1.5M12 17v1.5"></path></svg></span></div>
+<div class="kpi-n">KES 1.86M</div>
+<div class="kpi-foot"><span><span class="up">▲ +8.4%</span> vs October</span><span style="display:inline-flex;align-items:center;gap:4px;color:#12163A">View details <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></div>
+</a>
+<a class="card kpi" href="Admin-Payments.html">
+<div class="kpi-top"><span>Payments to confirm</span><span class="kpi-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span></div>
+<div class="kpi-n">3</div>
+<div class="kpi-foot"><span>2 bank · 1 cash</span><span style="display:inline-flex;align-items:center;gap:4px;color:#12163A">View details <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></span></div>
+</a>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;margin-top:20px;align-items:stretch">
+<section class="card" style="flex:3 1 620px;min-width:0">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="h" style="margin:0;font-size:22px">Revenue overview</h2><button type="button" class="more" aria-label="More options">•••</button></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-top:14px">
+<div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span class="kpi-n" style="font-size:42px">KES 18.1M</span><span class="chip chip-up">+8.4% ↗</span></div>
+<div style="display:flex;gap:18px;margin-top:12px;font-size:14px;color:#3B4160"><span><span class="dotc" style="background:#D8DCE8"></span>Bookings</span><span><span class="dotc" style="background:#E3262E"></span>Selected month revenue</span></div></div>
+<div style="display:flex;gap:22px;flex-wrap:wrap">
+<div style="display:flex;align-items:center;gap:10px"><span class="kpi-ic" style="background:#E6F4EA;color:#1E6B35;font-weight:800;font-size:13px">M</span><span style="line-height:1.3"><span style="color:#5F6582;font-size:13px">M-Pesa</span><br><strong>412 payments</strong></span></div>
+<div style="display:flex;align-items:center;gap:10px"><span class="kpi-ic" style="background:#EEF0F8;color:#2F3C9A;font-weight:800;font-size:13px">B</span><span style="line-height:1.3"><span style="color:#5F6582;font-size:13px">Bank &amp; cash</span><br><strong>118 payments</strong></span></div>
+<div style="display:flex;align-items:center;gap:10px"><span class="kpi-ic" style="background:#FFF1DB;color:#8A4B00;font-weight:800;font-size:13px">P</span><span style="line-height:1.3"><span style="color:#5F6582;font-size:13px">PayPal</span><br><strong>64 payments</strong></span></div>
+</div>
+</div>
+
+<div class="chart">
+<div class="yax"><span>80</span><span>60</span><span>40</span><span>20</span><span>0</span></div>
+<div class="plot">
+<sc-for list="{{months}}" as="m" hint-placeholder-count="12">
+<button type="button" class="col" onClick="{{m.pick}}" aria-label="{{m.aria}}" aria-pressed="{{m.pressed}}">
+<sc-if value="{{m.sel}}" hint-placeholder-val="{{ false }}"><span class="tip" style="bottom:calc({{m.pct}}% + 12px)"><b>{{m.full}}</b><span style="display:block"><span class="dotc" style="background:#D8DCE8"></span>{{m.n}} bookings</span><sc-if value="{{showRev}}" hint-placeholder-val="{{ true }}"><span style="display:block;margin-top:2px;font-weight:600"><span class="dotc" style="background:#E3262E"></span>{{m.rev}}</span></sc-if></span></sc-if>
+<sc-if value="{{m.sel}}" hint-placeholder-val="{{ false }}"><span class="barv sel" style="height:{{m.pct}}%"></span></sc-if>
+<sc-if value="{{m.unsel}}" hint-placeholder-val="{{ true }}"><span class="barv" style="height:{{m.pct}}%;opacity:{{m.op}}"></span></sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+<div class="xax"><sc-for list="{{months}}" as="m" hint-placeholder-count="12"><sc-if value="{{m.sel}}" hint-placeholder-val="{{ false }}"><span class="sel">{{m.s}}</span></sc-if><sc-if value="{{m.unsel}}" hint-placeholder-val="{{ true }}"><span>{{m.s}}</span></sc-if></sc-for></div>
+
+<div style="font-size:13px;color:#5F6582;margin-top:12px">Click a month to see its bookings and revenue.</div>
+</section>
+<div style="flex:2 1 380px;min-width:0;display:flex"><section class="card" style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="h" style="margin:0;font-size:22px">Top courses</h2><button type="button" class="more" aria-label="More options">•••</button></div>
+<div class="li"><img class="thumb" src="assets/hdr-intake-ecu.jpg" alt=""><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:16px;line-height:1.3">Practical ECU Programming &amp; Remapping</div><div style="color:#5F6582;font-size:13px;margin-top:4px">Automotive · Beam Auto · 46 bookings</div></div><strong style="font-size:16px;white-space:nowrap">USD 600</strong></div><div class="li"><img class="thumb" src="assets/disc-security.jpg" alt=""><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:16px;line-height:1.3">CCTV Installation over IP &amp; Networking</div><div style="color:#5F6582;font-size:13px;margin-top:4px">Security Systems · 41 bookings</div></div><strong style="font-size:16px;white-space:nowrap">KES 20,000</strong></div><div class="li"><img class="thumb" src="assets/svc-control-room.jpg" alt=""><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:16px;line-height:1.3">CCTV Control Room Operation</div><div style="color:#5F6582;font-size:13px;margin-top:4px">Security Systems · 37 bookings</div></div><strong style="font-size:16px;white-space:nowrap">KES 30,000</strong></div><div class="li"><img class="thumb" src="assets/svc-electric-fence.jpg" alt=""><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:16px;line-height:1.3">Premier Electric Fence Installation</div><div style="color:#5F6582;font-size:13px;margin-top:4px">Security Systems · 33 bookings</div></div><strong style="font-size:16px;white-space:nowrap">KES 18,000</strong></div>
+<a href="Admin-Schedule.html" style="font-weight:600;font-size:14px;text-decoration:none;margin-top:4px">All courses →</a>
+</section></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;margin-top:20px;align-items:stretch">
+<section class="card" style="flex:1 1 360px;min-width:0">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="h" style="margin:0;font-size:22px">Enrolments</h2><button type="button" class="more" aria-label="More options">•••</button></div>
+<div style="color:#5F6582;font-size:14px;margin-top:4px">1 Jan – 7 Nov 2026</div>
+<div class="kpi-n" style="margin-top:18px">612</div>
+<div style="display:flex;align-items:center;gap:10px;margin-top:12px"><span class="chip chip-up">+9.4% ↗</span><span style="color:#5F6582">+48 this month</span></div>
+
+<div style="position:relative;margin-top:18px">
+<svg viewBox="0 0 600 180" preserveAspectRatio="none" style="width:100%;height:180px;display:block" aria-hidden="true">
+<defs><linearGradient id="kvArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2F3C9A" stop-opacity=".22"></stop><stop offset="100%" stop-color="#2F3C9A" stop-opacity="0"></stop></linearGradient></defs>
+<rect x="{{line.hx}}" y="0" width="44" height="180" fill="#2F3C9A" fill-opacity=".06" rx="8"></rect>
+<path d="{{line.area}}" fill="url(#kvArea)"></path>
+<path d="{{line.path}}" fill="none" stroke="#2F3C9A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+</svg>
+<span style="position:absolute;left:{{line.lpct}}%;top:{{line.tpct}}%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#2F3C9A;border:3px solid #fff;box-shadow:0 2px 8px rgba(47,60,154,.4)"></span>
+<span class="tip" style="left:{{line.lpct}}%;bottom:auto;top:calc({{line.tpct}}% - 64px)"><b>{{line.label}}</b><strong>{{line.val}} trainees</strong></span>
+</div>
+<div style="display:flex;justify-content:space-between;font-size:13px;color:#8A8FA8;margin-top:8px"><span>Jan</span><span>Apr</span><span>Jul</span><span>Oct</span><span>Nov</span></div>
+
+<a href="Admin-Students.html" style="display:inline-block;margin-top:14px;font-weight:600;font-size:14px;text-decoration:none">See all students →</a>
+</section>
+<section class="card" style="flex:2 1 560px;min-width:0">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap"><div><h2 class="h" style="margin:0;font-size:22px">Trainees by country</h2><div style="color:#5F6582;font-size:14px;margin-top:4px">Where this year's trainees come from</div></div>
+<div style="display:flex;gap:8px"><label><span style="position:absolute;left:-9999px">Course</span><select style="width:auto;border-radius:999px"><option>All courses</option><option>Security Systems</option><option>Automotive</option></select></label><label><span style="position:absolute;left:-9999px">Year</span><select style="width:auto;border-radius:999px"><option>2026</option><option>2025</option></select></label></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:32px;margin-top:20px">
+<div style="flex:1 1 200px;display:flex;flex-direction:column;gap:22px">
+<div><div style="color:#5F6582;font-size:14px">Top country</div><div class="h" style="font-size:34px;font-weight:700;margin-top:4px">512</div><div style="color:#5F6582;font-size:13px">trainees from Kenya</div></div>
+<div><div style="color:#5F6582;font-size:14px">Fastest growing</div><div class="h" style="font-size:34px;font-weight:700;margin-top:4px">+34%</div><div style="color:#5F6582;font-size:13px">Uganda and South Sudan</div></div>
+<div><div style="color:#5F6582;font-size:14px">Countries</div><div class="h" style="font-size:34px;font-weight:700;margin-top:4px">7</div><div style="color:#5F6582;font-size:13px">across 3 continents</div></div>
+</div>
+<div style="flex:2 1 320px;display:flex;flex-direction:column;gap:16px"><div style="display:flex;align-items:center;gap:14px"><span class="flag" style="background:#1E6B35">KE</span><div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><span style="font-weight:600">Kenya</span><span style="color:#5F6582">512 trainees</span></div><div class="hbar"><span style="width:100%"></span></div></div></div><div style="display:flex;align-items:center;gap:14px"><span class="flag" style="background:#C81E27">UG</span><div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><span style="font-weight:600">Uganda</span><span style="color:#5F6582">41 trainees</span></div><div class="hbar"><span style="width:8%"></span></div></div></div><div style="display:flex;align-items:center;gap:14px"><span class="flag" style="background:#12163A">SS</span><div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><span style="font-weight:600">South Sudan</span><span style="color:#5F6582">28 trainees</span></div><div class="hbar"><span style="width:5%"></span></div></div></div><div style="display:flex;align-items:center;gap:14px"><span class="flag" style="background:#B26A00">MW</span><div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><span style="font-weight:600">Malawi</span><span style="color:#5F6582">14 trainees</span></div><div class="hbar"><span style="width:3%"></span></div></div></div><div style="display:flex;align-items:center;gap:14px"><span class="flag" style="background:#2F3C9A">NA</span><div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><span style="font-weight:600">Namibia</span><span style="color:#5F6582">9 trainees</span></div><div class="hbar"><span style="width:3%"></span></div></div></div><div style="display:flex;align-items:center;gap:14px"><span class="flag" style="background:#3B4160">GB</span><div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><span style="font-weight:600">United Kingdom</span><span style="color:#5F6582">5 trainees</span></div><div class="hbar"><span style="width:3%"></span></div></div></div><div style="display:flex;align-items:center;gap:14px"><span class="flag" style="background:#6B76D1">US</span><div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><span style="font-weight:600">United States</span><span style="color:#5F6582">3 trainees</span></div><div class="hbar"><span style="width:3%"></span></div></div></div></div>
+</div>
+</section>
+</div>
+
+</main>
+</div>
+</div>
+</template>
+<div id="dc-root"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: 10 }; }
+  renderVals() {
+    const names = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const bookings = [38, 44, 51, 47, 58, 62, 49, 55, 60, 66, 64, 41];
+    const fee = 29000, max = 80, sel = this.state.sel;
+    const months = bookings.map((n, i) => ({
+      s: names[i].slice(0, 3), full: names[i] + ' 2026' + (i === 11 ? ' (booked so far)' : ''), n: n,
+      rev: 'KES ' + (n * fee / 1e6).toFixed(2) + 'M', pct: Math.round(100 * n / max), op: i === 11 ? 0.55 : 1,
+      sel: i === sel, unsel: i !== sel, pressed: String(i === sel), aria: names[i] + ': ' + n + ' bookings',
+      pick: () => this.setState({ sel: i })
+    }));
+    const pts = [12, 18, 24, 21, 33, 41, 37, 44, 52, 58, 64];
+    const W = 600, H = 180, hi = 9;
+    const xy = pts.map((v, i) => [i * W / (pts.length - 1), H - 12 - (v / 70) * (H - 24)]);
+    let path = 'M' + xy[0][0] + ' ' + xy[0][1];
+    for (let i = 1; i < xy.length; i++) {
+      const [x0, y0] = xy[i - 1], [x1, y1] = xy[i], cx = (x0 + x1) / 2;
+      path += ' C' + cx + ' ' + y0 + ' ' + cx + ' ' + y1 + ' ' + x1 + ' ' + y1;
+    }
+    const area = path + ' L' + W + ' ' + H + ' L0 ' + H + ' Z';
+    const line = { path, area, hx: xy[hi][0] - 22, lpct: (100 * xy[hi][0] / W).toFixed(2), tpct: (100 * xy[hi][1] / H).toFixed(2), label: 'October 2026', val: pts[hi] };
+    return { months, line, showRev: true,
+      selName: months[sel].full, selN: months[sel].n, selRev: months[sel].rev };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+<script src="site.js"></script>
+<script src="screens.js"></script>
+</body>
+</html>

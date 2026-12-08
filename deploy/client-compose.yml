@@ -1,0 +1,50 @@
+name: kenvision-client
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    env_file: /var/www/kenvision/shared/postgres.env
+    volumes:
+      - database:/var/lib/postgresql/data
+    networks: [internal]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U kenvision -d kenvision']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  cms:
+    image: ${KENVISION_CMS_IMAGE:?Set the CMS release image}
+    restart: unless-stopped
+    init: true
+    env_file: /var/www/kenvision/shared/cms.env
+    ports: ['127.0.0.1:3003:3001']
+    volumes:
+      - /var/www/kenvision/shared/media:/app/media
+      - /var/www/kenvision/shared/private-files:/app/private-files
+    networks: [internal]
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3001/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      start_period: 45s
+      retries: 3
+  site:
+    image: ${KENVISION_SITE_IMAGE:?Set the site release image}
+    restart: unless-stopped
+    init: true
+    env_file: /var/www/kenvision/shared/site.env
+    ports: ['127.0.0.1:3002:3000']
+    networks: [internal]
+    depends_on:
+      cms: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+networks:
+  internal:
+volumes:
+  database:

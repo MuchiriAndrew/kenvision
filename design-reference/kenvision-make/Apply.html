@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply: your details</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F3C9A}a:hover{color:#222C78}
+.h{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-0.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:6px;font:600 15px Inter,sans-serif;text-decoration:none;box-sizing:border-box;cursor:pointer;border:none}
+.btn-p{background:#2F3C9A;color:#fff}.btn-p:hover{background:#222C78}
+.btn-q{background:transparent;color:#2F3C9A;border:1.5px solid #CDD1E0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.card{background:#fff;border:1px solid #E3E5EF;border-radius:10px;padding:32px}
+.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#3B4160}
+.f input,.f select{height:48px;border:1px solid #CDD1E0;border-radius:6px;padding:0 14px;font:16px Inter,sans-serif;color:#12163A;background:#fff}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pm{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;padding:18px;border-radius:10px;font:15px Inter,sans-serif;color:#12163A;cursor:pointer;background:#fff}
+@media (max-width:760px){.g2{grid-template-columns:1fr}}
+</style>
+
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<template id="dc-template">
+
+<div style="font-family:Inter,sans-serif;color:#12163A;background:#F5F6FA;min-height:100%">
+<header class="kv-header"><div class="kv-wrap kv-header-row">
+<a href="index.html" aria-label="Kenvision Techniks home"><img src="assets/logo.svg" alt="KenVision – Train. Equip. Perfect" style="height:52px;width:auto;display:block"></a>
+<nav class="kv-nav" aria-label="Main"><a href="Schedule.html" aria-current="page">Training schedule</a><a href="Corporate.html">Corporate training</a><a href="Services.html">Services</a><a href="About.html">About</a><a href="Contact.html">Contact</a></nav>
+<div class="kv-actions"><a class="kv-btn kv-btn-o" href="Login.html">Student login</a><a class="kv-btn kv-btn-p" href="Schedule.html">Apply now</a>
+<button type="button" class="kv-menu-btn" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12163A" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div>
+</div></header>
+
+<div class="wrap" style="padding-top:40px;padding-bottom:96px">
+<ol style="list-style:none;margin:0 0 32px;padding:0;display:flex;gap:12px;flex-wrap:wrap" aria-label="Progress">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+<li style="display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px">
+<sc-if value="{{s.done}}" hint-placeholder-val="{{ false }}"><span style="width:32px;height:32px;border-radius:50%;background:#2F3C9A;color:#fff;display:flex;align-items:center;justify-content:center">{{s.n}}</span><span>{{s.t}}</span></sc-if>
+<sc-if value="{{s.todo}}" hint-placeholder-val="{{ true }}"><span style="width:32px;height:32px;border-radius:50%;border:1.5px solid #CDD1E0;color:#5F6582;display:flex;align-items:center;justify-content:center">{{s.n}}</span><span style="color:#5F6582">{{s.t}}</span></sc-if>
+<span aria-hidden="true" style="width:40px;height:1px;background:#CDD1E0;margin-left:6px"></span>
+</li>
+</sc-for>
+</ol>
+
+<div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+<div style="flex:999 1 560px;min-width:0">
+
+<sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
+<div class="card" style="display:flex;flex-direction:column;gap:22px">
+<h1 class="h" style="margin:0;font-size:32px">Your details</h1>
+<div role="group" aria-label="Who is this booking for" style="display:flex;gap:10px;flex-wrap:wrap">
+<sc-if value="{{self}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn" style="background:#EEF0F8;color:#2F3C9A;border:1.5px solid #2F3C9A" aria-pressed="true">Booking for myself</button><button type="button" class="btn btn-q" onClick="{{forOrg}}" aria-pressed="false">Booking for my organisation</button></sc-if>
+<sc-if value="{{org}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn btn-q" onClick="{{forSelf}}" aria-pressed="false">Booking for myself</button><button type="button" class="btn" style="background:#EEF0F8;color:#2F3C9A;border:1.5px solid #2F3C9A" aria-pressed="true">Booking for my organisation</button></sc-if>
+</div>
+<div class="g2">
+<label class="f">Full name<input type="text" autocomplete="name"></label>
+<label class="f">Email<input type="email" autocomplete="email"></label>
+<label class="f">Phone (with country code)<input type="tel" placeholder="+254 7…"></label>
+<label class="f">Country<select><option>Kenya</option><option>Uganda</option><option>South Sudan</option><option>Malawi</option><option>Namibia</option><option>Other</option></select></label>
+</div>
+<sc-if value="{{org}}" hint-placeholder-val="{{ false }}">
+<div class="g2">
+<label class="f">Organisation<input type="text"></label>
+<label class="f">Number of trainees<select><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+</div>
+</sc-if>
+<label class="f">How did you hear about us? (optional)<select><option>Choose one</option><option>Google</option><option>Facebook / Instagram</option><option>Referred by a past trainee</option><option>My employer</option></select></label>
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#3B4160;line-height:1.5"><input type="checkbox" style="width:20px;height:20px;margin-top:2px"> I agree to the booking and cancellation policies.</label>
+<div><a class="btn btn-p" href="Payment.html">Continue to payment</a></div>
+</div>
+</sc-if>
+
+<sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+<div class="card" style="display:flex;flex-direction:column;gap:20px">
+<h1 class="h" style="margin:0;font-size:32px">Payment</h1>
+<div role="radiogroup" aria-label="Payment method" style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{methods}}" as="m" hint-placeholder-count="4">
+<sc-if value="{{m.on}}" hint-placeholder-val="{{ false }}"><button type="button" class="pm" role="radio" aria-checked="true" style="border:2px solid #2F3C9A;background:#F7F8FD"><span style="width:20px;height:20px;border-radius:50%;border:6px solid #2F3C9A;box-sizing:border-box;flex:none;margin-top:2px"></span><span><strong style="display:block">{{m.t}}</strong><span style="color:#5F6582;font-size:14px">{{m.d}}</span></span></button></sc-if>
+<sc-if value="{{m.off}}" hint-placeholder-val="{{ true }}"><button type="button" class="pm" role="radio" aria-checked="false" onClick="{{m.pick}}" style="border:1.5px solid #CDD1E0"><span style="width:20px;height:20px;border-radius:50%;border:1.5px solid #9CA2BC;box-sizing:border-box;flex:none;margin-top:2px"></span><span><strong style="display:block">{{m.t}}</strong><span style="color:#5F6582;font-size:14px">{{m.d}}</span></span></button></sc-if>
+</sc-for>
+</div>
+<sc-if value="{{mpesa}}" hint-placeholder-val="{{ true }}">
+<div style="background:#F5F6FA;border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px">
+<label class="f">M-Pesa phone number<input type="tel" placeholder="07XX XXX XXX"></label>
+<div style="font-size:14px;color:#3B4160;line-height:1.6">We'll send a payment prompt to this phone. Enter your M-Pesa PIN to confirm. You can also pay manually to <strong>0725 579 251</strong> and enter the confirmation code.</div>
+</div>
+</sc-if>
+<sc-if value="{{bank}}" hint-placeholder-val="{{ false }}">
+<div style="background:#F5F6FA;border-radius:10px;padding:20px;font-size:14px;color:#3B4160;line-height:1.6">Bank: <em>[bank name, account and branch from Ken]</em>. Use your email as the reference. Your portal login is sent once the transfer is confirmed.</div>
+</sc-if>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><button type="button" class="btn btn-q" onClick="{{toDetails}}">Back</button><button type="button" class="btn btn-p" onClick="{{toDone}}">Pay USD 600</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+<div class="card" style="display:flex;flex-direction:column;gap:18px;align-items:flex-start">
+<div style="width:56px;height:56px;border-radius:50%;background:#E6F4EA;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E7B3C" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div>
+<h1 class="h" style="margin:0;font-size:32px">You're booked</h1>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#3B4160">Payment received for <strong>Practical ECU Programming &amp; Remapping</strong>, 16–20 Nov 2026. We've emailed your receipt and your student portal login.</p>
+<div style="background:#F5F6FA;border-radius:10px;padding:20px;width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;font-size:15px">
+<div><strong>Next:</strong> sign in to see your class times, venue map and trainer, and to download course materials.</div>
+</div>
+<a class="btn btn-p" href="Portal-Dashboard.html">Go to student portal</a>
+</div>
+</sc-if>
+</div>
+
+<aside class="card" style="flex:1 1 320px;display:flex;flex-direction:column;gap:14px">
+<div style="font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5F6582">Your booking</div>
+<div style="font-weight:700;font-size:19px;line-height:1.35">Practical ECU Programming &amp; Remapping Skills</div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:15px;padding:16px 0;border-top:1px solid #E3E5EF;border-bottom:1px solid #E3E5EF">
+<div style="display:flex;justify-content:space-between"><span style="color:#5F6582">Intake</span><span>AWEPR/06</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#5F6582">Dates</span><span>16–20 Nov 2026</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#5F6582">Venue</span><span>Beam Auto, Nairobi</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#5F6582">Trainees</span><span>1</span></div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-weight:600">Total</span><span class="h" style="font-size:30px;font-weight:700">USD 600</span></div>
+</aside>
+</div>
+</div>
+<footer class="kv-footer" style="background:#12163A;color:rgba(255,255,255,.75);padding:72px 0 32px;font-family:Inter,sans-serif">
+<div class="kv-wrap">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<a href="index.html" aria-label="Kenvision Techniks home" style="align-self:flex-start"><img src="assets/logo-white.svg" alt="KenVision – Train. Equip. Perfect" style="height:60px;width:auto;display:block"></a>
+<p style="margin:0;line-height:1.6;font-size:14px">Q7–Q9 Feliz Building, Kahawa Sukari Avenue, Nairobi</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:15px"><div style="color:#FFFFFF;font-weight:600">Training</div><a href="Schedule.html">Training schedule</a><a href="Corporate.html">Corporate training</a><a href="Verify.html">Verify a certificate</a><a href="Login.html">Student login</a></div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:15px"><div style="color:#FFFFFF;font-weight:600">Company</div><a href="Services.html">Services</a><a href="About.html">About</a><a href="Policies.html">Terms, policies &amp; FAQ</a><a href="Contact.html">Contact us</a></div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:15px"><div style="color:#FFFFFF;font-weight:600">Contact</div><span>+254 725 579 251 (general)</span><span>+254 731 983 371 (training)</span><span>info@kenvisiontechniks.com</span><span>ken_trainers@kenvisiontechniks.com</span></div>
+</div>
+<div style="border-top:1px solid rgba(255,255,255,.12);margin-top:56px;padding-top:24px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px"><span>© 2026 Kenvision Techniks Ltd · Reg. No. C.140996</span><span>@Ken_Trainers</span></div>
+</div>
+</footer>
+</div>
+</template>
+<div id="dc-root"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { step: 1, who: 'self', method: 'mpesa' }; }
+  renderVals() {
+    const st = this.state.step, m = this.state.method;
+    const list = [
+      { id: 'mpesa', t: 'M-Pesa', d: 'Pay instantly from your phone. Portal login sent straight away.' },
+      { id: 'paypal', t: 'PayPal or card', d: 'For trainees outside Kenya.' },
+      { id: 'bank', t: 'Bank transfer', d: 'Portal login sent once the transfer is confirmed.' },
+      { id: 'cash', t: 'Cash at the office', d: 'Pay at the Talent Centre, Kahawa Sukari, before the start date.' }
+    ];
+    return {
+      s1: st === 1, s2: st === 2, s3: st === 3,
+      self: this.state.who === 'self', org: this.state.who === 'org',
+      forSelf: () => this.setState({ who: 'self' }), forOrg: () => this.setState({ who: 'org' }),
+      toPay: () => this.setState({ step: 2 }), toDetails: () => this.setState({ step: 1 }), toDone: () => this.setState({ step: 3 }),
+      mpesa: m === 'mpesa', bank: m === 'bank',
+      methods: list.map(x => ({ ...x, on: x.id === m, off: x.id !== m, pick: () => this.setState({ method: x.id }) })),
+      steps: [ { n: 1, t: 'Details' }, { n: 2, t: 'Payment' }, { n: 3, t: 'Confirmation' } ].map(s => ({ ...s, done: s.n <= st, todo: s.n > st }))
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+<script src="site.js"></script>
+<script src="screens.js"></script>
+<script src="cms-overrides.js"></script>
+</body>
+</html>

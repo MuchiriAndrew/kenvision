@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F3C9A}a:hover{color:#222C78}
+.h{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-0.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:6px;font:600 15px Inter,sans-serif;text-decoration:none;box-sizing:border-box;border:none;cursor:pointer}
+.btn-p{background:#2F3C9A;color:#fff}.btn-p:hover{background:#222C78;color:#fff}
+.btn-o{border:1.5px solid #2F3C9A;color:#2F3C9A;background:#fff}
+.btn-w{background:#fff;color:#12163A}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.card{background:#fff;border:1px solid #E3E5EF;border-radius:10px;padding:32px}
+.ph{color:#5F6582;font-style:italic}
+.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#3B4160}
+.f input,.f select,.f textarea{border:1px solid #CDD1E0;border-radius:6px;padding:12px 14px;font:16px Inter,sans-serif;color:#12163A;background:#fff;box-sizing:border-box;width:100%}
+details{border-top:1px solid #E3E5EF}
+details summary{cursor:pointer;padding:20px 0;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+details summary::after{content:"+";color:#2F3C9A;font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+@media (max-width:980px){.navlinks{display:none}}
+</style>
+
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<template id="dc-template">
+
+<div style="font-family:Inter,sans-serif;color:#12163A;background:#FFFFFF">
+<header class="kv-header"><div class="kv-wrap kv-header-row">
+<a href="index.html" aria-label="Kenvision Techniks home"><img src="assets/logo.svg" alt="KenVision – Train. Equip. Perfect" style="height:52px;width:auto;display:block"></a>
+<nav class="kv-nav" aria-label="Main"><a href="Schedule.html">Training schedule</a><a href="Corporate.html">Corporate training</a><a href="Services.html">Services</a><a href="About.html">About</a><a href="Contact.html" aria-current="page">Contact</a></nav>
+<div class="kv-actions"><a class="kv-btn kv-btn-o" href="Login.html">Student login</a><a class="kv-btn kv-btn-p" href="Schedule.html">Apply now</a>
+<button type="button" class="kv-menu-btn" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12163A" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div>
+</div></header><section style="background:#12163A;color:#FFFFFF;padding:80px 0 72px">
+<div class="wrap">
+<div class="eyebrow" style="color:#FF6B70">Contact</div>
+<h1 class="h" style="margin:14px 0 16px;font-size:56px;max-width:900px;line-height:1.05">Talk to us</h1>
+<p style="margin:0;color:rgba(255,255,255,.8);font-size:18px;max-width:700px;line-height:1.6">Questions about a course, a booking, corporate training or a site survey. Call, email or send a message.</p>
+
+</div>
+</section>
+<section class="wrap" style="padding:72px 32px 96px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+<div style="flex:1 1 360px;display:flex;flex-direction:column;gap:20px">
+<div class="card" style="padding:24px"><div class="eyebrow" style="color:#5F6582">Training enquiries</div><div style="font-weight:700;font-size:20px;margin-top:8px">+254 731 983 371</div><div style="margin-top:4px">ken_trainers@kenvisiontechniks.com</div></div>
+<div class="card" style="padding:24px"><div class="eyebrow" style="color:#5F6582">General and services</div><div style="font-weight:700;font-size:20px;margin-top:8px">+254 725 579 251</div><div style="margin-top:4px">info@kenvisiontechniks.com</div></div>
+<div class="card" style="padding:0;overflow:hidden"><div style="height:200px;background:#EEF0F8;display:flex;align-items:center;justify-content:center;color:#5F6582">Map</div><div style="padding:20px 24px"><div style="font-weight:700">Kenvision Techniks Talent Centre</div><div style="color:#3B4160;margin-top:4px">Q7–Q9 Feliz Building, Kahawa Sukari Avenue, Nairobi</div><div class="ph" style="margin-top:8px;font-size:14px">[Office hours to confirm. Classes run 08:30–16:00.]</div><a href="#map" style="display:inline-block;margin-top:12px;font-weight:600">Get directions</a></div></div>
+</div>
+<form class="card" style="flex:2 1 560px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px">
+<h2 class="h" style="grid-column:1/-1;margin:0;font-size:28px">Send a message</h2>
+<label class="f" style="grid-column:1/-1">What is it about?<select><option>A course or booking</option><option>Corporate training</option><option>Services or a site survey</option><option>My student account or certificate</option><option>Something else</option></select></label>
+<label class="f">Name<input type="text"></label>
+<label class="f">Phone<input type="tel"></label>
+<label class="f" style="grid-column:1/-1">Email<input type="email"></label>
+<label class="f" style="grid-column:1/-1">Message<textarea rows="6"></textarea></label>
+<div style="grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><span style="font-size:14px;color:#5F6582">Already a student? <a href="Login.html" style="font-weight:600">Sign in</a> to see your class details.</span><button type="button" class="btn btn-p">Send message</button></div>
+</form>
+</section>
+<footer class="kv-footer" style="background:#12163A;color:rgba(255,255,255,.75);padding:72px 0 32px;font-family:Inter,sans-serif">
+<div class="kv-wrap">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<a href="index.html" aria-label="Kenvision Techniks home" style="align-self:flex-start"><img src="assets/logo-white.svg" alt="KenVision – Train. Equip. Perfect" style="height:60px;width:auto;display:block"></a>
+<p style="margin:0;line-height:1.6;font-size:14px">Q7–Q9 Feliz Building, Kahawa Sukari Avenue, Nairobi</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:15px"><div style="color:#FFFFFF;font-weight:600">Training</div><a href="Schedule.html">Training schedule</a><a href="Corporate.html">Corporate training</a><a href="Verify.html">Verify a certificate</a><a href="Login.html">Student login</a></div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:15px"><div style="color:#FFFFFF;font-weight:600">Company</div><a href="Services.html">Services</a><a href="About.html">About</a><a href="Policies.html">Terms, policies &amp; FAQ</a><a href="Contact.html">Contact us</a></div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:15px"><div style="color:#FFFFFF;font-weight:600">Contact</div><span>+254 725 579 251 (general)</span><span>+254 731 983 371 (training)</span><span>info@kenvisiontechniks.com</span><span>ken_trainers@kenvisiontechniks.com</span></div>
+</div>
+<div style="border-top:1px solid rgba(255,255,255,.12);margin-top:56px;padding-top:24px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px"><span>© 2026 Kenvision Techniks Ltd · Reg. No. C.140996</span><span>@Ken_Trainers</span></div>
+</div>
+</footer>
+</div>
+</template>
+<div id="dc-root"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+<script src="dc-lite.js"></script>
+<script src="site.js"></script>
+<script src="screens.js"></script>
+<script src="cms-overrides.js"></script>
+</body>
+</html>

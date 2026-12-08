@@ -1,0 +1,68 @@
+[
+  {
+    "file": "about-workshop.jpg",
+    "width": 1168,
+    "height": 880,
+    "format": "jpeg"
+  },
+  {
+    "file": "disc-security.jpg",
+    "width": 1168,
+    "height": 880,
+    "format": "jpeg"
+  },
+  {
+    "file": "hdr-intake-ecu.jpg",
+    "width": 1344,
+    "height": 752,
+    "format": "jpeg"
+  },
+  {
+    "file": "hdr-schedule.jpg",
+    "width": 1344,
+    "height": 752,
+    "format": "jpeg"
+  },
+  {
+    "file": "hero-poster.jpg",
+    "width": 1280,
+    "height": 720,
+    "format": "jpeg"
+  },
+  {
+    "file": "logo-white.png",
+    "width": 699,
+    "height": 295,
+    "format": "png"
+  },
+  {
+    "file": "logo.png",
+    "width": 281,
+    "height": 120,
+    "format": "png"
+  },
+  {
+    "file": "svc-control-room.jpg",
+    "width": 1344,
+    "height": 752,
+    "format": "jpeg"
+  },
+  {
+    "file": "svc-electric-fence.jpg",
+    "width": 1344,
+    "height": 752,
+    "format": "jpeg"
+  },
+  {
+    "file": "svc-hero-cctv-exterior.jpg",
+    "width": 1344,
+    "height": 752,
+    "format": "jpeg"
+  },
+  {
+    "file": "svc-intruder-alarm.jpg",
+    "width": 1344,
+    "height": 752,
+    "format": "jpeg"
+  }
+]

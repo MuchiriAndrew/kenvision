@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking confirmation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F3C9A}a:hover{color:#222C78}
+.h{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-0.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:6px;font:600 15px Inter,sans-serif;text-decoration:none;box-sizing:border-box;cursor:pointer;border:none}
+.btn-p{background:#2F3C9A;color:#fff}.btn-p:hover{background:#222C78}
+.btn-q{background:transparent;color:#2F3C9A;border:1.5px solid #CDD1E0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.card{background:#fff;border:1px solid #E3E5EF;border-radius:10px;padding:32px}
+.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#3B4160}
+.f input,.f select{height:48px;border:1px solid #CDD1E0;border-radius:6px;padding:0 14px;font:16px Inter,sans-serif;color:#12163A;background:#fff}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pm{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;padding:18px;border-radius:10px;font:15px Inter,sans-serif;color:#12163A;cursor:pointer;background:#fff}
+@media (max-width:760px){.g2{grid-template-columns:1fr}}
+</style>
+
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<template id="dc-template">
+
+<div style="font-family:Inter,sans-serif;color:#12163A;background:#F5F6FA;min-height:100%">
+<header class="kv-header"><div class="kv-wrap kv-header-row">
+<a href="index.html" aria-label="Kenvision Techniks home"><img src="assets/logo.png" alt="KenVision – Train. Equip. Perfect" style="height:52px;width:auto;display:block"></a>
+<nav class="kv-nav" aria-label="Main"><a href="Schedule.html" aria-current="page">Training schedule</a><a href="Corporate.html">Corporate training</a><a href="Services.html">Services</a><a href="About.html">About</a><a href="Contact.html">Contact</a></nav>
+<div class="kv-actions"><a class="kv-btn kv-btn-o" href="Login.html">Student login</a><a class="kv-btn kv-btn-p" href="Schedule.html">Apply now</a>
+<button type="button" class="kv-menu-btn" aria-label="Menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#12163A" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div>
+</div></header>
+<div class="wrap" style="padding-top:40px;padding-bottom:96px">
+<ol style="list-style:none;margin:0 0 32px;padding:0;display:flex;gap:12px;flex-wrap:wrap" aria-label="Progress">
+<li style="display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px"><span style="width:32px;height:32px;border-radius:50%;background:#2F3C9A;color:#fff;display:flex;align-items:center;justify-content:center">1</span><span>Details</span><span aria-hidden="true" style="width:40px;height:1px;background:#CDD1E0;margin-left:6px"></span></li>
+<li style="display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px"><span style="width:32px;height:32px;border-radius:50%;background:#2F3C9A;color:#fff;display:flex;align-items:center;justify-content:center">2</span><span>Payment</span><span aria-hidden="true" style="width:40px;height:1px;background:#CDD1E0;margin-left:6px"></span></li>
+<li style="display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px"><span style="width:32px;height:32px;border-radius:50%;background:{{stepColor}};color:#fff;display:flex;align-items:center;justify-content:center">3</span><span>Confirmation</span></li>
+</ol>
+<div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">
+
+<sc-if value="{{paid}}" hint-placeholder-val="{{ true }}">
+<div class="card" style="display:flex;flex-direction:column;gap:18px;align-items:flex-start;border-top:4px solid #1E7B3C">
+<div class="kv-pop" style="width:64px;height:64px;border-radius:50%;background:#E6F4EA;display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1E7B3C" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div>
+<h1 class="h" style="margin:0;font-size:34px">You're booked</h1>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#3B4160">Payment received by {{methodName}} for <strong>Practical ECU Programming &amp; Remapping</strong>, 16–20 Nov 2026. Your receipt and student portal login are on their way to your email.</p>
+<dl style="margin:0;width:100%;display:grid;grid-template-columns:180px minmax(0,1fr);row-gap:10px;column-gap:16px;font-size:15px;padding:16px 0;border-top:1px solid #E3E5EF;border-bottom:1px solid #E3E5EF">
+<dt style="color:#5F6582">Booking reference</dt><dd style="margin:0;font-family:monospace;font-weight:700">KVT-BK-2611-0412 <span style="font-family:Inter;font-weight:400;color:#5F6582">(sample)</span></dd>
+<dt style="color:#5F6582">Amount paid</dt><dd style="margin:0;font-weight:700">USD 600</dd>
+<dt style="color:#5F6582">Reporting time</dt><dd style="margin:0">Mon 16 Nov, 08:30 at Beam Auto, Nairobi</dd>
+</dl>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-p" href="Portal-Dashboard.html">Go to student portal</a><a class="btn btn-q" href="#receipt">Download receipt</a></div>
+</div>
+<div class="card">
+<h2 class="h" style="margin:0 0 14px;font-size:22px">What happens next</h2>
+<ol style="margin:0;padding-left:20px;line-height:1.9;color:#3B4160">
+<li>Check your email for your portal login (look in spam if it hasn't arrived in 10 minutes).</li>
+<li>Sign in to see your timetable, venue map and joining instructions.</li>
+<li>Arrive by 08:30 on the first day with your confirmation email.</li>
+</ol>
+</div>
+</sc-if>
+
+<sc-if value="{{pending}}" hint-placeholder-val="{{ false }}">
+<div class="card" style="display:flex;flex-direction:column;gap:18px;align-items:flex-start;border-top:4px solid #B26A00">
+<div class="kv-pop" style="width:64px;height:64px;border-radius:50%;background:#FFF1DB;display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8A4B00" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></div>
+<h1 class="h" style="margin:0;font-size:34px">Your place is reserved</h1>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#3B4160">We've held a seat on <strong>Practical ECU Programming &amp; Remapping</strong>, 16–20 Nov 2026. It's confirmed once your {{methodName}} payment is received; then your receipt and portal login are emailed to you.</p>
+<sc-if value="{{isBank}}" hint-placeholder-val="{{ true }}">
+<div style="width:100%;box-sizing:border-box;background:#F5F6FA;border-radius:10px;padding:18px 20px;font-size:15px;line-height:1.7"><strong>Bank details:</strong> <span class="ph" style="color:#5F6582;font-style:italic">[bank name, account and branch from Ken]</span><br>Reference: <strong style="font-family:monospace">KVT-BK-2611-0412</strong></div>
+</sc-if>
+<sc-if value="{{isCash}}" hint-placeholder-val="{{ false }}">
+<div style="width:100%;box-sizing:border-box;background:#F5F6FA;border-radius:10px;padding:18px 20px;font-size:15px;line-height:1.7"><strong>Pay at:</strong> Kenvision Techniks Talent Centre, Q7–Q9 Feliz Building, Kahawa Sukari Avenue, Nairobi.<br>Pay by <strong>11 Nov 2026</strong> to keep your place. Quote reference <strong style="font-family:monospace">KVT-BK-2611-0412</strong>.</div>
+</sc-if>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-p" href="Payment.html">Pay by M-Pesa instead</a><a class="btn btn-q" href="Contact.html">Contact us</a></div>
+</div>
+</sc-if>
+
+<sc-if value="{{failed}}" hint-placeholder-val="{{ false }}">
+<div class="card" style="display:flex;flex-direction:column;gap:18px;align-items:flex-start;border-top:4px solid #B3261E" role="alert">
+<div class="kv-pop" style="width:64px;height:64px;border-radius:50%;background:#FDECEA;display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#B3261E" stroke-width="2.4" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"></path></svg></div>
+<h1 class="h" style="margin:0;font-size:34px">Payment didn't go through</h1>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#3B4160">Nothing was charged. This usually happens when the M-Pesa prompt times out or the PIN is cancelled. Your details are saved, so you can try again straight away.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-p" href="Payment.html">Try again</a><a class="btn btn-q" href="Contact.html">Get help</a></div>
+</div>
+</sc-if>
+</div>
+
+<aside class="card" style="flex:1 1 320px;display:flex;flex-direction:column;gap:14px">
+<div style="font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5F6582">Your booking</div>
+<div style="font-weight:700;font-size:19px;line-height:1.35">Practical ECU Programming &amp; Remapping Skills</div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:15px;padding:16px 0;border-top:1px solid #E3E5EF;border-bottom:1px solid #E3E5EF">
+<div style="display:flex;justify-content:space-between"><span style="color:#5F6582">Intake</span><span>AWEPR/06</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#5F6582">Dates</span><span>16–20 Nov 2026</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#5F6582">Venue</span><span>Beam Auto, Nairobi</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#5F6582">Payment</span><span>{{methodName}}</span></div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-weight:600">Total</span><span class="h" style="font-size:30px;font-weight:700">USD 600</span></div>
+<span class="pill" style="align-self:flex-start;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;background:{{badgeBg}};color:{{badgeFg}}">{{badge}}</span>
+</aside>
+</div>
+</div>
+<footer class="kv-footer" style="background:#12163A;color:rgba(255,255,255,.75);padding:72px 0 32px;font-family:Inter,sans-serif">
+<div class="kv-wrap">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<a href="index.html" aria-label="Kenvision Techniks home" style="align-self:flex-start"><img src="assets/logo-white.png" alt="KenVision – Train. Equip. Perfect" style="height:60px;width:auto;display:block"></a>
+<p style="margin:0;line-height:1.6;font-size:14px">Q7–Q9 Feliz Building, Kahawa Sukari Avenue, Nairobi</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:15px"><div style="color:#FFFFFF;font-weight:600">Training</div><a href="Schedule.html">Training schedule</a><a href="Corporate.html">Corporate training</a><a href="Verify.html">Verify a certificate</a><a href="Login.html">Student login</a></div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:15px"><div style="color:#FFFFFF;font-weight:600">Company</div><a href="Services.html">Services</a><a href="About.html">About</a><a href="Policies.html">Terms, policies &amp; FAQ</a><a href="Contact.html">Contact us</a></div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:15px"><div style="color:#FFFFFF;font-weight:600">Contact</div><span>+254 725 579 251 (general)</span><span>+254 731 983 371 (training)</span><span>info@kenvisiontechniks.com</span><span>ken_trainers@kenvisiontechniks.com</span></div>
+</div>
+<div style="border-top:1px solid rgba(255,255,255,.12);margin-top:56px;padding-top:24px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px"><span>© 2026 Kenvision Techniks Ltd · Reg. No. C.140996</span><span>@Ken_Trainers</span></div>
+</div>
+</footer>
+</div>
+</template>
+<div id="dc-root"></div>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    let q = {};
+    try { q = Object.fromEntries(new URLSearchParams(location.search)); } catch (e) {}
+    const status = ['paid', 'pending', 'failed'].includes(q.status) ? q.status : 'paid';
+    const names = { mpesa: 'M-Pesa', paypal: 'PayPal', bank: 'bank transfer', cash: 'cash' };
+    const methodName = names[q.method] || 'M-Pesa';
+    const badge = { paid: ['Paid', '#E6F4EA', '#1E6B35'], pending: ['Awaiting payment', '#FFF1DB', '#8A4B00'], failed: ['Not paid', '#FDECEA', '#9B2A22'] }[status];
+    return {
+      paid: status === 'paid', pending: status === 'pending', failed: status === 'failed',
+      isBank: q.method === 'bank', isCash: q.method === 'cash', methodName,
+      badge: badge[0], badgeBg: badge[1], badgeFg: badge[2],
+      stepColor: status === 'failed' ? '#B3261E' : status === 'pending' ? '#B26A00' : '#2F3C9A'
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+<script src="site.js"></script>
+<script src="screens.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+Inter and Inter Tight are self-hosted from Google Fonts. Both use the SIL Open Font License 1.1.
+Sources: https://github.com/rsms/inter and https://github.com/google/fonts/tree/main/ofl/intertight

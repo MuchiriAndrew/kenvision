@@ -1,0 +1,145 @@
+{
+  "checkedAt": "2026-12-03T08:27:45.110Z",
+  "site": "https://kenvision.mkbuilds.live",
+  "cms": "https://kenvision-cms.mkbuilds.live/admin",
+  "desktop": [
+    {
+      "path": "/schedule",
+      "broken": [],
+      "heading": "Training schedule 2026/27",
+      "localUrls": [],
+      "overflow": false
+    },
+    {
+      "path": "/schedule/awepr-01",
+      "broken": [],
+      "heading": "Practical ECU Programming & Remapping",
+      "localUrls": [],
+      "overflow": false
+    },
+    {
+      "path": "/about",
+      "broken": [],
+      "heading": "Train. Equip. Perfect.",
+      "localUrls": [],
+      "overflow": false
+    },
+    {
+      "path": "/corporate",
+      "broken": [],
+      "heading": "Practical skills for your whole team",
+      "localUrls": [],
+      "overflow": false
+    },
+    {
+      "path": "/services",
+      "broken": [],
+      "heading": "Security and smart infrastructure, designed and installed",
+      "localUrls": [],
+      "overflow": false
+    },
+    {
+      "path": "/contact",
+      "broken": [],
+      "heading": "Talk to us",
+      "localUrls": [],
+      "overflow": false
+    },
+    {
+      "path": "/policies",
+      "broken": [],
+      "heading": "Booking policies & FAQ",
+      "localUrls": [],
+      "overflow": false
+    },
+    {
+      "path": "/apply/awepr-01",
+      "broken": [],
+      "heading": " Your details ",
+      "localUrls": [],
+      "overflow": false
+    },
+    {
+      "path": "/login",
+      "broken": [],
+      "heading": "Sign in",
+      "localUrls": [],
+      "overflow": false
+    },
+    {
+      "path": "/verify",
+      "broken": [],
+      "heading": "Check a Kenvision certificate",
+      "localUrls": [],
+      "overflow": false
+    }
+  ],
+  "mobile": [
+    {
+      "path": "/",
+      "broken": [],
+      "heading": "We frown at paper hunters. We smile at skill seekers.",
+      "overflow": false
+    },
+    {
+      "path": "/schedule",
+      "broken": [],
+      "heading": "Training schedule 2026/27",
+      "overflow": false
+    },
+    {
+      "path": "/schedule/awepr-01",
+      "broken": [],
+      "heading": "Practical ECU Programming & Remapping",
+      "overflow": false
+    },
+    {
+      "path": "/about",
+      "broken": [],
+      "heading": "Train. Equip. Perfect.",
+      "overflow": false
+    },
+    {
+      "path": "/corporate",
+      "broken": [],
+      "heading": "Practical skills for your whole team",
+      "overflow": false
+    },
+    {
+      "path": "/services",
+      "broken": [],
+      "heading": "Security and smart infrastructure, designed and installed",
+      "overflow": false
+    },
+    {
+      "path": "/contact",
+      "broken": [],
+      "heading": "Talk to us",
+      "overflow": false
+    },
+    {
+      "path": "/policies",
+      "broken": [],
+      "heading": "Booking policies & FAQ",
+      "overflow": false
+    },
+    {
+      "path": "/apply/awepr-01",
+      "broken": [],
+      "heading": " Your details ",
+      "overflow": false
+    },
+    {
+      "path": "/login",
+      "broken": [],
+      "heading": "Sign in",
+      "overflow": false
+    },
+    {
+      "path": "/verify",
+      "broken": [],
+      "heading": "Check a Kenvision certificate",
+      "overflow": false
+    }
+  ]
+}

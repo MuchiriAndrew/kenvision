@@ -1,0 +1,38 @@
+services:
+  payload:
+    image: node:20-alpine
+    ports:
+      - '3001:3000'
+    volumes:
+      - .:/home/node/app
+      - node_modules:/home/node/app/node_modules
+    working_dir: /home/node/app
+    command: sh -c "corepack enable && corepack prepare pnpm@latest --activate && pnpm install && pnpm dev"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgres://payload:payload-local@postgres:5432/kenvision
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kenvision
+      POSTGRES_USER: payload
+      POSTGRES_PASSWORD: payload-local
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U payload -d kenvision']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
+  node_modules:

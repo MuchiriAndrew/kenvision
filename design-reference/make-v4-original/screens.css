@@ -1,0 +1,6 @@
+.kv-screens-btn{position:fixed;right:20px;bottom:20px;z-index:9999;min-height:44px;padding:0 18px;border:none;border-radius:999px;background:#12163A;color:#fff;font:600 14px Inter,system-ui,sans-serif;outline:1.5px solid rgba(255,255,255,.55);box-shadow:0 8px 24px rgba(18,22,58,.3);cursor:pointer}
+.kv-screens{position:fixed;right:20px;bottom:76px;z-index:9999;width:260px;max-height:70vh;overflow:auto;background:#fff;border:1px solid #E3E5EF;border-radius:12px;box-shadow:0 16px 40px rgba(18,22,58,.2);padding:8px 0;font:14px Inter,system-ui,sans-serif}
+.kv-screens-h{padding:10px 16px 4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5F6582}
+.kv-screens a{display:block;padding:8px 16px;color:#12163A;text-decoration:none}
+.kv-screens a:hover{background:#F5F6FA}
+.kv-screens a[aria-current="page"]{color:#2F3C9A;font-weight:600;background:#EEF0F8}

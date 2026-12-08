@@ -1,0 +1,2 @@
+<script setup lang="ts">defineProps<{error:any}>()</script>
+<template><main class="public-section kv-wrap"><p class="eyebrow">Kenvision Techniks · {{error.statusCode}}</p><h1>{{error.statusCode===404?'Page not found':'We couldn’t load this page'}}</h1><p>Please try again or contact our training team.</p><div class="public-actions"><a href="/" class="kv-btn kv-btn-p">Back to home</a><a href="/contact" class="kv-btn kv-btn-o">Contact us</a></div></main></template>

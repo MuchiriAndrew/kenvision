@@ -1,0 +1,2 @@
+<script setup lang="ts">defineProps<{item:any}>()</script>
+<template><article class="public-card"><CmsImage :media="item.courses?.[0]?.image"/><div><p class="eyebrow">{{item.category}}</p><h3><NuxtLink :to="`/schedule/${item.slug||item.id}`">{{item.name}}</NuxtLink></h3><p>{{portalDate(item.startsAt)}} – {{portalDate(item.endsAt)}}</p><p>{{item.venue}}</p><strong>{{portalMoney(item.fee,item.currency)}}</strong><p><NuxtLink :to="`/schedule/${item.slug||item.id}`">View intake →</NuxtLink></p></div></article></template>

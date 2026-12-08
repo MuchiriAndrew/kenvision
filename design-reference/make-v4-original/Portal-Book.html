@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student portal – Book a class</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F3C9A}a:hover{color:#222C78}
+.h{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-0.02em}
+.kd-bg{min-height:100vh;overflow-x:clip;padding:0;background:#F6F7FB;box-sizing:border-box;font-family:Inter,sans-serif;color:#12163A;
+}
+.kd-shell{width:100%;min-height:100vh;margin:0;background:#F6F7FB;border:0;border-radius:0;box-shadow:none;padding:24px 40px 48px;box-sizing:border-box}
+.kd-top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.kd-pills{display:flex;gap:4px;background:#fff;border-radius:999px;padding:6px;box-shadow:0 1px 2px rgba(18,22,58,.04);overflow-x:auto;max-width:100%}
+.kd-pills>a,.kd-pills>span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;min-height:40px;padding:0 14px;border-radius:999px;font:500 15px Inter,sans-serif;color:#3B4160;text-decoration:none;transition:background .2s ease,color .2s ease}
+.kd-pills a:hover{background:#F1F3F9;color:#12163A}
+.kd-pills a.on{background:#2F3C9A;color:#fff}
+.kd-pills span.soon{color:#8A8FA8}
+.kd-soon{font-size:11px;font-weight:600;background:#F1F3F9;color:#5F6582;border-radius:999px;padding:2px 8px}
+.kd-right{display:flex;align-items:center;gap:12px}
+.kd-icon{width:48px;height:48px;border-radius:50%;background:#fff;border:none;display:inline-flex;align-items:center;justify-content:center;position:relative;cursor:pointer;box-shadow:0 1px 2px rgba(18,22,58,.05);color:#12163A}
+.kd-dot{position:absolute;top:12px;right:13px;width:8px;height:8px;border-radius:50%;background:#E3262E;border:2px solid #fff}
+.kd-user{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:6px 14px 6px 6px;box-shadow:0 1px 2px rgba(18,22,58,.05)}
+.kd-av{width:38px;height:38px;border-radius:50%;background:#2F3C9A;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+.kd-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:32px 0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;box-sizing:border-box;border:none;cursor:pointer;white-space:nowrap}
+.btn-p{background:#2F3C9A;color:#fff}.btn-p:hover{background:#222C78;color:#fff}
+.btn-o{background:#fff;color:#12163A;border:1px solid #E3E5EF}.btn-o:hover{background:#F7F8FC}
+.btn-w{background:#fff;color:#12163A}
+.btn-g{background:#1E6B35;color:#fff}
+.btn-r{background:#fff;color:#9B2A22;border:1px solid #F0C9C5}
+.btn-q{background:#fff;color:#2F3C9A;border:1px solid #E3E5EF}
+.card{background:#fff;border-radius:22px;padding:24px;box-shadow:0 1px 2px rgba(18,22,58,.04)}
+.lbl{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#5F6582}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;white-space:nowrap}
+.ok{background:#E6F4EA;color:#1E6B35}.warn{background:#FFF1DB;color:#8A4B00}.bad{background:#FDECEA;color:#9B2A22}.info{background:#EEF0F8;color:#2F3C9A}.mute{background:#F1F2F7;color:#4A4F6A}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:12px;color:#5F6582;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:12px 16px;border-bottom:1px solid #EEF0F5;white-space:nowrap}
+.tbl td{padding:14px 16px;border-bottom:1px solid #EEF0F5;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.ph{color:#5F6582;font-style:italic}
+.tabs{display:flex;gap:4px;background:#fff;border-radius:999px;padding:5px;margin-bottom:20px;width:max-content;max-width:100%;overflow-x:auto}
+.tabs a{padding:9px 16px;border-radius:999px;text-decoration:none;color:#5F6582;font-weight:600;font-size:14px;white-space:nowrap}
+.tabs a.on{background:#12163A;color:#fff}
+.bar{height:6px;border-radius:3px;background:#E9ECF4;overflow:hidden;width:90px}
+.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#3B4160}
+/* KPI cards */
+.kpi{display:flex;flex-direction:column;gap:18px;text-decoration:none;color:#12163A}
+.kpi-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:17px;color:#3B4160}
+.kpi-ic{width:46px;height:46px;border-radius:50%;background:#F1F3F9;color:#12163A;display:flex;align-items:center;justify-content:center;flex:none}
+.kpi-n{font-family:'Inter Tight',Inter,sans-serif;font-size:44px;font-weight:700;letter-spacing:-0.03em;line-height:1}
+.kpi-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:#5F6582;flex-wrap:wrap}
+.up{color:#1E7B3C;font-weight:600}.down{color:#C81E27;font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700}
+.chip-up{background:#DFF5E5;color:#14612C}
+.more{width:36px;height:36px;border-radius:50%;border:none;background:transparent;cursor:pointer;color:#5F6582;font-size:20px;line-height:1}
+/* bar chart */
+.chart{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;margin-top:20px}
+.yax{display:flex;flex-direction:column;justify-content:space-between;height:240px;font-size:13px;color:#8A8FA8;text-align:right}
+.plot{position:relative;height:240px;display:flex;align-items:flex-end;gap:12px;border-bottom:1px dashed #E3E5EF;background:repeating-linear-gradient(180deg,transparent 0 59px,#EEF0F5 59px 60px)}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;cursor:pointer;background:none;border:none;padding:0}
+.barv{width:100%;border-radius:10px 10px 6px 6px;background:repeating-linear-gradient(135deg,#EEF0F5 0 6px,#F7F8FB 6px 12px);transition:height .6s cubic-bezier(.2,.7,.2,1),background .2s ease}
+.col:hover .barv:not(.sel){background:repeating-linear-gradient(135deg,#DCE2F2 0 6px,#EEF1F9 6px 12px)}
+.barv.sel{background:repeating-linear-gradient(135deg,#E3262E 0 7px,#EC4D53 7px 14px)}
+.xax{display:flex;gap:12px;margin-left:52px;margin-top:10px}
+.xax span{flex:1;min-width:0;overflow:hidden;text-align:center;font-size:13px;color:#8A8FA8}
+.xax span.sel{color:#12163A;font-weight:600}
+.tip{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);background:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(18,22,58,.16);padding:10px 14px;font-size:13px;white-space:nowrap;z-index:2;text-align:left}
+.tip b{display:block;font-size:12px;color:#5F6582;font-weight:500;margin-bottom:4px}
+.dotc{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+/* lists */
+.li{display:flex;align-items:center;gap:16px;padding:12px;border-radius:18px;background:#F7F8FB}
+.thumb{width:72px;height:72px;border-radius:14px;object-fit:cover;flex:none;background:#E9ECF4}
+.flag{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+.hbar{height:8px;border-radius:999px;background:#EEF0F5;overflow:hidden}
+.hbar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2F3C9A,#6B76D1)}
+@media (max-width:900px){.kd-shell{padding:16px 16px 32px}.kpi-n{font-size:36px}}
+@media (max-width:600px){.plot,.xax{gap:4px}.xax span{font-size:11px}.barv{border-radius:6px 6px 3px 3px}.card{padding:18px}.tip{left:auto;right:0;transform:none}.kd-head h1{font-size:30px}}
+</style>
+
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<template id="dc-template">
+
+<div class="kd-bg">
+<div class="kd-shell">
+<div class="kd-top">
+<a href="Portal-Dashboard.html" aria-label="Kenvision home"><img src="assets/logo.png" alt="KenVision – Train. Equip. Perfect" style="height:48px;width:auto;display:block"></a>
+<nav class="kd-pills" aria-label="Sections"><a href="Portal-Dashboard.html">Dashboard</a>
+<a href="Portal-Classes.html">My classes</a>
+<a class="on" href="Portal-Book.html" aria-current="page">Book a class</a>
+<a href="Portal-Payments.html">Payments</a>
+<a href="Portal-Resources.html">Resources</a>
+<a href="Portal-Certificates.html">Certificates</a></nav>
+<div class="kd-right">
+<button type="button" class="kd-icon" aria-label="Notifications, 3 new"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4"></path></svg><span class="kd-dot"></span></button>
+<div class="kd-user"><span class="kd-av" aria-hidden="true">AO</span><span style="display:flex;flex-direction:column;line-height:1.2"><strong style="font-size:15px">Amina Odhiambo</strong><span style="font-size:12px;color:#5F6582">Student · sample</span></span><a href="Login.html" aria-label="Account menu" style="color:#5F6582;display:flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a></div>
+</div>
+</div>
+<main>
+<div class="kd-head">
+<div><h1 class="h" style="margin:0;font-size:32px">Book a class</h1></div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="btn btn-o" href="Portal-Book.html">Book another course</a></div>
+</div>
+
+<sc-if value="{{active}}" hint-placeholder-val="{{ true }}">
+<div style="background:#FFFFFF;border:1px solid #E3E5EF;border-radius:10px;padding:16px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:24px">
+<span class="pill" style="background:#E6F4EA;color:#1E6B35">Account active</span>
+<span style="color:#3B4160;font-size:15px">Active until <strong style="color:#12163A">20 Nov 2027</strong>. You can book and pay for any upcoming intake below.</span>
+<span class="ph" style="font-size:13px;margin-left:auto">[Expiry rule to confirm with Ken, e.g. 12 months after your latest course]</span>
+</div>
+</sc-if>
+<sc-if value="{{expired}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="background:#FDECEA;border:1px solid #F3B9B4;border-radius:10px;padding:20px 24px;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:24px">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B3261E" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>
+<div style="flex:1 1 360px"><div style="font-weight:700;color:#8C1D18">Your account expired on 2 Oct 2026</div><div style="color:#3B4160;margin-top:6px;line-height:1.6">You can still view your classes, receipts and certificates, but you can't book from the portal. Renew your account, or apply for a new course on the website.</div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-p" href="#renew">Renew account</a><a class="btn btn-o" href="Schedule.html">Apply on the website</a></div>
+</div>
+</sc-if>
+
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+<section style="flex:999 1 560px;min-width:0">
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px" role="group" aria-label="Filter by discipline">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
+<sc-if value="{{c.on}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn" aria-pressed="true" style="background:#2F3C9A;color:#fff;border-radius:999px">{{c.label}}</button></sc-if>
+<sc-if value="{{c.off}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn-o" aria-pressed="false" onClick="{{c.pick}}" style="border-radius:999px">{{c.label}}</button></sc-if>
+</sc-for>
+</div>
+<div class="card" style="padding:4px 24px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<div style="display:flex;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid #E3E5EF;flex-wrap:wrap">
+<div style="min-width:120px"><div class="h" style="font-weight:700;font-size:18px;color:#2F3C9A">{{r.dates}}</div><div style="color:#5F6582;font-size:13px">{{r.days}}</div></div>
+<div style="flex:1;min-width:220px"><div style="font-weight:600">{{r.course}}</div><div style="color:#5F6582;font-size:13px;margin-top:3px">{{r.code}} · {{r.venue}}</div></div>
+<div style="min-width:96px;font-weight:700">{{r.fee}}</div>
+<sc-if value="{{r.booked}}" hint-placeholder-val="{{ false }}"><span class="pill" style="background:#EEF0F8;color:#2F3C9A;min-width:120px;justify-content:center">Booked</span></sc-if>
+<sc-if value="{{r.sel}}" hint-placeholder-val="{{ false }}"><span class="pill" style="background:#2F3C9A;color:#fff;min-width:120px;justify-content:center">Selected</span></sc-if>
+<sc-if value="{{r.can}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn-p" onClick="{{r.pick}}" style="min-width:120px">Book &amp; pay</button></sc-if>
+<sc-if value="{{r.locked}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn" disabled style="min-width:120px;background:#F1F2F7;color:#6B7090;cursor:not-allowed">Account expired</button></sc-if>
+</div>
+</sc-for>
+</div>
+<nav aria-label="Pages" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px">
+<span style="color:#5F6582;font-size:14px">Showing {{from}}–{{to}} of {{total}} classes</span>
+<div style="display:flex;gap:6px;align-items:center">
+<button type="button" class="btn btn-o" onClick="{{prev}}" disabled="{{atFirst}}" aria-label="Previous page">← Prev</button>
+<sc-for list="{{pages}}" as="p" hint-placeholder-count="3">
+<sc-if value="{{p.on}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn" aria-current="page" style="background:#2F3C9A;color:#fff;min-width:44px;padding:0">{{p.n}}</button></sc-if>
+<sc-if value="{{p.off}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn-o" onClick="{{p.go}}" aria-label="Page {{p.n}}" style="min-width:44px;padding:0">{{p.n}}</button></sc-if>
+</sc-for>
+<button type="button" class="btn btn-o" onClick="{{next}}" disabled="{{atLast}}" aria-label="Next page">Next →</button>
+</div>
+</nav>
+</section>
+
+<aside class="card" style="flex:1 1 340px;display:flex;flex-direction:column;gap:16px">
+<sc-if value="{{noPick}}" hint-placeholder-val="{{ true }}">
+<div class="lbl">Checkout</div>
+<div style="color:#5F6582;line-height:1.6">Choose an intake to book. Your name, email and phone are filled in from your profile.</div>
+</sc-if>
+<sc-if value="{{paying}}" hint-placeholder-val="{{ false }}">
+<div class="lbl">Checkout</div>
+<div style="font-weight:700;font-size:18px;line-height:1.35">{{pick.course}}</div>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:15px;padding:14px 0;border-top:1px solid #E3E5EF;border-bottom:1px solid #E3E5EF">
+<div style="display:flex;justify-content:space-between"><span style="color:#5F6582">Dates</span><span>{{pick.dates}}</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#5F6582">Intake</span><span>{{pick.code}}</span></div>
+<div style="display:flex;justify-content:space-between"><span style="color:#5F6582">Trainee</span><span>Amina Odhiambo</span></div>
+</div>
+<div role="radiogroup" aria-label="Payment method" style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{methods}}" as="m" hint-placeholder-count="3">
+<sc-if value="{{m.on}}" hint-placeholder-val="{{ false }}"><button type="button" role="radio" aria-checked="true" class="btn" style="justify-content:flex-start;background:#F7F8FD;border:2px solid #2F3C9A;color:#12163A;text-align:left">{{m.t}}</button></sc-if>
+<sc-if value="{{m.off}}" hint-placeholder-val="{{ true }}"><button type="button" role="radio" aria-checked="false" class="btn btn-o" onClick="{{m.pick}}" style="justify-content:flex-start;text-align:left">{{m.t}}</button></sc-if>
+</sc-for>
+</div>
+<sc-if value="{{mpesa}}" hint-placeholder-val="{{ true }}"><div style="font-size:14px;color:#3B4160;background:#F5F6FA;border-radius:8px;padding:12px 14px">We'll send a payment prompt to your saved number <strong>07•• ••• 123</strong>.</div></sc-if>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-weight:600">Total</span><span class="h" style="font-size:28px;font-weight:700">{{pick.fee}}</span></div>
+<button type="button" class="btn btn-p" onClick="{{pay}}">Pay {{pick.fee}}</button>
+<button type="button" class="btn btn-o" onClick="{{cancel}}">Cancel</button>
+</sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div style="width:48px;height:48px;border-radius:50%;background:#E6F4EA;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1E7B3C" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div>
+<div class="h" style="font-size:24px;font-weight:700">You're booked</div>
+<div style="color:#3B4160;line-height:1.6"><strong>{{pick.course}}</strong>, {{pick.dates}}, is now in My classes. Your receipt is in Payments.</div>
+<a class="btn btn-p" href="Portal-Classes.html">Go to My classes</a>
+<button type="button" class="btn btn-o" onClick="{{cancel}}">Book another</button>
+</sc-if>
+</aside>
+</div>
+
+</main>
+</div>
+</div>
+</template>
+<div id="dc-root"></div>
+<script type="text/x-dc" data-dc-script data-props='{"expired":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { cat: 'All', pick: null, paid: false, method: 'mpesa', page: 1 }; }
+  renderVals() {
+    const expired = !!this.props.expired;
+    const K = 'Talent Centre', S = 'Security Systems', A = 'Automotive', E = 'Electrical & Power', I = 'ICT & Technical', P = 'Professional';
+    const all = [
+      ['9–13 Nov','5 days','Biometric Access Control & Time Attendance',S,'BAC-11/26',K,'KES 30,000'],
+      ['9–13 Nov','5 days','Fire Detection, Suppression & Alarm Systems',S,'FDSIM/2026/11',K,'USD 600'],
+      ['16–20 Nov','5 days','Practical ECU Programming & Remapping',A,'AWEPR/06','Beam Auto','USD 600'],
+      ['16–20 Nov','5 days','Fibre Optic Installation, Maintenance & Repair',I,'FO/Ins/2026/11',K,'KES 40,400'],
+      ['16–27 Nov','10 days','Basic Electricity for the Non-Electrician',E,'BENE/2026/Nov',K,'USD 450'],
+      ['23–27 Nov','5 days','Car Key Programming & Duplication',A,'AKP-026/22/11',K,'KES 47,500'],
+      ['30 Nov–4 Dec','5 days','Practical ECU Programming & Remapping',A,'AWEPR/07','Beam Auto','USD 600'],
+      ['7–11 Dec','5 days','Biometric Access Control & Time Attendance',S,'BAC-12/26',K,'KES 25,000'],
+      ['7–11 Dec','5 days','Executive Public Speaking & Presentation Skills',P,'EPSP/10','Sunstar Hotel','USD 1,500'],
+      ['7–18 Dec','10 days','Generator Synchronisation & UPS (ComAp)',E,'GENSYNK/2026/05',K,'USD 1,300'],
+      ['14–18 Dec','5 days','CCTV Installation over IP & Basic Networking',S,'CCTVI-26/12',K,'KES 20,000'],
+      ['4–8 Jan','5 days','CCTV Control Room Operation & Management',S,'C-RM-27/1',K,'KES 30,000']
+    ].map(r => ({ dates: r[0], days: r[1], course: r[2], cat: r[3], code: r[4], venue: r[5], fee: r[6] }));
+    const cat = this.state.cat, pick = this.state.pick;
+    const shown = cat === 'All' ? all : all.filter(r => r.cat === cat);
+    const per = 5, nPages = Math.max(1, Math.ceil(shown.length / per));
+    const pg = Math.min(this.state.page, nPages);
+    const slice = shown.slice((pg - 1) * per, pg * per);
+    const rows = slice.map(r => {
+      const booked = r.code === 'AWEPR/06';
+      const sel = !!pick && pick.code === r.code && !booked;
+      return { ...r, booked, sel, can: !expired && !booked && !sel, locked: expired && !booked,
+               pick: () => this.setState({ pick: r, paid: false }) };
+    });
+    const methods = [ { id: 'mpesa', t: 'M-Pesa' }, { id: 'paypal', t: 'PayPal or card' }, { id: 'bank', t: 'Bank transfer' } ];
+    return {
+      expired, active: !expired, rows,
+      cats: ['All', S, A, E, I, P].map(l => ({ label: l === 'All' ? 'All' : l, on: l === cat, off: l !== cat, pick: () => this.setState({ cat: l, page: 1 }) })),
+      pick: pick || { course: '', dates: '', code: '', fee: '' },
+      noPick: !pick || expired, paying: !!pick && !this.state.paid && !expired, done: !!pick && this.state.paid && !expired,
+      methods: methods.map(m => ({ ...m, on: m.id === this.state.method, off: m.id !== this.state.method, pick: () => this.setState({ method: m.id }) })),
+      mpesa: this.state.method === 'mpesa',
+      total: shown.length, from: shown.length ? (pg - 1) * per + 1 : 0, to: Math.min(pg * per, shown.length),
+      atFirst: pg <= 1, atLast: pg >= nPages,
+      prev: () => this.setState({ page: Math.max(1, pg - 1) }), next: () => this.setState({ page: Math.min(nPages, pg + 1) }),
+      pages: Array.from({ length: nPages }, (_, i) => ({ n: i + 1, on: i + 1 === pg, off: i + 1 !== pg, go: () => this.setState({ page: i + 1 }) })),
+      pay: () => this.setState({ paid: true }),
+      cancel: () => this.setState({ pick: null, paid: false })
+    };
+  }
+}
+</script>
+<script src="dc-lite.js"></script>
+<script src="site.js"></script>
+<script src="screens.js"></script>
+</body>
+</html>
