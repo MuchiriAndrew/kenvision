@@ -1,7 +1,8 @@
 import { createError, type H3Event } from 'h3'
 export const formHeaders = (event: H3Event) => ({ 'x-kenvision-form-secret': String(useRuntimeConfig(event).cmsFormSecret || '') })
 export async function guardForm(event: H3Event, body: any, name = 'public-form') {
-  rateLimit(event, name, 5, 10 * 60 * 1000)
+  // Phones on one mobile network, or a class on the same Wi-Fi, share an address. Turnstile stops bots.
+  rateLimit(event, name, 20, 10 * 60 * 1000)
   // Honeypots return success to bots, without creating a record or sending mail.
   if (typeof body?.website === 'string' && body.website.trim()) return false
   const config = useRuntimeConfig(event)

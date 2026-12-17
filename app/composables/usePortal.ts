@@ -22,6 +22,7 @@ export const portalDate = (value?: string) =>
         day: "numeric",
         month: "short",
         year: "numeric",
+        timeZone: "Africa/Nairobi",
       })
     : "To be confirmed";
 export const portalMoney = (amount: unknown, currency = "KES") =>

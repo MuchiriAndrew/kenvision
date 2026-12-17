@@ -1,6 +1,10 @@
 # Kenvision × Tumizi production collections
 
-Configured 17 December 2026. This integration belongs to the rebuilt Nuxt/Payload Kenvision platform. The public apex/www domain was temporarily restored to the old WordPress host on 15 December; this work does not change that DNS or integrate the legacy WordPress checkout.
+Configured 17 December 2026. This integration belongs to the rebuilt Nuxt/Payload Kenvision platform.
+
+**Since the evening of 17 December it is connected to the site going live** (`/var/www/kenvision-staging`, CMS on port 3013). That stack reads its own root-only copy, `/var/www/kenvision-staging/shared/tumizi.env`. The callback address registered with Tumizi is unchanged: an exact-match Nginx location on `cms.kenvisiontechniks.com` passes `/api/tumizi/webhook` to port 3013. The older stack on port 3003 no longer receives notifications; it never had a booking or payment. Checked after the move: correct wallet, signed notification 200, forged and unsigned 401, unknown booking 404. No money has been moved.
+
+ The public apex/www domain was temporarily restored to the old WordPress host on 15 December; this work does not change that DNS or integrate the legacy WordPress checkout.
 
 ## Production account
 
@@ -42,11 +46,15 @@ Returning students use the same payment component after Portal → Book a class 
 
 ## Data flow and protections
 
+After a request passes Turnstile, the server returns a signed ticket valid for 45 minutes for that reference and email. The payment page uses it to call `/api/collections/poll` every 4 seconds (10 after two minutes) and shows the result without any clicking; the CMS asks Tumizi at most every ten seconds per booking and otherwise answers from the stored notification.
+
 The browser calls Nuxt `/api/collections/collect` or `/api/collections/status`. Nuxt applies origin checks, rate limits and Turnstile, then forwards the booking details with the existing trusted server header. Payload independently checks the reference/email pair and server-side amount. Only Payload holds the Tumizi API key.
 
 Payload persists a payment attempt in the application's private, read-only **Tumizi** JSON field before contacting Tumizi. Application row locks serialize competing requests. Each attempt has an immutable random external reference, amount, method and timestamp. Tumizi receives that same reference as the idempotency key. A timeout is not treated as a failed payment or permission to submit a new unrelated attempt.
 
 Tumizi notifications are checked using HMAC-SHA256 of `timestamp.rawBody`, constant-time comparison and a five-minute freshness window. The verifier accepts raw JSON and the canonical unescaped representation used by the deployed Tumizi signer, because its HTTP client escapes JSON after signing. A mocked production-sender check established that difference; tampering is still rejected. Even a correctly signed notification causes a fresh authenticated API read. The reconciliation compares external reference, Kenvision wallet ID, KES currency and gross amount; successful automatic admission also requires the exact received amount, receipt number, ledger transaction and no review reason/split receipts.
+
+Staff (Site Settings → Email Settings) are emailed once for each new booking, and once for each payment, saying whether it was confirmed automatically or needs attention.
 
 Booking confirmation uses the existing transaction and application lock. Payment uniqueness and already-confirmed checks prevent duplicate admission records on repeated notifications. Internal verified-payment confirmation is not available through the public request body. Staff retain their normal manual confirmation action. The payment record notes that it was confirmed against Tumizi.
 

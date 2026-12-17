@@ -25,6 +25,7 @@ before(async()=>{
   else if(req.url.startsWith('/api/globals/site-settings'))result={brandName:'Kenvision',navigation:[],paymentInstructions:{mpesaNumber:'TO CONFIRM'}}
   else if(req.url==='/api/enquiries'){result={doc:{id:5}}}
   else if(req.url==='/api/applications/lookup')result={reference:'KV-TEST',status:'awaiting-payment',intake:{id:7}}
+  else if(req.url==='/api/tumizi/status')result={applicationStatus:'awaiting-payment',payment:{status:'pending',method:'stk',amount:1000}}
   res.writeHead(status,{'content-type':'application/json'});res.end(JSON.stringify(result))
  });mock.listen(0,'127.0.0.1');await once(mock,'listening');mockOrigin=`http://127.0.0.1:${mock.address().port}`
  // Select an unused local port without touching the user's running dev servers.
@@ -94,9 +95,24 @@ test('invalid Turnstile token is rejected before persistence',async()=>{
  const r=await post('/api/enquiries',{turnstileToken:'invalid',name:'A Person',email:user.email,message:'No valid challenge'})
  assert.equal(r.status,400);assert.equal(requests.filter(r=>r.url==='/api/enquiries').length,count)
 })
+test('rate limits count each visitor separately',async()=>{
+ const verify=(ip)=>fetch(origin+'/api/certificates/verify?code=TEST',{headers:{'x-real-ip':ip}})
+ for(let i=0;i<30;i++)assert.equal((await verify('203.0.113.1')).status,200)
+ assert.equal((await verify('203.0.113.1')).status,429)
+ assert.equal((await verify('203.0.113.2')).status,200)
+})
+test('payment polling needs a ticket issued for that booking',async()=>{
+ const poll=(body)=>post('/api/collections/poll',{turnstileToken:undefined,...body}), booking={reference:'KV-TEST',email:user.email}
+ assert.equal((await poll(booking)).status,403)
+ const {paymentTicket:ticket}=await(await post('/api/applications/lookup',booking)).json()
+ const good=await poll({...booking,ticket});assert.equal(good.status,200);assert.equal((await good.json()).payment.status,'pending')
+ assert.equal((await poll({...booking,reference:'KV-OTHER',ticket})).status,403)
+ assert.equal((await poll({...booking,email:'other@example.invalid',ticket})).status,403)
+ assert.equal((await poll({...booking,ticket:`${Date.now()+9e6}.${ticket.split('.')[1]}`})).status,403)
+})
 test('login IP rate limit blocks repeated attempts',async()=>{
  let limited=false
- for(let i=0;i<6;i++){const r=await post('/api/auth/login',{email:'rate@example.invalid',password:'Test-password-123'});if(r.status===429){limited=true;break}}
+ for(let i=0;i<21;i++){const r=await post('/api/auth/login',{email:`rate${i}@example.invalid`,password:'Test-password-123'});if(r.status===429){limited=true;break}}
  assert.equal(limited,true)
 })
 test('sensitive APIs send private cache and security headers',async()=>{

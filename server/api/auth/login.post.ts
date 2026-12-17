@@ -1,6 +1,6 @@
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)
-  rateLimit(event, 'login-ip', 5, 60000)
+  rateLimit(event, 'login-ip', 20, 60000)
   const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : ''
   rateLimit(event, 'login-email', 10, 3600000, email)
   if (!await guardForm(event, body, 'login-form')) return { success: true }

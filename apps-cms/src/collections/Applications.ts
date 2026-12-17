@@ -2,7 +2,7 @@ import { APIError } from 'payload'
 import { activeStudent } from '../access/roles'
 import { requireTrustedForm, publicText, validEmail, safeApplication } from '../lib/forms'
 import { emailSettings, sendSafe, staffEmails } from '../lib/email/send'
-import { applicationReceived, mpesaSubmitted, paymentRejected } from '../lib/email/templates'
+import { applicationReceived, newApplication, mpesaSubmitted, paymentRejected } from '../lib/email/templates'
 import { actionEndpoint, confirmApplication, sendInvite } from '../lib/admissions'
 import type { CollectionConfig } from 'payload'
 import { hasRole, isRole } from '../access/roles'
@@ -50,6 +50,7 @@ export const Applications: CollectionConfig = {
       const settings=await emailSettings(req)
       const intake:any=typeof doc.intake==='object'?doc.intake:await req.payload.findByID({collection:'intakes',id:doc.intake,depth:0,overrideAccess:true,req})
       await sendSafe(req,doc.email,applicationReceived(doc,intake,settings),{collection:'applications',id:doc.id},settings)
+      await sendSafe(req,staffEmails(settings),newApplication(doc,intake,settings),undefined,settings)
       return doc
     }],
   },

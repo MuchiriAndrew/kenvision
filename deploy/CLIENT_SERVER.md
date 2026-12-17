@@ -62,3 +62,7 @@ Verification: the rebuilt login page includes the public key, does not include t
 ## Shared-hosting SMTP — 17 December 2026
 
 The dedicated `no-reply@kenvisiontechniks.com` mailbox was created and authenticated TLS SMTP was activated in the production CMS image `kenvision-client-cms:20261217-smtp`. A test email was received at the mailbox. Credentials are held only in root-owned `shared/cms.env`; never copy them into the source tree. Staging uses console-only email. See `docs/EMAIL_SETUP.md` for DNS dependencies before the replacement site returns to the apex.
+
+## Preparing the launch — 17 December 2026 (evening)
+
+See `docs/GO_LIVE.md`. Tumizi is connected to the stack in `/var/www/kenvision-staging`, and the payment notification path on `cms.kenvisiontechniks.com` goes to it (previous Nginx file in `/var/backups/kenvision/nginx/`). The nightly backup previously covered only the older stack; it now also saves the `kenvision_staging` database, its settings, and a current copy of its uploads in `/var/backups/kenvision/site-uploads`. A restore into a temporary database matched the live counts.

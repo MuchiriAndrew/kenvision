@@ -44,4 +44,6 @@ Disabled-delivery logs contain only message subjects, not reset tokens, message 
 
 ## Before the future website cutover
 
+The steps are in `docs/GO_LIVE.md`. `kenvision-go-live check` signs in to the mail server without sending anything, and `switch` copies these settings to the site going live.
+
 The website and mail still share an apex DNS dependency. Before moving the apex back to the application VPS, pin the mail hostname to the shared host and point MX to that mail hostname. Preserve SPF/DKIM/DMARC and provider service records. Changing the website A record without separating mail routing could direct inbound mail to the application server instead of the shared mail host.

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const {data:assets}=await useFetch<any>('/api/cms/reference-assets',{key:'make-reference-assets'})
 const route=useRoute(),router=useRouter()
-const {data,error,refresh}=await useIntakes({limit:100})
+const {data,error,refresh}=await useIntakes({limit:100,upcoming:true})
 const filters=reactive({category:String(route.query.category||''),month:String(route.query.month||''),venue:String(route.query.venue||''),q:String(route.query.q||'')})
 watch(filters,()=>router.replace({query:Object.fromEntries(Object.entries(filters).filter(([,v])=>v))}))
 watch(()=>route.query,q=>Object.assign(filters,{category:String(q.category||''),month:String(q.month||''),venue:String(q.venue||''),q:String(q.q||'')}))

@@ -5,7 +5,7 @@ const {
   data: intakes,
   pending: intakesPending,
   error: intakesError,
-} = await useFetch<any>("/api/cms/intakes", { query: { limit: 100 } });
+} = await useFetch<any>("/api/cms/intakes", { query: { limit: 100, upcoming: true } });
 const category = ref("All disciplines");
 const search = ref("");
 const selected = ref<any>(null);

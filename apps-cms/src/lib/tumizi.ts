@@ -3,6 +3,8 @@ import { APIError, type Endpoint, type PayloadRequest } from 'payload'
 import { sql } from '@payloadcms/db-postgres'
 import { requireTrustedForm, validEmail } from './forms'
 import { confirmApplication } from './admissions'
+import { emailSettings, sendSafe, staffEmails } from './email/send'
+import { paymentNotice } from './email/templates'
 
 const terminal = new Set(['failed', 'cancelled', 'expired'])
 const enabled = () => Boolean(process.env.TUMIZI_API_KEY && process.env.TUMIZI_WEBHOOK_SECRET && process.env.TUMIZI_WALLET_ID)
@@ -58,11 +60,12 @@ async function booking(req:PayloadRequest,body:any) {
 async function reconcile(req:PayloadRequest,id:string, reference:string) {
   // Fetch an authoritative payment using this app's credential. Never trust a browser/webhook success flag.
   const payment=await api(`/me/customer-payments/${encodeURIComponent(reference)}`)
-  let confirmed:any
+  let confirmed:any, notice:{doc:any;amount:number}|undefined
   const state=await locked(req,id,async(doc,tx)=>{
     const attempts=structuredClone(doc.tumizi?.attempts || [])
     const attempt=attempts.find((a:any)=>a.reference===reference)
     if(!attempt || !paymentMatches(attempt,payment,String(process.env.TUMIZI_WALLET_ID)))throw new APIError('Payment does not match this booking.',409)
+    const reviewedBefore=Boolean(attempt.review)
     attempt.payment=payment
     attempt.updatedAt=new Date().toISOString()
     const receipts=payment.receipts || []
@@ -72,14 +75,19 @@ async function reconcile(req:PayloadRequest,id:string, reference:string) {
       if(Number(payment.amount_received)!==attempt.amount || !receipt || !payment.transaction_id || receipts.length>1 || payment.review_reason) attempt.review='Payment needs staff reconciliation.'
       else if(doc.status!=='confirmed') confirmed={amount:attempt.amount,currency:'KES',mpesaCode:receipt}
     } else if(['review_required','reversed','refunded'].includes(payment.status)) attempt.review='Payment needs staff reconciliation.'
+    // Staff hear about each payment once, however often its status is checked.
+    if(confirmed || (attempt.review && !reviewedBefore)) notice={doc,amount:attempt.amount}
     await (req.payload as any).update({collection:'applications',id,req:tx,overrideAccess:true,data:{tumizi:{...doc.tumizi,attempts},...(Number(payment.amount_received)>0 && doc.status!=='confirmed' && !['cancelled','rejected'].includes(doc.status) ? {status:'payment-submitted',...(payment.mpesa_receipt_number ? {mpesaCode:payment.mpesa_receipt_number} : {})} : {})}})
     return {applicationStatus:doc.status,payment:publicAttempt(attempt)}
   })
   if(confirmed) {
     try {
-      await confirmApplication(req,id,confirmed,{verifiedTumizi:true})
+      const result:any=await confirmApplication(req,id,confirmed,{verifiedTumizi:true})
+      // Tumizi's notification and the customer's own status check can arrive together.
+      if(result.alreadyConfirmed)notice=undefined
       state.applicationStatus='confirmed'
     }catch {
+      confirmed=undefined
       await locked(req,id,async(doc,tx)=>{
         const attempts=structuredClone(doc.tumizi?.attempts||[])
         const a=attempts.find((a:any)=>a.reference===reference)
@@ -88,6 +96,10 @@ async function reconcile(req:PayloadRequest,id:string, reference:string) {
       })
       state.payment={...state.payment,status:'review_required',review:'Payment received. The training team must complete your booking.'}
     }
+  }
+  if(notice) {
+    const settings=await emailSettings(req)
+    await sendSafe(req,staffEmails(settings),paymentNotice(notice.doc,Boolean(confirmed),notice.amount,settings),undefined,settings)
   }
   return state
 }
@@ -122,6 +134,8 @@ export const tumiziEndpoints:Endpoint[]=[
   {path:'/tumizi/status',method:'post',handler:endpoint(async(req,body)=>{
     const doc=await booking(req,body)
     const last=doc.tumizi?.attempts?.at(-1)
+    // Tumizi's notifications keep the booking current, so a waiting page only asks Tumizi itself every ten seconds.
+    if(body.poll===true && last?.payment && Date.now()-Date.parse(last.updatedAt)<10000)return {applicationStatus:doc.status,payment:publicAttempt(last)}
     return last ? reconcile(req,String(doc.id),last.reference) : {applicationStatus:doc.status,payment:null}
   })},
   {path:'/tumizi/webhook',method:'post',handler:async(req)=>{

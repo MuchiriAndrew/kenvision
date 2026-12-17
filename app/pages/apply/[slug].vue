@@ -4,15 +4,13 @@ const {
   data: intakes,
   pending,
   error,
-} = await useFetch<any>("/api/cms/intakes", { query: { limit: 100 } });
-const intake = computed(() =>
-  (intakes.value?.docs || []).find(
-    (item: any) =>
-      String(item.id) === String(route.params.slug) ||
-      item.slug === route.params.slug ||
-      item.code === route.params.slug,
-  ),
-);
+} = await useFetch<any>("/api/cms/intakes", {
+  query: {
+    [/^\d+$/.test(String(route.params.slug)) ? "id" : "slug"]: String(route.params.slug),
+    limit: 1,
+  },
+});
+const intake = computed(() => intakes.value?.docs?.[0]);
 const { data: settings } = await useFetch<any>("/api/cms/site-settings");
 const form = reactive({
   applicantName: "",
@@ -35,6 +33,8 @@ const blocked = computed(
   () =>
     !intake.value ||
     !["open", "filling"].includes(intake.value.status) ||
+    new Date(intake.value.startsAt).getTime() <= Date.now() ||
+    (intake.value.seatLimit && intake.value.seatsTaken >= intake.value.seatLimit) ||
     (intake.value.registrationDeadline &&
       new Date(intake.value.registrationDeadline).getTime() < Date.now()),
 );

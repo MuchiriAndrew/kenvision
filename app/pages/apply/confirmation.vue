@@ -8,6 +8,7 @@ const reset = ref(0);
 const busy = ref(false);
 const failure = ref("");
 const application = ref<any>(null);
+const ticket = ref("");
 const lookup = async () => {
   busy.value = true;
   failure.value = "";
@@ -21,6 +22,7 @@ const lookup = async () => {
         turnstileToken: token.value,
       },
     });
+    ticket.value = result.paymentTicket || "";
     application.value = result.application || result;
   } catch (e) {
     failure.value = formMessage(e);
@@ -57,7 +59,7 @@ useSeoMeta({
             </h1>
             <p style="margin-bottom: 24px">
               Enter your application reference and booking email to view your
-              payment instructions and submit your M-Pesa code.
+              booking and pay.
             </p>
             <form class="portal-form" @submit.prevent="lookup">
               <label class="portal-field"
@@ -118,8 +120,19 @@ useSeoMeta({
                 <dt>Course</dt>
                 <dd>{{ application.intake?.name }}</dd>
               </div>
+              <div v-if="application.fee">
+                <dt>
+                  {{ application.status === "confirmed" ? "Course fee" : "Amount to pay" }}
+                </dt>
+                <dd>
+                  {{ portalMoney(application.fee * (application.traineeCount || 1), application.currency) }}
+                  <template v-if="application.traineeCount > 1">
+                    for {{ application.traineeCount }} trainees</template
+                  >
+                </dd>
+              </div>
             </dl>
-            <FormsTumiziPayment v-if="application.tumiziEnabled && application.status!=='confirmed'" :reference="application.reference" :email="email" :currency="application.currency" @confirmed="application.status='confirmed'" />
+            <FormsTumiziPayment v-if="application.tumiziEnabled && application.status!=='confirmed'" :reference="application.reference" :email="email" :ticket="ticket" :currency="application.currency" @confirmed="application.status='confirmed'" />
             <div v-if="!application.tumiziEnabled" class="portal-notice">
               <h3>M-Pesa payment instructions</h3>
               <p>
@@ -180,9 +193,9 @@ useSeoMeta({
             style="padding-left: 20px; display: grid; gap: 16px; color: #3b4160"
           >
             <li>Pay by M-Pesa using the details and reference provided.</li>
-            <li>Check payment status after completing M-Pesa. If you used earlier payment instructions, contact training with the receipt.</li>
+            <li>Keep this page open. It shows your payment as soon as it arrives, usually within a minute.</li>
             <li>
-              Once staff confirm your payment, check your email for the
+              Once your payment is confirmed, check your email for the
               invitation to set up your student account.
             </li>
             <li>
