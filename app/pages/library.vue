@@ -1,11 +1,30 @@
 <script setup lang="ts">
-const route=useRoute(),search=ref(String(route.query.search||'')),type=ref(String(route.query.type||''))
-const query=computed(()=>({search:String(route.query.search||''),type:String(route.query.type||''),page:Number(route.query.page)||1}))
-const {data,error}=await useFetch<any>('/api/library',{query})
-const go=()=>navigateTo({path:'/library',query:{...(search.value?{search:search.value}:{}),...(type.value?{type:type.value}:{})}})
-const pager=(page:number)=>({path:'/library',query:{...route.query,page}})
-const config=useRuntimeConfig();const image=(file:any)=>file?.url?(file.url.startsWith('http')?file.url:String(config.public.payloadUrl)+file.url):''
-useSeoMeta({title:'Training, insights and downloads | Kenvision Techniks',description:'Explore Kenvision training courses, articles, events and downloadable information.'})
+const route = useRoute(), search = ref(String(route.query.search || '')), type = ref(String(route.query.type || ''))
+const query = computed(() => ({ search: String(route.query.search || ''), type: String(route.query.type || ''), page: Number(route.query.page) || 1 }))
+const { data, error } = await useFetch<any>('/api/library', { query })
+const go = () => navigateTo({ path: '/library', query: { ...(search.value ? { search: search.value } : {}), ...(type.value ? { type: type.value } : {}) } })
+const pager = (page: number) => ({ path: '/library', query: { ...route.query, page } })
+useSeoMeta({ title: 'Training, articles and downloads | Kenvision Techniks', description: 'Search Kenvision training courses, articles, session dates and downloads.' })
 </script>
-<template><main><section class="public-hero"><div class="kv-wrap"><p class="public-eyebrow">Knowledge & training</p><h1>The Kenvision library</h1><p>Explore our courses, articles, training events and downloadable resources.</p></div></section><section class="kv-wrap library-wrap"><form class="library-search" @submit.prevent="go"><label><span>Search the library</span><input v-model="search" type="search" placeholder="Course, topic or resource"></label><label><span>Content type</span><select v-model="type"><option value="">All content</option><option value="course">Training courses</option><option value="post">Articles</option><option value="event">Events</option><option value="download">Downloads</option></select></label><button class="kv-btn kv-btn-p" type="submit">Search</button></form><p v-if="error" role="alert">The library is temporarily unavailable. Please try again.</p><template v-else><p class="library-count">{{data?.totalDocs||0}} results</p><div class="library-grid"><NuxtLink v-for="doc in data?.docs||[]" :key="doc.path" :to="doc.path" class="library-card"><img v-if="image(doc.featuredImage)" :src="image(doc.featuredImage)" :alt="doc.featuredImage.alt||doc.title" loading="lazy"><div><span>{{doc.sourceType==='post'?'Article':doc.sourceType==='tribe_events'?'Event':doc.sourceType==='wpdmpro'?'Download':'Kenvision'}}</span><h2>{{doc.title}}</h2><p v-if="doc.excerpt">{{doc.excerpt.slice(0,180)}}</p><b>Read more →</b></div></NuxtLink></div><nav class="library-pagination" aria-label="Library pages"><NuxtLink v-if="data?.hasPrevPage" :to="pager(data.page-1)">← Previous</NuxtLink><span>Page {{data?.page||1}} of {{data?.totalPages||1}}</span><NuxtLink v-if="data?.hasNextPage" :to="pager(data.page+1)">Next →</NuxtLink></nav></template></section></main></template>
-<style scoped>.library-wrap{padding-top:36px;padding-bottom:70px}.library-search{display:flex;gap:16px;align-items:end;padding:24px;background:#f3f5f8;border-radius:14px}.library-search label{display:grid;gap:8px;flex:1;font-size:13px;font-weight:600}.library-search input,.library-search select{padding:13px;border:1px solid #dce2ea;border-radius:7px;background:white;width:100%;font:inherit}.library-count{margin:24px 0;color:#6b7280}.library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.library-card{border:1px solid #e0e5ed;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:white}.library-card>img{width:100%;height:190px;object-fit:cover}.library-card>div{padding:24px}.library-card span{font-size:12px;text-transform:uppercase;color:#5c6a83}.library-card h2{font-size:21px;line-height:1.4;margin:12px 0;color:#12163a}.library-card p{font-size:14px;line-height:1.7;color:#5c6a83}.library-card b{display:block;font-size:14px;margin-top:20px;color:#2759a0}.library-pagination{display:flex;justify-content:center;gap:28px;margin-top:38px}@media(max-width:800px){.library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.library-search{flex-wrap:wrap}.library-search label{flex-basis:100%}}@media(max-width:500px){.library-grid{grid-template-columns:1fr}}</style>
+<template>
+  <main class="lp">
+    <header class="lp-head"><div class="kv-wrap"><h1>Library</h1><p class="lp-lead">Courses, articles, training dates and downloads from Kenvision Techniks.</p></div></header>
+    <section class="kv-wrap lp-list">
+      <form class="library-search" role="search" @submit.prevent="go">
+        <label>Search<input v-model="search" type="search" placeholder="Course, topic or resource"></label>
+        <label>Show<select v-model="type"><option value="">Everything</option><option value="course">Courses</option><option value="article">Articles</option><option value="event">Training dates</option><option value="download">Downloads</option></select></label>
+        <button class="kv-btn kv-btn-p" type="submit">Search</button>
+      </form>
+      <p v-if="error" role="alert">The library is temporarily unavailable. Please try again.</p>
+      <template v-else>
+        <p class="library-count" role="status">{{ data?.totalDocs ? `${data.totalDocs} results` : 'No results. Try a shorter word, such as “CCTV” or “records”.' }}</p>
+        <div class="lp-cards"><LegacyCard v-for="item in data?.docs || []" :key="item.path" :item="item" :level="2" /></div>
+        <nav v-if="data?.totalPages > 1" class="lp-pages" aria-label="Library pages"><NuxtLink v-if="data.hasPrevPage" :to="pager(data.page - 1)">Previous</NuxtLink><span>Page {{ data.page }} of {{ data.totalPages }}</span><NuxtLink v-if="data.hasNextPage" :to="pager(data.page + 1)">Next</NuxtLink></nav>
+      </template>
+    </section>
+  </main>
+</template>
+<style scoped>
+.library-search{display:grid;grid-template-columns:minmax(0,1fr) 220px auto;gap:16px;align-items:end}.library-search label{display:grid;gap:6px;font-size:14px;font-weight:600}.library-search .kv-btn{min-height:48px}.library-count{margin:24px 0;color:var(--kv-muted)}
+@media(max-width:640px){.library-search{grid-template-columns:minmax(0,1fr)}}
+</style>

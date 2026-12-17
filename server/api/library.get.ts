@@ -1,6 +1,12 @@
-export default defineEventHandler(async(event)=>{
- const q=getQuery(event),params=new URLSearchParams({limit:'24',depth:'1',page:String(Math.min(1000,Math.max(1,Number(q.page)||1))),sort:'-publishedAt','where[published][equals]':'true','where[redirectTo][exists]':'false'})
- if(typeof q.search==='string'&&q.search.trim())params.set('where[title][like]',q.search.trim().slice(0,150))
- params.set('where[sourceType][in]',q.type==='post'?'post':q.type==='course'?'al_product,product,lp_course':q.type==='event'?'tribe_events,event,mep_events':q.type==='download'?'wpdmpro':'post,page,al_product,product,lp_course,tribe_events,event,mep_events,wpdmpro')
- try{const result=await publicCms(event,`/api/legacy-content?${params}`);return {...result,docs:result.docs.map((x:any)=>({title:x.title,path:x.path,excerpt:x.excerpt,featuredImage:x.featuredImage,sourceType:x.sourceType,publishedAt:x.publishedAt}))}}catch{throw createError({statusCode:503,statusMessage:'Content library is temporarily unavailable'})}
+const TYPES: Record<string, string> = { post: 'article', article: 'article', course: 'course', event: 'event', download: 'download' }
+export default defineEventHandler(async (event) => {
+  const q = getQuery(event), search = typeof q.search === 'string' ? q.search.trim().slice(0, 150) : ''
+  try {
+    const result = await listLegacy(event, {
+      page: Math.min(1000, Math.max(1, Math.floor(Number(q.page)) || 1)), sort: '-publishedAt',
+      'where[template][in]': TYPES[String(q.type)] || 'article,course,event,download,page',
+      ...(search ? { 'where[title][like]': search } : {}),
+    })
+    return { docs: result.docs.map(legacyCard), page: result.page, totalPages: result.totalPages, totalDocs: result.totalDocs, hasPrevPage: result.hasPrevPage, hasNextPage: result.hasNextPage }
+  } catch { throw createError({ statusCode: 503, statusMessage: 'Content library is temporarily unavailable' }) }
 })

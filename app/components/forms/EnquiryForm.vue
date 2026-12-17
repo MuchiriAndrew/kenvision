@@ -20,6 +20,10 @@ const form = reactive({
   website: "",
   turnstileToken: "",
 });
+// "Book this session" links arrive with the course already named.
+const about = useRoute().query.about;
+if (typeof about === "string" && about.trim())
+  form.message = `I would like to book: ${about.trim().slice(0, 300)}\n\n`;
 const busy = ref(false);
 const success = ref(false);
 const error = ref("");

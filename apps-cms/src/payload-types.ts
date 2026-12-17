@@ -158,6 +158,8 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Everything brought over from the previous website. Each entry keeps its original address so shared links keep working.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "legacy-content".
  */
@@ -165,18 +167,10 @@ export interface LegacyContent {
   id: number;
   title: string;
   /**
-   * Exact original public URL path, including parent folders. Keep it to preserve shared links.
+   * One or two sentences. Shown under the title, on cards and in search results.
    */
-  path: string;
-  published?: boolean | null;
-  sourceType?: string | null;
   excerpt?: string | null;
   featuredImage?: (number | null) | Media;
-  contentMode?: ('html' | 'richText') | null;
-  /**
-   * Editable imported article, tables and media. Scripts and unsafe markup are removed on save.
-   */
-  bodyHtml?: string | null;
   body?: {
     root: {
       type: string;
@@ -192,6 +186,10 @@ export interface LegacyContent {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Scripts and unsafe markup are removed on save.
+   */
+  bodyHtml?: string | null;
   downloads?:
     | {
         label: string;
@@ -200,20 +198,55 @@ export interface LegacyContent {
       }[]
     | null;
   /**
-   * Only for historical aliases. Leave empty for content pages.
+   * For example “KES 5K off”. Leave empty when there is no offer.
+   */
+  badge?: string | null;
+  details?: {
+    startsAt?: string | null;
+    endsAt?: string | null;
+    /**
+     * As it should appear, for example “KES 15,000”.
+     */
+    fee?: string | null;
+    venue?: string | null;
+    address?: string | null;
+    /**
+     * When linked, visitors can apply for this intake directly from the page.
+     */
+    intake?: (number | null) | Intake;
+  };
+  /**
+   * The part after the domain. Keep it unchanged so links already shared on social media keep working.
+   */
+  path: string;
+  /**
+   * Only for old addresses. Leave empty for normal pages.
    */
   redirectTo?: string | null;
-  publishedAt?: string | null;
-  sourceId?: number | null;
-  sourceKey: string;
-  sourceUrl?: string | null;
-  sourceModifiedAt?: string | null;
-  importHash?: string | null;
-  reviewNotes?: string | null;
   seo?: {
     title?: string | null;
     description?: string | null;
   };
+  contentMode?: ('html' | 'richText') | null;
+  originalExcerpt?: string | null;
+  reviewNotes?: string | null;
+  sourceUrl?: string | null;
+  sourceType?: string | null;
+  sourceId?: number | null;
+  sourceKey: string;
+  sourceModifiedAt?: string | null;
+  importHash?: string | null;
+  published?: boolean | null;
+  /**
+   * Decides the page layout.
+   */
+  template?: ('article' | 'course' | 'event' | 'download' | 'page' | 'topic') | null;
+  /**
+   * Adds an automatic list under the page content.
+   */
+  listing?: ('articles' | 'courses' | 'events' | 'downloads') | null;
+  topics?: (number | LegacyContent)[] | null;
+  publishedAt?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -238,6 +271,22 @@ export interface Media {
   focalX?: number | null;
   focalY?: number | null;
   sizes?: {
+    small?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    content?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
     thumb?: {
       url?: string | null;
       width?: number | null;
@@ -271,6 +320,112 @@ export interface Media {
       filename?: string | null;
     };
   };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "intakes".
+ */
+export interface Intake {
+  id: number;
+  seatsTaken?: number | null;
+  slug?: string | null;
+  name: string;
+  startsAt: string;
+  endsAt?: string | null;
+  registrationDeadline?: string | null;
+  code?: string | null;
+  category?: string | null;
+  venue?: string | null;
+  partnerLabel?: string | null;
+  hours?: string | null;
+  duration?: string | null;
+  overview?: string | null;
+  audience?: string | null;
+  requirements?: string | null;
+  dailyPlan?:
+    | {
+        day: string;
+        dateLabel?: string | null;
+        topic: string;
+        id?: string | null;
+      }[]
+    | null;
+  included?:
+    | {
+        title: string;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  bookingPolicies?:
+    | {
+        policy: string;
+        id?: string | null;
+      }[]
+    | null;
+  heroImage?: (number | null) | Media;
+  fee?: number | null;
+  currency?: ('KES' | 'USD') | null;
+  seatLimit?: number | null;
+  status: 'open' | 'filling' | 'full' | 'closed' | 'draft';
+  courses?: (number | Course)[] | null;
+  published?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "courses".
+ */
+export interface Course {
+  id: number;
+  outcomes?:
+    | {
+        outcome: string;
+        id?: string | null;
+      }[]
+    | null;
+  featuredOnHome?: boolean | null;
+  title: string;
+  slug: string;
+  category: 'Security Systems' | 'Automotive' | 'Electrical & Power' | 'ICT & Technical' | 'Professional & Management';
+  summary: string;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  fee?: number | null;
+  duration?: string | null;
+  deliveryModes?: ('In person' | 'Online' | 'Hybrid')[] | null;
+  tags?: string[] | null;
+  image?: (number | null) | Media;
+  active?: boolean | null;
+  sortOrder?: number | null;
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+  };
+  meta?: {
+    title?: string | null;
+    description?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -430,60 +585,6 @@ export interface Student {
         id?: string | null;
       }[]
     | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "courses".
- */
-export interface Course {
-  id: number;
-  outcomes?:
-    | {
-        outcome: string;
-        id?: string | null;
-      }[]
-    | null;
-  featuredOnHome?: boolean | null;
-  title: string;
-  slug: string;
-  category: 'Security Systems' | 'Automotive' | 'Electrical & Power' | 'ICT & Technical' | 'Professional & Management';
-  summary: string;
-  description?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  fee?: number | null;
-  duration?: string | null;
-  deliveryModes?: ('In person' | 'Online' | 'Hybrid')[] | null;
-  tags?: string[] | null;
-  image?: (number | null) | Media;
-  active?: boolean | null;
-  sortOrder?: number | null;
-  seo?: {
-    title?: string | null;
-    description?: string | null;
-  };
-  meta?: {
-    title?: string | null;
-    description?: string | null;
-    /**
-     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
-     */
-    image?: (number | null) | Media;
-  };
   updatedAt: string;
   createdAt: string;
 }
@@ -901,58 +1002,6 @@ export interface ContentPage {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "intakes".
- */
-export interface Intake {
-  id: number;
-  seatsTaken?: number | null;
-  slug?: string | null;
-  name: string;
-  startsAt: string;
-  endsAt?: string | null;
-  registrationDeadline?: string | null;
-  code?: string | null;
-  category?: string | null;
-  venue?: string | null;
-  partnerLabel?: string | null;
-  hours?: string | null;
-  duration?: string | null;
-  overview?: string | null;
-  audience?: string | null;
-  requirements?: string | null;
-  dailyPlan?:
-    | {
-        day: string;
-        dateLabel?: string | null;
-        topic: string;
-        id?: string | null;
-      }[]
-    | null;
-  included?:
-    | {
-        title: string;
-        description?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  bookingPolicies?:
-    | {
-        policy: string;
-        id?: string | null;
-      }[]
-    | null;
-  heroImage?: (number | null) | Media;
-  fee?: number | null;
-  currency?: ('KES' | 'USD') | null;
-  seatLimit?: number | null;
-  status: 'open' | 'filling' | 'full' | 'closed' | 'draft';
-  courses?: (number | Course)[] | null;
-  published?: boolean | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "enrollments".
  */
 export interface Enrollment {
@@ -1307,14 +1356,10 @@ export interface PayloadMigration {
  */
 export interface LegacyContentSelect<T extends boolean = true> {
   title?: T;
-  path?: T;
-  published?: T;
-  sourceType?: T;
   excerpt?: T;
   featuredImage?: T;
-  contentMode?: T;
-  bodyHtml?: T;
   body?: T;
+  bodyHtml?: T;
   downloads?:
     | T
     | {
@@ -1322,20 +1367,39 @@ export interface LegacyContentSelect<T extends boolean = true> {
         file?: T;
         id?: T;
       };
+  badge?: T;
+  details?:
+    | T
+    | {
+        startsAt?: T;
+        endsAt?: T;
+        fee?: T;
+        venue?: T;
+        address?: T;
+        intake?: T;
+      };
+  path?: T;
   redirectTo?: T;
-  publishedAt?: T;
-  sourceId?: T;
-  sourceKey?: T;
-  sourceUrl?: T;
-  sourceModifiedAt?: T;
-  importHash?: T;
-  reviewNotes?: T;
   seo?:
     | T
     | {
         title?: T;
         description?: T;
       };
+  contentMode?: T;
+  originalExcerpt?: T;
+  reviewNotes?: T;
+  sourceUrl?: T;
+  sourceType?: T;
+  sourceId?: T;
+  sourceKey?: T;
+  sourceModifiedAt?: T;
+  importHash?: T;
+  published?: T;
+  template?: T;
+  listing?: T;
+  topics?: T;
+  publishedAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1461,6 +1525,26 @@ export interface MediaSelect<T extends boolean = true> {
   sizes?:
     | T
     | {
+        small?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        content?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
         thumb?:
           | T
           | {
@@ -2375,6 +2459,44 @@ export interface CollectionsWidget {
     [k: string]: unknown;
   };
   width: 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LegacyGalleryBlock".
+ */
+export interface LegacyGalleryBlock {
+  images?:
+    | {
+        image: number | Media;
+        caption?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'gallery';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LegacyVideoEmbedBlock".
+ */
+export interface LegacyVideoEmbedBlock {
+  url: string;
+  caption?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'videoEmbed';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LegacyVideoFileBlock".
+ */
+export interface LegacyVideoFileBlock {
+  file: number | Media;
+  caption?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'videoFile';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
