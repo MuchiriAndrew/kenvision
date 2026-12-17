@@ -107,7 +107,10 @@ useSeoMeta({
                   : "Your application is recorded"
               }}
             </h1>
-            <p>
+            <p v-if="application.status === 'confirmed'">
+              We have received your payment and booked your place.
+            </p>
+            <p v-else>
               Your place is confirmed once your payment is verified. Your
               account invitation will then be sent to your email.
             </p>
@@ -133,7 +136,7 @@ useSeoMeta({
               </div>
             </dl>
             <FormsTumiziPayment v-if="application.tumiziEnabled && application.status!=='confirmed'" :reference="application.reference" :email="email" :ticket="ticket" :currency="application.currency" @confirmed="application.status='confirmed'" />
-            <div v-if="!application.tumiziEnabled" class="portal-notice">
+            <div v-if="!application.tumiziEnabled && application.status !== 'confirmed'" class="portal-notice">
               <h3>M-Pesa payment instructions</h3>
               <p>
                 {{
@@ -190,6 +193,23 @@ useSeoMeta({
         <aside class="portal-card">
           <h2>What happens next</h2>
           <ol
+            v-if="application?.status === 'confirmed'"
+            style="padding-left: 20px; display: grid; gap: 16px; color: #3b4160"
+          >
+            <li>
+              Check your email for a link to set your password. It works for 24
+              hours.
+            </li>
+            <li>
+              Sign in to the student portal to see your class times and venue.
+            </li>
+            <li>
+              Come to class on the start date. Your materials and certificates
+              will be in the portal too.
+            </li>
+          </ol>
+          <ol
+            v-else
             style="padding-left: 20px; display: grid; gap: 16px; color: #3b4160"
           >
             <li>Pay by M-Pesa using the details and reference provided.</li>
