@@ -33,3 +33,9 @@ Of 1,534 referenced public assets, 1,316 are now present in staging and 218 were
 Staging returned HTTP 200 for the homepage, a dated article, product, event, public download page, nested page, and CMS admin. Site image `kenvision-stage-site:20261217-wordpress-noindex` sends `X-Robots-Tag: noindex, nofollow, noarchive`; the homepage and a legacy article both render a matching noindex meta tag. The public old WordPress homepage at `www.kenvisiontechniks.com` returned HTTP 200, and the apex redirects there. No production DNS cutover was made.
 
 The new production CMS mailer uses authenticated shared-hosting SMTP from `no-reply@kenvisiontechniks.com`; an agreed test message was received. The old public WordPress site's own mail remains separate. Staging email is console-only, online collections are disabled, and the staging hostname is not yet allowed by the Turnstile widget. Add staging to that widget before testing protected forms. Forms, production end-to-end email, payments, restricted downloads, and old WordPress plugin behavior still need separate acceptance before the new site replaces production.
+
+## Content presentation review
+
+The shared legacy renderer now controls body heading sizes, removes empty spacer markup, separates inline images from headings, provides section links for long pages, and uses horizontally scrollable tables. Course details and downloads use consistent panels. Download listings with attached files omit decorative source images so the actual file is easier to reach. The visible red staging strip is removed; noindex remains enabled.
+
+Representative course, article, event and download pages were inspected in the browser, including a 390px mobile viewport. These checks cover the shared presentation; they are not an editorial approval of every historical date, fee or article. The previously documented missing source assets still need client replacements where relevant.
