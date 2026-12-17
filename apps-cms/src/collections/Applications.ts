@@ -106,6 +106,7 @@ export const Applications: CollectionConfig = {
     },
   ],
   fields: [
+    {name:'tumizi',type:'json',admin:{readOnly:true,description:'Tumizi collection attempts and authoritative payment reconciliation. Review split, late or reversed payments before granting access.'},access:{read:({req})=>isRole(req.user,'admin','registrar','finance'),create:()=>false,update:()=>false}},
     {
       name: 'actions',
       type: 'ui',

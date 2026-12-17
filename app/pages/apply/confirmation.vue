@@ -106,7 +106,7 @@ useSeoMeta({
               }}
             </h1>
             <p>
-              Your place is confirmed once Kenvision matches your payment. Your
+              Your place is confirmed once your payment is verified. Your
               account invitation will then be sent to your email.
             </p>
             <dl class="portal-dl">
@@ -119,7 +119,8 @@ useSeoMeta({
                 <dd>{{ application.intake?.name }}</dd>
               </div>
             </dl>
-            <div class="portal-notice">
+            <FormsTumiziPayment v-if="application.tumiziEnabled && application.status!=='confirmed'" :reference="application.reference" :email="email" :currency="application.currency" @confirmed="application.status='confirmed'" />
+            <div v-if="!application.tumiziEnabled" class="portal-notice">
               <h3>M-Pesa payment instructions</h3>
               <p>
                 {{
@@ -141,7 +142,7 @@ useSeoMeta({
               </p>
             </div>
             <div
-              v-if="['new', 'awaiting-payment'].includes(application.status)"
+              v-if="!application.tumiziEnabled && ['new', 'awaiting-payment'].includes(application.status)"
               class="portal-section"
             >
               <h2>Already paid?</h2>
@@ -155,7 +156,7 @@ useSeoMeta({
               />
             </div>
             <p
-              v-else-if="application.status === 'payment-submitted'"
+              v-else-if="!application.tumiziEnabled && application.status === 'payment-submitted'"
               class="portal-feedback portal-section"
               role="status"
             >
@@ -168,7 +169,7 @@ useSeoMeta({
               class="portal-button portal-section"
               >Go to student sign in</NuxtLink
             >
-            <p v-else class="portal-section">
+            <p v-else-if="!application.tumiziEnabled" class="portal-section">
               Contact the training team for help with this application.
             </p></template
           >
@@ -179,7 +180,7 @@ useSeoMeta({
             style="padding-left: 20px; display: grid; gap: 16px; color: #3b4160"
           >
             <li>Pay by M-Pesa using the details and reference provided.</li>
-            <li>Submit your M-Pesa confirmation code.</li>
+            <li>Check payment status after completing M-Pesa. If you used earlier payment instructions, contact training with the receipt.</li>
             <li>
               Once staff confirm your payment, check your email for the
               invitation to set up your student account.

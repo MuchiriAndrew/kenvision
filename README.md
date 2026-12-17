@@ -47,3 +47,7 @@ Workstreams C/D add native forms, transactional email hooks, student authenticat
 
 
 Workstreams E/F now render the public site natively from CMS blocks. The preserved Make export is in `design-reference/`, outside public delivery. See [docs/PUBLIC_SITE.md](docs/PUBLIC_SITE.md) for image sourcing, idempotent seeding, cache refresh, draft preview, search metadata and validation commands.
+
+## Tumizi collections
+
+See [the production collections runbook](docs/TUMIZI_COLLECTIONS.md) for the Kenvision organisation, app, default wallet, 1% business-paid collection fee, STK/Paybill flow, security checks and remaining activation requirements. The legacy WordPress site continues to serve the public domain during the temporary DNS rollback.

@@ -1,0 +1,36 @@
+name: kenvision-staging
+services:
+  stage-cms:
+    image: ${KENVISION_CMS_IMAGE:?CMS image required}
+    restart: unless-stopped
+    init: true
+    env_file: /var/www/kenvision-staging/shared/cms.env
+    ports: ['127.0.0.1:3013:3001']
+    volumes:
+      - /var/www/kenvision-staging/shared/media:/app/media
+      - /var/www/kenvision-staging/shared/private-files:/app/private-files
+    networks: [database]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3001/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      start_period: 45s
+      retries: 3
+  stage-site:
+    image: ${KENVISION_SITE_IMAGE:?Site image required}
+    restart: unless-stopped
+    init: true
+    env_file: /var/www/kenvision-staging/shared/site.env
+    ports: ['127.0.0.1:3012:3000']
+    networks: [database]
+    depends_on:
+      stage-cms: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+networks:
+  database:
+    external: true
+    name: kenvision-client_internal

@@ -1,4 +1,6 @@
 import { revalidatePublic } from './lib/revalidate'
+import { LegacyContent, LegacyAssets } from './collections/LegacyContent'
+import { tumiziEndpoints } from './lib/tumizi'
 import { transactionalEmailAdapter } from './lib/email/adapter'
 import { seoPlugin } from '@payloadcms/plugin-seo'
 import { redirectsPlugin } from '@payloadcms/plugin-redirects'
@@ -56,8 +58,10 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  endpoints: [{ path: '/health', method: 'get', handler: async (req) => { await req.payload.count({collection:'users',overrideAccess:true}); return Response.json({status:'ok'}) } }],
+  endpoints: [...tumiziEndpoints, { path: '/health', method: 'get', handler: async (req) => { await req.payload.count({collection:'users',overrideAccess:true}); return Response.json({status:'ok'}) } }],
   collections: [
+    LegacyContent,
+    LegacyAssets,
     Files,
     Testimonials,
     Clients,
@@ -75,7 +79,7 @@ export default buildConfig({
     Certificates,
     Enquiries,
     Applications,
-  ].map(collection => ['content-pages','courses','intakes','clients','testimonials','team-members','media'].includes(collection.slug) ? {...collection,hooks:{...collection.hooks,afterChange:[...(collection.hooks?.afterChange||[]),revalidatePublic],afterDelete:[...(collection.hooks?.afterDelete||[]),revalidatePublic]}} : collection),
+  ].map(collection => ['content-pages','courses','intakes','clients','testimonials','team-members','media','legacy-content','legacy-assets'].includes(collection.slug) ? {...collection,hooks:{...collection.hooks,afterChange:[...(collection.hooks?.afterChange||[]),revalidatePublic],afterDelete:[...(collection.hooks?.afterDelete||[]),revalidatePublic]}} : collection),
   globals: [{...SiteSettings,hooks:{...SiteSettings.hooks,afterChange:[...(SiteSettings.hooks?.afterChange||[]),revalidatePublic]}}],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',

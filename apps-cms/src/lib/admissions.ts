@@ -14,8 +14,8 @@ export const sendInvite = async (req: PayloadRequest, student: any, intake?:any,
     if(applicationId)await sendSafe(req,[],{subject:'Student account invitation',html:'',text:''},{collection:'applications',id:applicationId})
   }
 }
-export const confirmApplication = async (req: PayloadRequest, applicationId: string, body: any) => {
-  if (!isRole(req.user, 'admin', 'registrar', 'finance')) throw new Error('Not authorised')
+export const confirmApplication = async (req: PayloadRequest, applicationId: string, body: any, internal?: { verifiedTumizi: true }) => {
+  if (!internal?.verifiedTumizi && !isRole(req.user, 'admin', 'registrar', 'finance')) throw new Error('Not authorised')
   const amount = Number(body.amount),
     code = String(body.mpesaCode || '')
       .trim()
@@ -78,6 +78,16 @@ export const confirmApplication = async (req: PayloadRequest, applicationId: str
         ].map((person: any) => [person.email.toLowerCase(), person]),
       ).values(),
     ] as any[]
+    if (internal?.verifiedTumizi) {
+      if (people.length !== Number(application.traineeCount || 1))
+        throw new Error('Complete the named trainee details before granting access')
+      if (!session?.db) throw new Error('Intake locking required')
+      const { sql } = await import('@payloadcms/db-postgres')
+      await session.db.execute(sql`SELECT id FROM intakes WHERE id = ${intake.id} FOR UPDATE`)
+      const seats = await cms.count({collection:'enrollments',where:{and:[{intake:{equals:intake.id}},{status:{in:['confirmed','in-progress','completed']}}]},req:tx,overrideAccess:true})
+      if (intake.seatLimit && seats.totalDocs + people.length > intake.seatLimit)
+        throw new Error('Staff must review intake capacity')
+    }
     const studentIds = []
     for (const person of people) {
       const found = await cms.find({
@@ -175,6 +185,7 @@ export const confirmApplication = async (req: PayloadRequest, applicationId: str
         amount,
         currency: ['KES', 'USD'].includes(body.currency) ? body.currency : intake.currency || 'KES',
         method: 'M-Pesa',
+        ...(internal?.verifiedTumizi ? { notes: 'Automatically confirmed against Tumizi production payment and receipt.' } : {}),
         status: 'confirmed',
         paidAt: body.paidAt || new Date().toISOString(),
         confirmedBy: req.user?.id,

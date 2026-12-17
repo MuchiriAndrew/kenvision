@@ -9,4 +9,4 @@ export const requireTrustedForm = (req:PayloadRequest) => {
 }
 export const publicText = (value:unknown,max:number) => typeof value==='string'?value.trim().slice(0,max):''
 export const validEmail = (value:unknown) => typeof value==='string'&&value.length<=254&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
-export const safeApplication = (doc:any,settings:any) => ({reference:doc.reference,status:doc.status,intake:doc.intake,paymentInstructions:settings.paymentInstructions||{},name:doc.applicantName,fee:doc.intake?.fee,currency:doc.intake?.currency})
+export const safeApplication = (doc:any,settings:any) => ({reference:doc.reference,status:doc.status,intake:doc.intake,paymentInstructions:settings.paymentInstructions||{},name:doc.applicantName,fee:doc.intake?.fee,currency:doc.intake?.currency,tumiziEnabled:Boolean(process.env.TUMIZI_API_KEY),traineeCount:doc.traineeCount||1})

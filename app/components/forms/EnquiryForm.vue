@@ -3,8 +3,9 @@ const props = withDefaults(
   defineProps<{
     type?: "general" | "corporate-training" | "site-survey";
     title?: string;
+    showHeading?: boolean;
   }>(),
-  { type: "general" },
+  { type: "general", showHeading: true },
 );
 const form = reactive({
   name: "",
@@ -43,7 +44,7 @@ const submit = async () => {
 </script>
 <template>
   <form class="portal-card portal-form" @submit.prevent="submit">
-    <h2>
+    <h2 v-if="showHeading">
       {{
         title ||
         (type === "corporate-training"

@@ -12,6 +12,8 @@ const selected = ref<any>(null);
 const busy = ref(false);
 const failure = ref("");
 const result = ref<any>(null);
+const bookingPaid=ref(false);
+const {data:settings}=await useSiteSettings();
 const website = ref("");
 const turnstileToken = ref("");
 const reset = ref(0);
@@ -78,7 +80,7 @@ useSeoMeta({ title: "Book a class — Kenvision Techniks" });
     </section>
     <template v-else
       ><section v-if="result" class="portal-card">
-        <h2>Your booking request is recorded</h2>
+        <h2>{{bookingPaid ? "Your place is confirmed" : "Your booking request is recorded"}}</h2>
         <p>
           Reference
           <strong>{{
@@ -86,7 +88,8 @@ useSeoMeta({ title: "Book a class — Kenvision Techniks" });
           }}</strong
           >. Your place is confirmed after Kenvision verifies your payment.
         </p>
-        <p class="portal-notice portal-section">
+        <FormsTumiziPayment v-if="settings?.onlineCollectionsEnabled && !bookingPaid" :reference="result.reference || result.application?.reference" :email="data.student.email" :currency="selected?.currency" @confirmed="bookingPaid=true;refresh()" />
+        <p v-if="!settings?.onlineCollectionsEnabled" class="portal-notice portal-section">
           {{
             result.paymentInstructions?.mpesaNumber
               ? `Pay by M-Pesa to ${result.paymentInstructions.mpesaNumber}.`
@@ -95,7 +98,7 @@ useSeoMeta({ title: "Book a class — Kenvision Techniks" });
           {{ result.paymentInstructions?.accountReferenceHint }}
         </p>
         <NuxtLink to="/portal/payments" class="portal-button portal-section"
-          >View payment instructions</NuxtLink
+          >View payments</NuxtLink
         >
       </section>
       <section v-else-if="selected" class="portal-card">

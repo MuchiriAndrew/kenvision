@@ -1,5 +1,7 @@
 # CMS admissions and access
 
+Mailer update (17 December 2026): shared-hosting SMTP support is built and tested, awaiting mailbox setup before production activation. See [Email setup](EMAIL_SETUP.md) for the current configuration and verification steps.
+
 The staff back office is Payload Admin at `/admin` on the CMS origin. Configure `SITE_URL` and `CMS_URL` before deployment. The public site can reach the CMS privately with `PAYLOAD_INTERNAL_URL`; browser media still uses `NUXT_PUBLIC_PAYLOAD_URL`.
 
 ## Daily admissions

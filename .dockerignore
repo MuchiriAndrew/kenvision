@@ -12,3 +12,8 @@ apps-cms/.initial-admin-credentials
 apps-cms/test-results
 apps-cms/playwright-report
 design-reference
+
+# Client deployment runtime data and restricted migration snapshots
+/migration/
+/shared/
+/release.env

@@ -200,11 +200,9 @@ useSeoMeta({
                 How to pay
               </h1>
               <p>
-                Pay by M-Pesa, then submit your confirmation code. Kenvision
-                will verify your payment and send your student account
-                invitation.
+                Save your application, then follow the payment options for your booking. Your place is confirmed after payment is verified.
               </p>
-              <div class="portal-notice">
+              <div v-if="!settings?.onlineCollectionsEnabled" class="portal-notice">
                 <strong
                   >M-Pesa
                   {{
@@ -230,8 +228,7 @@ useSeoMeta({
                 </p>
               </div>
               <p>
-                Your application is saved when you continue. You can submit an
-                M-Pesa code now or return to the confirmation page later.
+                Your application is saved when you continue. You can pay from the confirmation page using its payment instructions.
               </p>
               <div class="form-honeypot" aria-hidden="true">
                 <label

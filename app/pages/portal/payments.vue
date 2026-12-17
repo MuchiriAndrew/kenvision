@@ -65,7 +65,8 @@ useSeoMeta({ title: "Payments — Kenvision Techniks" });
         </div>
         <PortalStatusChip :status="booking.status" />
       </div>
-      <div class="portal-notice portal-section">
+      <FormsTumiziPayment v-if="settings?.onlineCollectionsEnabled" :reference="booking.reference" :email="data.student.email" :currency="booking.intake?.currency" @confirmed="refresh" />
+      <div v-if="!settings?.onlineCollectionsEnabled" class="portal-notice portal-section">
         <strong>M-Pesa payment instructions</strong>
         <p>
           {{
@@ -78,7 +79,7 @@ useSeoMeta({ title: "Payments — Kenvision Techniks" });
         </p>
       </div>
       <div
-        v-if="booking.status === 'awaiting-payment' || booking.status === 'new'"
+        v-if="!settings?.onlineCollectionsEnabled && (booking.status === 'awaiting-payment' || booking.status === 'new')"
         class="portal-section"
       >
         <FormsMpesaCode
@@ -87,7 +88,7 @@ useSeoMeta({ title: "Payments — Kenvision Techniks" });
           @submitted="refresh"
         />
       </div>
-      <p v-else class="portal-section">
+      <p v-else-if="!settings?.onlineCollectionsEnabled" class="portal-section">
         Your submitted code is being reviewed. We’ll confirm once it is matched.
       </p>
     </section>

@@ -16,7 +16,9 @@ services:
     image: ${KENVISION_CMS_IMAGE:?Set the CMS release image}
     restart: unless-stopped
     init: true
-    env_file: /var/www/kenvision/shared/cms.env
+    env_file:
+      - /var/www/kenvision/shared/cms.env
+      - /var/www/kenvision/shared/tumizi.env
     ports: ['127.0.0.1:3003:3001']
     volumes:
       - /var/www/kenvision/shared/media:/app/media

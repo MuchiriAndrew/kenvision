@@ -5,6 +5,7 @@ export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   access: { read: () => true, update: hasRole('admin', 'editor', 'finance') },
   fields: [
+    {name:'onlineCollectionsEnabled',type:'checkbox',virtual:true,admin:{hidden:true},hooks:{afterRead:[()=>Boolean(process.env.TUMIZI_API_KEY && process.env.TUMIZI_WEBHOOK_SECRET && process.env.TUMIZI_WALLET_ID)]}},
     {
       name: 'paymentInstructions',
       type: 'group',

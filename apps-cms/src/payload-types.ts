@@ -67,6 +67,8 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    'legacy-content': LegacyContent;
+    'legacy-assets': LegacyAsset;
     files: File;
     testimonials: Testimonial;
     clients: Client;
@@ -92,6 +94,8 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
+    'legacy-content': LegacyContentSelect<false> | LegacyContentSelect<true>;
+    'legacy-assets': LegacyAssetsSelect<false> | LegacyAssetsSelect<true>;
     files: FilesSelect<false> | FilesSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     clients: ClientsSelect<false> | ClientsSelect<true>;
@@ -155,35 +159,61 @@ export interface UserAuthOperations {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "files".
+ * via the `definition` "legacy-content".
  */
-export interface File {
+export interface LegacyContent {
   id: number;
   title: string;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "testimonials".
- */
-export interface Testimonial {
-  id: number;
-  quote: string;
-  person: string;
-  organization?: string | null;
-  photo?: (number | null) | Media;
-  sortOrder?: number | null;
+  /**
+   * Exact original public URL path, including parent folders. Keep it to preserve shared links.
+   */
+  path: string;
   published?: boolean | null;
+  sourceType?: string | null;
+  excerpt?: string | null;
+  featuredImage?: (number | null) | Media;
+  contentMode?: ('html' | 'richText') | null;
+  /**
+   * Editable imported article, tables and media. Scripts and unsafe markup are removed on save.
+   */
+  bodyHtml?: string | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  downloads?:
+    | {
+        label: string;
+        file: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Only for historical aliases. Leave empty for content pages.
+   */
+  redirectTo?: string | null;
+  publishedAt?: string | null;
+  sourceId?: number | null;
+  sourceKey: string;
+  sourceUrl?: string | null;
+  sourceModifiedAt?: string | null;
+  importHash?: string | null;
+  reviewNotes?: string | null;
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -241,6 +271,54 @@ export interface Media {
       filename?: string | null;
     };
   };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legacy-assets".
+ */
+export interface LegacyAsset {
+  id: number;
+  path: string;
+  file: number | Media;
+  sourceId?: number | null;
+  sourceUrl?: string | null;
+  sourceHash?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "files".
+ */
+export interface File {
+  id: number;
+  title: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials".
+ */
+export interface Testimonial {
+  id: number;
+  quote: string;
+  person: string;
+  organization?: string | null;
+  photo?: (number | null) | Media;
+  sortOrder?: number | null;
+  published?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -897,6 +975,18 @@ export interface Enrollment {
  */
 export interface Application {
   id: number;
+  /**
+   * Tumizi collection attempts and authoritative payment reconciliation. Review split, late or reversed payments before granting access.
+   */
+  tumizi?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   reference?: string | null;
   mpesaCode?: string | null;
   mpesaSubmittedAt?: string | null;
@@ -1090,6 +1180,14 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
+        relationTo: 'legacy-content';
+        value: number | LegacyContent;
+      } | null)
+    | ({
+        relationTo: 'legacy-assets';
+        value: number | LegacyAsset;
+      } | null)
+    | ({
         relationTo: 'files';
         value: number | File;
       } | null)
@@ -1202,6 +1300,57 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legacy-content_select".
+ */
+export interface LegacyContentSelect<T extends boolean = true> {
+  title?: T;
+  path?: T;
+  published?: T;
+  sourceType?: T;
+  excerpt?: T;
+  featuredImage?: T;
+  contentMode?: T;
+  bodyHtml?: T;
+  body?: T;
+  downloads?:
+    | T
+    | {
+        label?: T;
+        file?: T;
+        id?: T;
+      };
+  redirectTo?: T;
+  publishedAt?: T;
+  sourceId?: T;
+  sourceKey?: T;
+  sourceUrl?: T;
+  sourceModifiedAt?: T;
+  importHash?: T;
+  reviewNotes?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legacy-assets_select".
+ */
+export interface LegacyAssetsSelect<T extends boolean = true> {
+  path?: T;
+  file?: T;
+  sourceId?: T;
+  sourceUrl?: T;
+  sourceHash?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1939,6 +2088,7 @@ export interface EnquiriesSelect<T extends boolean = true> {
  * via the `definition` "applications_select".
  */
 export interface ApplicationsSelect<T extends boolean = true> {
+  tumizi?: T;
   reference?: T;
   mpesaCode?: T;
   mpesaSubmittedAt?: T;
@@ -2032,6 +2182,7 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface SiteSetting {
   id: number;
+  onlineCollectionsEnabled?: boolean | null;
   paymentInstructions?: {
     mpesaType?: ('till' | 'paybill' | 'phone') | null;
     mpesaNumber?: string | null;
@@ -2128,6 +2279,7 @@ export interface SiteSetting {
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
+  onlineCollectionsEnabled?: T;
   paymentInstructions?:
     | T
     | {

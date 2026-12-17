@@ -15,6 +15,7 @@ export default defineNuxtConfig({
     payloadInternalUrl: process.env.PAYLOAD_INTERNAL_URL || '',
     payloadPreviewSecret: process.env.PAYLOAD_PREVIEW_SECRET || '',
     public: {
+      staging: process.env.NUXT_PUBLIC_STAGING === 'true',
       analyticsDomain: process.env.NUXT_PUBLIC_ANALYTICS_DOMAIN || '',
       turnstileSiteKey: process.env.NUXT_PUBLIC_TURNSTILE_SITE_KEY || '',
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000',

@@ -10,7 +10,11 @@ export const sendSafe = async (req:PayloadRequest, to:string|string[], content:E
  let status='sent'; let reason:string|undefined
  try {
   if (!(Array.isArray(to) ? to.length : to)) { status='skipped'; reason='No recipient configured' }
-  else await req.payload.sendEmail({to,...content,replyTo:settings.emailSettings?.replyTo||undefined})
+  else {
+   const result:any=await req.payload.sendEmail({to,...content,replyTo:settings.emailSettings?.replyTo||undefined})
+   if(result?.logged===true)status='logged'
+   else if(Array.isArray(result?.rejected)&&result.rejected.length){status='failed';reason='The mail server rejected one or more recipients.'}
+  }
  } catch {
   status='failed'; reason='Email transport failed; staff can resend after correcting email configuration.'
   req.payload.logger.error({msg:'Kenvision transactional email failed',subject:content.subject})
@@ -20,7 +24,7 @@ export const sendSafe = async (req:PayloadRequest, to:string|string[], content:E
    const cms=req.payload as any
    const doc=await cms.findByID({collection:record.collection,id:record.id,overrideAccess:true,depth:0,req})
    const log=Array.isArray(doc.emailLog)?doc.emailLog:[]
-   await cms.update({collection:record.collection,id:record.id,overrideAccess:true,req:{...req,context:{...req.context,skipEmail:true}},context:{skipEmail:true},data:{emailLog:[...log,{subject:content.subject,status:!process.env.RESEND_API_KEY&&status==='sent'?'logged':status,at:new Date().toISOString(),...(reason?{reason}:{})}].slice(-100)}})
+   await cms.update({collection:record.collection,id:record.id,overrideAccess:true,req:{...req,context:{...req.context,skipEmail:true}},context:{skipEmail:true},data:{emailLog:[...log,{subject:content.subject,status,at:new Date().toISOString(),...(reason?{reason}:{})}].slice(-100)}})
   }catch { req.payload.logger.error({msg:'Kenvision email delivery log could not be saved',collection:record.collection,id:record.id}) }
  }
  return {status}

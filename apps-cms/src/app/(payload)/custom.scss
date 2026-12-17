@@ -529,10 +529,40 @@ html[data-theme='dark'] .kv-dashboard {
   color: var(--theme-text);
   text-decoration: none;
 }
-.kv-brand__mark {
-  width: 38px;
-  height: 38px;
-  flex: none;
+.kv-brand__art {
+  display: block;
+  width: 150px;
+  flex: 0 0 auto;
+}
+.kv-brand__art img {
+  display: block;
+  width: 100%;
+  height: 56px;
+  object-fit: contain;
+}
+.kv-brand__art .kv-brand__dark {
+  display: none;
+}
+[data-theme='dark'] .kv-brand__art .kv-brand__light {
+  display: none;
+}
+[data-theme='dark'] .kv-brand__art .kv-brand__dark {
+  display: block;
+}
+.step-nav .step-nav__home {
+  width: 110px;
+  height: 40px;
+  flex: 0 0 110px;
+}
+.step-nav__home > span {
+  max-width: none;
+  overflow: visible;
+}
+.step-nav__home .kv-brand__art {
+  width: 110px;
+}
+.step-nav__home .kv-brand__art img {
+  height: 40px;
 }
 .kv-brand__name {
   display: flex;
