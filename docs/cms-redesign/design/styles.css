@@ -1,0 +1,29 @@
+body{margin:0}
+.kv{--rest:#b9bed2;--bg:#f4f5f9;--card:#ffffff;--ink:#171a2e;--mute:#565c76;--line:#dcdfea;--edge:#8c92ab;--in:#ffffff;--acc:#34439a;--on:#ffffff;--soft:#e7e9f7;--red:#b3312d;--late:#fbdedc;--latet:#8a1d19;--warn:#fdebc8;--warnt:#5e3b00;--good:#d9f2e3;--goodt:#0d5130;--off:#e6e8f0;--offt:#40455c;color:var(--ink);background:var(--bg);font:400 16px/1.5 Outfit,system-ui,sans-serif}
+.kv.dark{--rest:#4a5070;--bg:#11131b;--card:#1a1d29;--ink:#f1f2f8;--mute:#a9aec4;--line:#2c3041;--edge:#6c7290;--in:#131620;--acc:#aab4ff;--on:#141833;--soft:#262b45;--red:#ff9d94;--late:#561f1c;--latet:#ffc9c3;--warn:#45320c;--warnt:#ffd993;--good:#143d2a;--goodt:#a5e8c3;--off:#2e3140;--offt:#cfd3e6;color-scheme:dark}
+.kv *{box-sizing:border-box}
+.kv button,.kv input,.kv textarea{font:inherit;color:inherit}
+.kv button{cursor:pointer;border:0;background:none}
+.kv button:disabled{cursor:default}
+.kv a{color:var(--acc)}
+.kv :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.kv svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.kv .nav:hover,.kv .row:hover{background:var(--soft)}
+.kv .in{display:block;width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--edge);border-radius:4px;background:var(--in)}
+.kv .b1{min-height:44px;padding:0 20px;border-radius:4px;background:var(--acc);color:var(--on);font-weight:600}
+.kv .b1:disabled{background:var(--off);color:var(--offt)}
+.kv .b2{min-height:44px;padding:0 16px;border:1px solid var(--edge);border-radius:4px;font-weight:500}
+.kv .b2:disabled{opacity:.35}
+.kv .pick:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.kv .card{background:var(--card);border:1px solid var(--line);border-radius:6px}
+.kv .t{width:100%;min-width:680px;border-collapse:separate;border-spacing:0}
+.kv .t th,.kv .t td{padding:14px 20px;text-align:left;border-bottom:1px solid var(--line);font-weight:400;vertical-align:middle}
+.kv .t th,.kv .t td{white-space:nowrap}
+.kv .t tbody th{white-space:normal;min-width:140px}
+.kv .t td:nth-child(2){white-space:normal;min-width:134px}
+.kv .t thead th{color:var(--mute);font-size:14px;font-weight:500}
+.kv .t tbody tr:last-child>*{border-bottom:0}
+.kv .chip{display:inline-block;padding:3px 10px;border-radius:4px;font-size:14px;font-weight:500;white-space:nowrap;background:var(--off);color:var(--offt)}
+.kv .good{background:var(--good);color:var(--goodt)}
+.kv .wait{background:var(--warn);color:var(--warnt)}
+.kv .late{background:var(--late);color:var(--latet)}

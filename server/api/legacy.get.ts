@@ -56,8 +56,8 @@ export default defineEventHandler(async (event) => {
     if (doc.template === 'event' && !dates.length) related = (upcoming || []).filter((x: any) => x.path !== doc.path).slice(0, 3)
 
     const intake = doc.details?.intake
-    const open = intake?.slug && ['open', 'filling'].includes(intake.status) && new Date(intake.startsAt).getTime() > Date.now() && !(intake.registrationDeadline && new Date(intake.registrationDeadline).getTime() < Date.now())
-    const image = doc.featuredImage
+    const open = intake?.slug && intake.state === 'open'
+    const image = doc.featuredImage, shared = doc.seo?.image?.url ? doc.seo.image : image
     // Only published editorial fields are sent to the frontend. Import review notes remain in the CMS.
     return {
       id: doc.id, path: doc.path, title: doc.title, template: doc.template, published: doc.published, lead, html, sections,
@@ -65,7 +65,8 @@ export default defineEventHandler(async (event) => {
       publishedAt: doc.publishedAt, updatedAt: doc.updatedAt, badge: doc.badge, seo: doc.seo, excerpt: doc.excerpt,
       details: { startsAt: doc.details?.startsAt, endsAt: doc.details?.endsAt, fee: doc.details?.fee, venue: doc.details?.venue, address: doc.details?.address },
       apply: open ? `/apply/${intake.slug}` : null,
-      image: image?.url ? { url: cmsFile(event, image.sizes?.content?.url || image.url), width: image.sizes?.content?.width || image.width, height: image.sizes?.content?.height || image.height, share: cmsFile(event, image.sizes?.og?.url || image.url) } : null,
+      share: shared?.url ? cmsFile(event, shared.sizes?.og?.url || shared.url) : '',
+      image: image?.url ? { url: cmsFile(event, image.sizes?.content?.url || image.url), width: image.sizes?.content?.width || image.width, height: image.sizes?.content?.height || image.height } : null,
       downloads: (doc.downloads || []).filter((x: any) => x.file?.url).map((x: any) => ({ label: x.label, url: cmsFile(event, x.file.url), size: x.file.filesize, type: String(x.file.filename || '').split('.').pop()?.toUpperCase() })),
       breadcrumbs: [{ title: 'Home', path: '/' }, ...(SECTION[doc.template] ? [SECTION[doc.template]!] : parents)],
       topics: doc.template === 'page' ? [] : topics.filter((x: any) => x.template === 'topic' && x.title.length <= 40 && !/^uncategori[sz]ed$/i.test(x.title)).filter((x: any, i: number, all: any[]) => all.findIndex((y) => y.title.toLowerCase() === x.title.toLowerCase()) === i).slice(0, 8),

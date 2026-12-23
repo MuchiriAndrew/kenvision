@@ -1,45 +1,177 @@
-# CMS admissions and access
+# Kenvision CMS: developer guide
 
-Mailer update (17 December 2026): shared-hosting SMTP support is built and tested, awaiting mailbox setup before production activation. See [Email setup](EMAIL_SETUP.md) for the current configuration and verification steps.
+For developers. Staff should use the [CMS guide](handover/CMS_GUIDE.md).
 
-The staff back office is Payload Admin at `/admin` on the CMS origin. Configure `SITE_URL` and `CMS_URL` before deployment. The public site can reach the CMS privately with `PAYLOAD_INTERNAL_URL`; browser media still uses `NUXT_PUBLIC_PAYLOAD_URL`.
+Updated 23 December 2026, for the redesigned CMS.
 
-## Daily admissions
+## What it is
 
-1. Open an application with a submitted payment. Verify its M-Pesa code against the actual statement.
-2. Use **Confirm payment & grant access**, entering the received amount, currency, code, and date. The action creates or reuses the student and account, records payment, enrolls the student, and activates access in one transaction.
-3. The student receives a single-use password setup invitation. Sending email requires a configured email transport; the Resend transport is implemented (configuration below).
-4. If a payment cannot be matched, use **Reject payment**, with a reason.
+The CMS is **Payload 3.90** running inside **Next.js 16**, with **PostgreSQL**. It lives in `apps-cms/`. The website is a separate **Nuxt 4** app in the project root and reads from the CMS over HTTP.
 
-Repeated confirmation of the same application does not create a second payment or booking. An M-Pesa code already recorded on another application is rejected. Group bookings require the named trainees before confirmation.
+Payload still provides the database layer, sign-in, sessions, permissions, uploads and API. The redesign replaced most of what staff see:
 
-## Student access
+| Part | Whose |
+| --- | --- |
+| Collections, database, sign-in, access control, uploads, REST API | Payload |
+| Menu, dashboard, lists, reports, notifications, settings, staff access, change history, profile | Our screens in `src/components/admin/` |
+| Record forms | Payload's form and fields, with our heading, Save button, error list and side column |
 
-Open a Student record's **Access** tab to set portal access, expiry, course entitlements, extra resources, booking permission, certificate download permission, and balance. Access changes are audited. **Suspend portal** takes effect on the next request. Staff can resend a password setup invitation after correcting an email or access issue.
+So a field added to a collection appears in its form without any screen work.
 
-Course material and certificate PDFs belong in **Files**, not public Media. Media is for website imagery. Authenticated download links use `/api/portal/files/:id` on the site; requests check active student access and resource/certificate entitlements before returning file bytes. Public uploads should never contain paid course material.
+## Where things are
 
-## Roles
+Paths are inside `apps-cms/src/`.
 
-- Super administrator: all administration, including users and roles.
-- Registrar: admissions, students, training, and certificates.
-- Finance: payment confirmation and reconciliation, with read access to admissions/student details.
-- Editor: website pages, images, training content and non-payment site settings.
-- Student: own portal records only; no Payload Admin access.
+| Path | What it holds |
+| --- | --- |
+| `payload.config.ts` | Puts everything together and registers the custom screens |
+| `collections/` | One file for each kind of record: fields, who may do what, hooks, endpoints |
+| `globals/SiteSettings.ts` | Website settings |
+| `access/roles.ts` | Roles, sections and the access helpers |
+| `lib/` | The rules. Nothing here draws a screen |
+| `components/admin/` | The screens. `list/specs.ts` sets each list's columns, search and filters |
+| `components/admin/frame/menu.ts` | The left menu |
+| `migrations/` | Every change to the database |
+| `app/(payload)/custom.scss` | The design's colours, fonts and spacing |
 
-The old `admin` role remains compatible during the local data upgrade. Existing credentials are not printed by upgrade or verification commands.
+The rules most often needed:
 
-## Release
+| File in `lib/` | Rules |
+| --- | --- |
+| `admissions.ts` | Giving a place, opening a student account, invitations |
+| `payments.ts` | Submit, confirm, reject and reopen a payment |
+| `tumizi.ts` | Online M-Pesa through Tumizi |
+| `intakes.ts` | Intake status, places left, opening, closing, copying |
+| `attendance.ts`, `certificates.ts` | Marks, certificate PDFs and codes |
+| `archive.ts`, `bin.ts` | Archiving, and what may be deleted |
+| `history.ts` | The change history |
+| `attention.ts`, `waiting.ts`, `notify.ts` | The dashboard list, menu counts and notifications |
+| `files.ts` | Who may use a private file |
+| `staff.ts` | Invitations, removing staff, own profile |
+| `fields.ts`, `checks.ts`, `words.ts` | Shared fields, checks beside the main buttons, messages |
 
-Build both applications and run the A/B acceptance checks before deployment. Back up the database and upload directories before applying production migrations. Apply migrations to a fresh staging database first. Do not run development schema push on production. E/F public pages and content seeding are implemented; production infrastructure, content sign-off, real email delivery and manual device/staging QA remain in GO_LIVE_PLAN.md.
+## What happens to a booking
 
+1. The website posts the application to its own server, which checks Turnstile and forwards it with `CMS_FORM_SECRET`. The CMS refuses forms without that secret.
+2. The student pays. Tumizi notifies `/api/tumizi/webhook`. The CMS checks the signature, then asks Tumizi again before trusting it. See [Tumizi collections](TUMIZI_COLLECTIONS.md).
+3. An exact match runs `confirmOnline`. Anything else becomes a payment for staff, who run `confirmPayment`.
+4. Both confirm the payment, enrol everyone on the booking, open their accounts and send the invitations. The database part runs in one transaction with the rows locked, so two people cannot confirm twice.
+5. If the class is full, the payment is still confirmed and the place is not.
+6. `rejectPayment` does the reverse. It finds places by application, so a payment recorded by staff with no application cannot find a place that has since moved to another class.
 
-## Forms, email and portal configuration
+## Who can do what
 
-Set the same random `CMS_FORM_SECRET` on Nuxt and Payload. This authenticates form forwarding; keep it server-only. Nuxt also requires `TURNSTILE_SECRET` and `NUXT_PUBLIC_TURNSTILE_SITE_KEY`; production startup rejects a missing CMS_FORM_SECRET; absent Turnstile configuration keeps protected submissions unavailable with 503. Set `PAYLOAD_INTERNAL_URL`, `NUXT_PUBLIC_PAYLOAD_URL` and `NUXT_PUBLIC_SITE_URL` for the environment.
+Access goes by **section**, not role. A role only sets the starting ticks. Sections saved on the person win.
 
-On Payload, configure `RESEND_API_KEY`, `EMAIL_FROM`, `SITE_URL`, `CMS_URL`, and `STAFF_NOTIFICATION_EMAILS` (comma-separated), or staff recipients in Site Settings. Without a Resend key, emails are logged locally rather than delivered. Record-level Email Log entries show delivery failures. Resend the invitation from the Student action after resolving a transport failure.
+| Role | Starting sections |
+| --- | --- |
+| `super-admin` | All, plus cash, settings, staff access and history |
+| `registrar` | applications, enquiries, courses, students, certificates, announcements, resources |
+| `finance` | applications, payments, reports |
+| `editor` | enquiries, website |
+| `custom` | Whatever is ticked |
+| `student` | Their own records in the website portal. No CMS |
 
-Students use `/login`, `/set-password` and `/portal`. Their session cookie is HttpOnly, site-scoped and Secure in production. Suspension or expiry is checked on each protected request. Public application references require the matching booking email for lookup and M-Pesa submission. A submitted code never confirms payment automatically.
+Use `can(user, 'payments')`, `hasSection(...)`, `isSuper(user)` and `superOnly`. Do not compare `user.role`. `removedAt` marks someone who has left: the account stays, so old records keep their name, but it can do nothing.
 
-Run `pnpm typecheck`, `pnpm build`, `pnpm check:server`, and `pnpm build:cms`. The server suite starts its own production Nuxt process against mocked dependencies. Run `pnpm --dir apps-cms check:email-forms` with `TEST_DATABASE_URL` pointing to an empty disposable database whose name includes `acceptance`; it creates test data and must never target a live database. Verify real email delivery and browser flows separately on staging.
+## Rules to keep when changing it
+
+- **Enforce every rule on the server.** Hiding a button is not a rule.
+- **Put checks that need other fields or the database in the field's `validate`**, using `also(...)` from `lib/fields.ts`. The message then shows on the right field.
+- **Do not use `instanceof` on Payload's errors.** The production build holds two copies of Payload.
+- **Never write a payment's or enrolment's status directly.** Use the functions in `lib/`, or places, emails and history go out of step.
+- **Never add KES and USD together.**
+- **Write dates with `lib/dates.ts`.** Days are Nairobi days.
+- **Private files go in Files, never Media.** Media is public.
+- **`change-history` is only written by `record`.** It has no route to edit or delete.
+- Archived records stay in the database. Add `live` to any query that should leave them out.
+
+## Changing the database
+
+The schema changes **only through migrations**. `push` is off, in development too, because it conflicted with the migrations.
+
+```sh
+cd apps-cms
+pnpm payload migrate:create name_of_change   # after editing a collection
+pnpm payload migrate                         # apply
+pnpm generate:types
+pnpm generate:importmap                      # after adding a custom component
+```
+
+Read the generated file before running it. It must not drop or rename a column that holds data.
+
+## Running it locally
+
+```sh
+createdb kenvision_dev
+cd apps-cms
+cp .env.example .env          # set DATABASE_URL and PAYLOAD_SECRET
+pnpm install
+pnpm payload migrate
+pnpm seed                     # pages, courses and intakes to work with
+pnpm dev -p 3001
+```
+
+Open `http://localhost:3001/admin`. The first account you create is a super admin. Then run `pnpm install && pnpm dev` in the project root for the website on port 3000.
+
+> **A local database made before 23 December may have been built by schema push.** The migrations cannot be run over it safely. Use a new database, or back it up and follow `apps-cms/src/migrations/README.md`.
+
+With no email settings, emails are written to the log and not sent.
+
+## Tests
+
+Use an empty database that you can throw away. The name must contain `acceptance`. Never point these at a real one.
+
+```sh
+createdb kv_acceptance
+export DATABASE_URL=postgres://USER:PASSWORD@127.0.0.1:5432/kv_acceptance
+export TEST_DATABASE_URL=$DATABASE_URL PAYLOAD_SECRET=test EMAIL_TRANSPORT=console
+cd apps-cms
+pnpm payload migrate
+pnpm test:int
+```
+
+| Command | Checks |
+| --- | --- |
+| `pnpm test:int` | Money, places, permissions, archive, history, dates |
+| `pnpm check:admissions` | Bookings from start to finish. Needs a fresh database |
+| `pnpm check:email-forms` | Website forms and emails. Needs a fresh database |
+| `pnpm exec tsc --noEmit` | Types |
+| `pnpm build` | The production build |
+
+In the project root: `pnpm typecheck`, `pnpm build` and `pnpm check:server`.
+
+## Releasing
+
+**Release the CMS and the website together.** The website reads fields that only the matching CMS has. The images take about 20 minutes to build.
+
+1. Back up the database, the settings and `release.env`. Check that the backup restores.
+2. Copy the source to the build folder on the server and build both images with `deploy/Dockerfile.cms` and `deploy/Dockerfile.site`.
+3. Put the new image names in `release.env`.
+4. Run the migrations, then start both:
+
+```sh
+cd /var/www/kenvision-staging
+C="docker compose --env-file release.env -f deploy/staging-compose.yml"
+$C run --rm -T --no-deps stage-cms pnpm payload migrate
+$C up -d --wait
+```
+
+5. Sign in, open a record of each kind, and check the website.
+
+To go back, restore the previous `release.env` and run `up` again. If migrations ran, the database must go back too, **which loses everything entered since the backup**. What is running now, and the latest backup, are in `deploy/CLIENT_SERVER.md`. Going live is in [GO_LIVE.md](GO_LIVE.md).
+
+## Settings on the server
+
+These are in files only root can read. Never copy the values into the project.
+
+| Setting | For |
+| --- | --- |
+| `DATABASE_URL`, `PAYLOAD_SECRET` | Database and sign-in |
+| `SITE_URL`, `CMS_URL` | Links in emails, and which sites may call the CMS |
+| `CMS_FORM_SECRET` | Must match the website's. Protects the public forms |
+| `NUXT_REVALIDATE_URL`, `NUXT_REVALIDATE_SECRET` | Refreshes the website after a save. Without them, changes take up to five minutes |
+| `EMAIL_TRANSPORT`, `SMTP_*`, `EMAIL_FROM` | Email. See [Email setup](EMAIL_SETUP.md) |
+| `TUMIZI_*` | Online payments |
+
+Uploads are in two folders that must be backed up with the database: `media` (public) and `private-files`.

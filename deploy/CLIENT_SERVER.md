@@ -66,3 +66,25 @@ The dedicated `no-reply@kenvisiontechniks.com` mailbox was created and authentic
 ## Preparing the launch — 17 December 2026 (evening)
 
 See `docs/GO_LIVE.md`. Tumizi is connected to the stack in `/var/www/kenvision-staging`, and the payment notification path on `cms.kenvisiontechniks.com` goes to it (previous Nginx file in `/var/backups/kenvision/nginx/`). The nightly backup previously covered only the older stack; it now also saves the `kenvision_staging` database, its settings, and a current copy of its uploads in `/var/backups/kenvision/site-uploads`. A restore into a temporary database matched the live counts.
+
+## CMS redesign on staging, 23 December 2026
+
+Staging runs `kenvision-stage-cms:20261223-redesign` and `kenvision-stage-site:20261223-redesign`. The two go together: the website reads fields that only the new CMS has. Migrations `20261223_061943_site_menu` and `20261223_073551_cms_redesign` have been run on `kenvision_staging`.
+
+Backup taken with staging stopped, just before the migrations: `/var/backups/kenvision/staging/before-cms-redesign-20261223/` (`database.dump`, `source.tar.gz`, `config.tar.gz`, `release.env`). It was restored into a temporary database and every table's row count matched.
+
+To go back: stop both services, recreate `kenvision_staging` from `database.dump`, copy `release.env` back to `/var/www/kenvision-staging/`, then `docker compose --env-file release.env -f deploy/staging-compose.yml up -d --wait`. This loses anything entered since the backup.
+
+The 31 photos recovered on 22 December had database records but no files on the server. They were downloaded again from the old site the same day, checked against their recorded sizes, and their smaller versions made again.
+
+### Review fixes, later on 23 December 2026
+
+Staging now runs `kenvision-stage-cms:20261223-review-fixes`. The website image is still `kenvision-stage-site:20261223-redesign`, because its code did not change. There were no migrations.
+
+Backup taken first: `/var/backups/kenvision/staging/before-review-fixes-20261223/`. `database.dump` was restored into a temporary database and every table's row count matched. `database-at-switch.dump` was taken just before the switch.
+
+To go back, copy `release.env` from that folder to `/var/www/kenvision-staging/` and run `docker compose --env-file release.env -f deploy/staging-compose.yml up -d --wait`. The database does not need to be restored.
+
+### Test records cleared, 23 December 2026
+
+At the owner's request, payment 3 (KES 10,000,000, reference `Payment1000`) was deleted and intake 62 (`PAYTEST`, KES 1) was archived on `kenvision_staging`. The backup from just before is `/var/backups/kenvision/staging/before-test-records-20261223/`. To use the KES 1 class again for a payment test, bring it back from **Intakes → Archived** and set a new last day to apply.

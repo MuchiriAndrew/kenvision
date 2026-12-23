@@ -1,0 +1,162 @@
+[
+  {
+    "path": "/",
+    "result": "200 https://staging.kenvisiontechniks.com/"
+  },
+  {
+    "path": "/contact",
+    "result": "200 https://staging.kenvisiontechniks.com/contact"
+  },
+  {
+    "path": "/course-galley/shop/",
+    "result": "200 https://staging.kenvisiontechniks.com/course-galley/shop/"
+  },
+  {
+    "path": "/event/fibre-optic-installation-maintenance-repair-skills-training-2/",
+    "result": "200 https://staging.kenvisiontechniks.com/event/fibre-optic-installation-maintenance-repair-skills-training-2/"
+  },
+  {
+    "path": "/event/fibre-optic-installation-maintenance-repair-skills-training-oct-2026/",
+    "result": "200 https://staging.kenvisiontechniks.com/event/fibre-optic-installation-maintenance-repair-skills-training-oct-2026/"
+  },
+  {
+    "path": "/event/fibre-optic-installation-maintenance-repair-skills-training/",
+    "result": "200 https://staging.kenvisiontechniks.com/event/fibre-optic-installation-maintenance-repair-skills-training/"
+  },
+  {
+    "path": "/event/fibre-optic-installation-maintenance-repair-skills/",
+    "result": "200 https://staging.kenvisiontechniks.com/event/fibre-optic-installation-maintenance-repair-skills/"
+  },
+  {
+    "path": "/event/fibre-optic-skills/",
+    "result": "200 https://staging.kenvisiontechniks.com/event/fibre-optic-skills/"
+  },
+  {
+    "path": "/event/mobile-phone-repair-maintenance-skills-training-mar-27/",
+    "result": "200 https://staging.kenvisiontechniks.com/event/mobile-phone-repair-maintenance-skills-training-mar-27/"
+  },
+  {
+    "path": "/event/mobile-phone-repair-maintenance-skills-training/",
+    "result": "200 https://staging.kenvisiontechniks.com/event/mobile-phone-repair-maintenance-skills-training/"
+  },
+  {
+    "path": "/event/mobile-phone-repair-skills-training/",
+    "result": "200 https://staging.kenvisiontechniks.com/event/mobile-phone-repair-skills-training/"
+  },
+  {
+    "path": "/home-page/you-are-here/",
+    "result": "200 https://staging.kenvisiontechniks.com/home-page/you-are-here/"
+  },
+  {
+    "path": "/home-page/you-are-here/about-us/",
+    "result": "200 https://staging.kenvisiontechniks.com/home-page/you-are-here/about-us/"
+  },
+  {
+    "path": "/home-page/you-are-here/about-us/our-business-profile/",
+    "result": "200 https://staging.kenvisiontechniks.com/home-page/you-are-here/about-us/our-business-profile/"
+  },
+  {
+    "path": "/home-page/you-are-here/welcome/",
+    "result": "200 https://staging.kenvisiontechniks.com/home-page/you-are-here/welcome/"
+  },
+  {
+    "path": "/login?next=/portal",
+    "result": "200 https://staging.kenvisiontechniks.com/login?next=/portal"
+  },
+  {
+    "path": "/product/mobile-phone-repair-maintenance-skills-training/",
+    "result": "200 https://staging.kenvisiontechniks.com/product/mobile-phone-repair-maintenance-skills-training/"
+  },
+  {
+    "path": "/products/",
+    "result": "200 https://staging.kenvisiontechniks.com/products/"
+  },
+  {
+    "path": "/training-programs/",
+    "result": "200 https://staging.kenvisiontechniks.com/training-programs/"
+  },
+  {
+    "path": "/training-programs/alternative-power-equipment-maintenance-skills/",
+    "result": "200 https://staging.kenvisiontechniks.com/training-programs/alternative-power-equipment-maintenance-skills/"
+  },
+  {
+    "path": "/training-programs/alternative-power-equipment-maintenance-skills/basic-electricity-skills-for-non-electricians/",
+    "result": "200 https://staging.kenvisiontechniks.com/training-programs/alternative-power-equipment-maintenance-skills/basic-electricity-skills-for-non-electricians/"
+  },
+  {
+    "path": "/training-programs/alternative-power-equipment-maintenance-skills/emergency-generator-installation-repair-maintenance-skills/",
+    "result": "200 https://staging.kenvisiontechniks.com/training-programs/alternative-power-equipment-maintenance-skills/emergency-generator-installation-repair-maintenance-skills/"
+  },
+  {
+    "path": "/training-programs/alternative-power-equipment-maintenance-skills/yr-2026-generator-synchronization-ups-management-skills-training/",
+    "result": "200 https://staging.kenvisiontechniks.com/training-programs/alternative-power-equipment-maintenance-skills/yr-2026-generator-synchronization-ups-management-skills-training/"
+  },
+  {
+    "path": "/training-programs/computerized-auto-attention-skills/",
+    "result": "200 https://staging.kenvisiontechniks.com/training-programs/computerized-auto-attention-skills/"
+  },
+  {
+    "path": "/training-programs/computerized-auto-attention-skills/auto-diagnosis-security-courses-2026/",
+    "result": "200 https://staging.kenvisiontechniks.com/training-programs/computerized-auto-attention-skills/auto-diagnosis-security-courses-2026/"
+  },
+  {
+    "path": "/training-programs/computerized-auto-attention-skills/auto-electrical-systems-diagnosis-repair-maintenance-skills-training/",
+    "result": "200 https://staging.kenvisiontechniks.com/training-programs/computerized-auto-attention-skills/auto-electrical-systems-diagnosis-repair-maintenance-skills-training/"
+  },
+  {
+    "path": "/training-programs/computerized-auto-attention-skills/car-key-programming-duplication-skills-jan-june-2026/",
+    "result": "200 https://staging.kenvisiontechniks.com/training-programs/computerized-auto-attention-skills/car-key-programming-duplication-skills-jan-june-2026/"
+  },
+  {
+    "path": "/training-programs/computerized-auto-attention-skills/ecu-programming-remapping-skills-training/",
+    "result": "200 https://staging.kenvisiontechniks.com/training-programs/computerized-auto-attention-skills/ecu-programming-remapping-skills-training/"
+  },
+  {
+    "path": "/training-programs/computerized-auto-attention-skills/jan-dec-2026-auto-security-safety-systems-installation-maintenance-skills/",
+    "result": "200 https://staging.kenvisiontechniks.com/training-programs/computerized-auto-attention-skills/jan-dec-2026-auto-security-safety-systems-installation-maintenance-skills/"
+  },
+  {
+    "path": "/training-programs/intruder-burglar-alarm-installation-management-skills/",
+    "result": "200 https://staging.kenvisiontechniks.com/training-programs/intruder-burglar-alarm-installation-management-skills/"
+  },
+  {
+    "path": "/training-programs/yr-2026-mobile-phone-repair-skills-training/",
+    "result": "200 https://staging.kenvisiontechniks.com/training-programs/yr-2026-mobile-phone-repair-skills-training/"
+  },
+  {
+    "path": "/training-programs/yr-2026-property-physical-security-courses/",
+    "result": "200 https://staging.kenvisiontechniks.com/training-programs/yr-2026-property-physical-security-courses/"
+  },
+  {
+    "path": "/training-programs/yr-2026-property-physical-security-courses/2026-cctv-installation-over-ip-basic-networking/",
+    "result": "200 https://staging.kenvisiontechniks.com/training-programs/yr-2026-property-physical-security-courses/2026-cctv-installation-over-ip-basic-networking/"
+  },
+  {
+    "path": "/training-programs/yr-2026-property-physical-security-courses/access-control-time-attendance/",
+    "result": "200 https://staging.kenvisiontechniks.com/training-programs/yr-2026-property-physical-security-courses/access-control-time-attendance/"
+  },
+  {
+    "path": "/training-programs/yr-2026-property-physical-security-courses/cctv-control-room-operation-management/",
+    "result": "200 https://staging.kenvisiontechniks.com/training-programs/yr-2026-property-physical-security-courses/cctv-control-room-operation-management/"
+  },
+  {
+    "path": "/training-programs/yr-2026-property-physical-security-courses/electric-fencing-skills-training-schedule-2025/",
+    "result": "200 https://staging.kenvisiontechniks.com/training-programs/yr-2026-property-physical-security-courses/electric-fencing-skills-training-schedule-2025/"
+  },
+  {
+    "path": "/training-programs/yr-2026-property-physical-security-courses/fire-detection-suppression-system-installation-management/",
+    "result": "200 https://staging.kenvisiontechniks.com/training-programs/yr-2026-property-physical-security-courses/fire-detection-suppression-system-installation-management/"
+  },
+  {
+    "path": "/training-programs/yr-2026-property-physical-security-courses/yr-2026-3-integrated-facilities-security-systems-installation-management/",
+    "result": "200 https://staging.kenvisiontechniks.com/training-programs/yr-2026-property-physical-security-courses/yr-2026-3-integrated-facilities-security-systems-installation-management/"
+  },
+  {
+    "path": "/user-services/",
+    "result": "200 https://staging.kenvisiontechniks.com/user-services/"
+  },
+  {
+    "path": "/yr-2026-fibre-optic-installation-repair-maintenance-skills/",
+    "result": "200 https://staging.kenvisiontechniks.com/yr-2026-fibre-optic-installation-repair-maintenance-skills/"
+  }
+]

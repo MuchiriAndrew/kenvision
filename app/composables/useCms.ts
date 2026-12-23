@@ -13,8 +13,9 @@ export const cmsImage = (media:any) => {
 }
 export const cmsText = (value:any):string => typeof value==='string'?value:Array.isArray(value)?value.map(cmsText).join(' '):value?String(value.text||'')+cmsText(value.children||value.root?.children||[]):''
 export function usePageSeo(page:any) {
- const route=useRoute(),config=useRuntimeConfig()
+ const route=useRoute(),config=useRuntimeConfig(),{data:settings}=useSiteSettings()
+ const usual=computed(()=>settings.value?.defaultSeo||{})
  const canonical=computed(()=>new URL(route.path,config.public.siteUrl).href)
  useHead(()=>({link:[{rel:'canonical',href:canonical.value}]}))
- useSeoMeta({title:()=>page.value?.seo?.title||page.value?.meta?.title||page.value?.title||'Kenvision Techniks',description:()=>page.value?.seo?.description||page.value?.meta?.description||page.value?.summary,ogTitle:()=>page.value?.seo?.title||page.value?.title,ogDescription:()=>page.value?.seo?.description||page.value?.summary,ogImage:()=>{const image=page.value?.seo?.image||page.value?.meta?.image||page.value?.hero?.image;return image?.url?new URL(image.url,config.public.payloadUrl).href:undefined},ogUrl:()=>canonical.value,ogType:'website',twitterCard:'summary_large_image',robots:()=>config.public.staging||route.query.preview?'noindex, nofollow':'index, follow'})
+ useSeoMeta({title:()=>page.value?.seo?.title||page.value?.meta?.title||page.value?.title||usual.value.title||'Kenvision Techniks',description:()=>page.value?.seo?.description||page.value?.meta?.description||page.value?.summary||usual.value.description,ogTitle:()=>page.value?.seo?.title||page.value?.title,ogDescription:()=>page.value?.seo?.description||page.value?.summary||usual.value.description,ogImage:()=>{const image=page.value?.seo?.image||page.value?.meta?.image||page.value?.hero?.image||usual.value.shareImage;return image?.url?new URL(image.url,config.public.payloadUrl).href:undefined},ogUrl:()=>canonical.value,ogType:'website',twitterCard:'summary_large_image',robots:()=>config.public.staging||route.query.preview?'noindex, nofollow':'index, follow'})
 }

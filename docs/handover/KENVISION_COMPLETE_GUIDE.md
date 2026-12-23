@@ -1,5 +1,7 @@
 # Kenvision website and CMS — complete operating guide
 
+> **Out of date for the CMS.** The CMS was redesigned on 23 December 2026. Sections 3 and 5 to 8 below describe the old one, including its payment steps, menus and staff accounts. Use the [CMS guide](CMS_GUIDE.md) instead. For launch status, see [Going live](../GO_LIVE.md).
+
 Version: 14 December 2026. Audience: Kenvision management, admissions, finance, trainers and website editors. This guide describes the current implementation and the intended customer journey. It contains no passwords or server secrets.
 
 ## 1. Start here: systems and current status

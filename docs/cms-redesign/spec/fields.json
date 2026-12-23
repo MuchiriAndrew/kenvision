@@ -1,0 +1,2156 @@
+{
+ "note": "Taken from the design. ids are the design's own names, NOT Payload field names. Map them to the existing Payload fields first.",
+ "navigation": [
+  {
+   "group": "(no heading)",
+   "items": [
+    {
+     "id": "dashboard",
+     "label": "Dashboard"
+    },
+    {
+     "id": "reports",
+     "label": "Reports"
+    }
+   ]
+  },
+  {
+   "group": "Admissions",
+   "items": [
+    {
+     "id": "applications",
+     "label": "Applications"
+    },
+    {
+     "id": "payments",
+     "label": "Payments"
+    },
+    {
+     "id": "enquiries",
+     "label": "Enquiries"
+    }
+   ]
+  },
+  {
+   "group": "Training",
+   "items": [
+    {
+     "id": "courses",
+     "label": "Courses"
+    },
+    {
+     "id": "intakes",
+     "label": "Intakes"
+    },
+    {
+     "id": "enrolments",
+     "label": "Enrolments"
+    },
+    {
+     "id": "students",
+     "label": "Students"
+    },
+    {
+     "id": "certificates",
+     "label": "Certificates"
+    },
+    {
+     "id": "resources",
+     "label": "Resources"
+    },
+    {
+     "id": "announcements",
+     "label": "Announcements"
+    }
+   ]
+  },
+  {
+   "group": "Website",
+   "items": [
+    {
+     "id": "pages",
+     "label": "Pages"
+    },
+    {
+     "id": "articles",
+     "label": "Articles"
+    },
+    {
+     "id": "media",
+     "label": "Media"
+    },
+    {
+     "id": "testimonials",
+     "label": "Testimonials"
+    },
+    {
+     "id": "clients",
+     "label": "Clients"
+    },
+    {
+     "id": "team",
+     "label": "Team"
+    }
+   ]
+  },
+  {
+   "group": "Admin",
+   "items": [
+    {
+     "id": "settings",
+     "label": "Website settings"
+    },
+    {
+     "id": "staff",
+     "label": "Staff access"
+    },
+    {
+     "id": "history",
+     "label": "Change history"
+    }
+   ]
+  }
+ ],
+ "lists": {
+  "applications": {
+   "title": "Applications",
+   "intro": "People who have asked to join a class.",
+   "addButton": "Add an application",
+   "opens": "application",
+   "columns": [
+    "Applicant",
+    "Intake",
+    "Applied",
+    "Status"
+   ],
+   "statuses": [
+    "New",
+    "Reviewing",
+    "Waiting for payment",
+    "Payment sent",
+    "Confirmed",
+    "Rejected",
+    "Cancelled"
+   ],
+   "filterBy": "Status"
+  },
+  "payments": {
+   "title": "Payments",
+   "intro": "Check each payment against the M-Pesa or bank message before you confirm it.",
+   "addButton": "Record a payment",
+   "opens": "payment",
+   "columns": [
+    "Student",
+    "Intake",
+    "Method",
+    "Amount",
+    "Status"
+   ],
+   "statuses": [
+    "To confirm",
+    "Confirmed",
+    "Rejected"
+   ],
+   "filterBy": "Status"
+  },
+  "enquiries": {
+   "title": "Enquiries",
+   "intro": "Messages from the contact, team training and site survey forms.",
+   "addButton": null,
+   "opens": "enquiry",
+   "columns": [
+    "From",
+    "Type",
+    "Received",
+    "Status"
+   ],
+   "statuses": [
+    "New",
+    "In progress",
+    "Closed"
+   ],
+   "filterBy": "Status"
+  },
+  "courses": {
+   "title": "Courses",
+   "intro": "What Kenvision teaches. Dates and places are set in Intakes.",
+   "addButton": "Add a course",
+   "opens": "course",
+   "columns": [
+    "Course",
+    "Category",
+    "Usual fee",
+    "Status"
+   ],
+   "statuses": [
+    "On website",
+    "Draft"
+   ],
+   "filterBy": "Category"
+  },
+  "intakes": {
+   "title": "Intakes",
+   "intro": "Each intake is one class with dates, a fee and a number of places.",
+   "addButton": "Add an intake",
+   "opens": "intake",
+   "columns": [
+    "Intake",
+    "Starts",
+    "Places taken",
+    "Fee",
+    "Status"
+   ],
+   "statuses": [
+    "Draft",
+    "Open",
+    "Running",
+    "Ended",
+    "Closed"
+   ],
+   "filterBy": "Status"
+  },
+  "enrolments": {
+   "title": "Enrolments",
+   "intro": "Who has a place in which class.",
+   "addButton": "Enrol a student",
+   "opens": "enrolment",
+   "columns": [
+    "Student",
+    "Intake",
+    "Came from",
+    "Status"
+   ],
+   "statuses": [
+    "Waiting for payment",
+    "Confirmed",
+    "In progress",
+    "Completed",
+    "Cancelled"
+   ],
+   "filterBy": "Status"
+  },
+  "students": {
+   "title": "Students",
+   "intro": "Everyone with a student account.",
+   "addButton": "Add a student",
+   "opens": "student",
+   "columns": [
+    "Student",
+    "Country",
+    "Student number",
+    "Portal",
+    "Status"
+   ],
+   "statuses": [
+    "Active",
+    "Inactive",
+    "Suspended",
+    "Past student"
+   ],
+   "filterBy": "Status"
+  },
+  "certificates": {
+   "title": "Certificates",
+   "intro": "Issue one when a student finishes a course.",
+   "addButton": "Issue a certificate",
+   "opens": "certificate",
+   "columns": [
+    "Student",
+    "Course",
+    "Issued",
+    "Status"
+   ],
+   "statuses": [
+    "Valid",
+    "Cancelled"
+   ],
+   "filterBy": "Status"
+  },
+  "resources": {
+   "title": "Resources",
+   "intro": "Notes, videos and links that students can open in their portal.",
+   "addButton": "Add a resource",
+   "opens": "resource",
+   "columns": [
+    "Title",
+    "Course",
+    "Type",
+    "Status"
+   ],
+   "statuses": [
+    "In portal",
+    "Draft"
+   ],
+   "filterBy": "Status"
+  },
+  "announcements": {
+   "title": "Announcements",
+   "intro": "Updates that students see in their portal.",
+   "addButton": "Write an announcement",
+   "opens": "announcement",
+   "columns": [
+    "Title",
+    "Sent to",
+    "Date",
+    "Status"
+   ],
+   "statuses": [
+    "Sent",
+    "Draft"
+   ],
+   "filterBy": "Status"
+  },
+  "pages": {
+   "title": "Pages",
+   "intro": "The main pages of the website and the student portal.",
+   "addButton": "Add a page",
+   "opens": "page",
+   "columns": [
+    "Page",
+    "Web address",
+    "Updated",
+    "Status"
+   ],
+   "statuses": [
+    "On website",
+    "Draft"
+   ],
+   "filterBy": "Status"
+  },
+  "articles": {
+   "title": "Articles",
+   "intro": "Blog posts, downloads and pages brought over from the old website.",
+   "addButton": "Write an article",
+   "opens": "article",
+   "columns": [
+    "Title",
+    "Type",
+    "Updated",
+    "Status"
+   ],
+   "statuses": [
+    "On website",
+    "Draft"
+   ],
+   "filterBy": "Type"
+  },
+  "testimonials": {
+   "title": "Testimonials",
+   "intro": "Quotes from trainees, shown on the homepage.",
+   "addButton": "Add a testimonial",
+   "opens": "testimonial",
+   "columns": [
+    "Person",
+    "Organisation",
+    "Status"
+   ],
+   "statuses": [
+    "On website",
+    "Draft"
+   ],
+   "filterBy": "Status"
+  },
+  "clients": {
+   "title": "Clients",
+   "intro": "Logos in the “Our clients” strip on the homepage.",
+   "addButton": "Add a client",
+   "opens": "client",
+   "columns": [
+    "Client",
+    "Website",
+    "Status"
+   ],
+   "statuses": [
+    "On website",
+    "Draft"
+   ],
+   "filterBy": "Status"
+  },
+  "team": {
+   "title": "Team",
+   "intro": "The people in “Meet the team” on the About page.",
+   "addButton": "Add a person",
+   "opens": "person",
+   "columns": [
+    "Name",
+    "Role",
+    "Status"
+   ],
+   "statuses": [
+    "On website",
+    "Draft"
+   ],
+   "filterBy": "Status"
+  },
+  "history": {
+   "title": "Change history",
+   "intro": "Who changed what, and when. Only super admins can see this.",
+   "opens": "history",
+   "columns": [
+    "What happened",
+    "Who",
+    "When",
+    "Section"
+   ],
+   "filterBy": "Section"
+  }
+ },
+ "forms": {
+  "application": {
+   "tabs": {
+    "Applicant": [
+     {
+      "section": "Contact person",
+      "fields": [
+       {
+        "id": "application.name",
+        "label": "Full name",
+        "type": "text",
+        "required": "Add the person’s name"
+       },
+       {
+        "id": "application.phone",
+        "label": "Phone",
+        "type": "text"
+       },
+       {
+        "id": "application.email",
+        "label": "Email",
+        "type": "text",
+        "check": "email address"
+       },
+       {
+        "id": "application.country",
+        "label": "Country",
+        "type": "text"
+       },
+       {
+        "id": "application.org",
+        "label": "Organisation",
+        "type": "text",
+        "help": "If a company is paying"
+       },
+       {
+        "id": "application.ref",
+        "label": "How they heard about Kenvision",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "section": "People attending",
+      "fields": [
+       {
+        "id": "application.att",
+        "label": "One person per line",
+        "type": "long text",
+        "help": "Name, email and phone. Leave empty if it is only the contact person."
+       }
+      ]
+     }
+    ],
+    "Class and payment": [
+     {
+      "section": "Class",
+      "fields": [
+       {
+        "id": "application.intake",
+        "label": "Intake",
+        "type": "text",
+        "required": "Choose a class"
+       },
+       {
+        "id": "application.ok",
+        "label": "Agreed to the booking policies",
+        "type": "yes/no"
+       }
+      ]
+     },
+     {
+      "section": "Payment",
+      "fields": [
+       {
+        "id": "application.pm",
+        "label": "How they will pay",
+        "type": "choose one",
+        "options": [
+         "M-Pesa",
+         "PayPal or card",
+         "Bank transfer",
+         "Cash at the office"
+        ]
+       },
+       {
+        "id": "application.code",
+        "label": "M-Pesa code",
+        "type": "text"
+       },
+       {
+        "id": "application.ps",
+        "label": "Payment",
+        "type": "choose one",
+        "options": [
+         "Not paid yet",
+         "Paid",
+         "Failed",
+         "Refunded"
+        ]
+       }
+      ]
+     }
+    ],
+    "Progress": [
+     {
+      "section": "Progress",
+      "fields": [
+       {
+        "id": "application.st",
+        "label": "Status",
+        "type": "choose one",
+        "options": [
+         "New",
+         "Reviewing",
+         "Waiting for payment",
+         "Payment sent",
+         "Confirmed",
+         "Rejected",
+         "Cancelled"
+        ]
+       },
+       {
+        "id": "application.note",
+        "label": "Notes",
+        "type": "long text",
+        "help": "Only staff see this."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "payment": {
+   "tabs": {
+    "Payment": [
+     {
+      "section": "Who is paying",
+      "fields": [
+       {
+        "id": "payment.who",
+        "label": "Student",
+        "type": "text",
+        "help": "Start typing a name",
+        "required": "Add the student’s name"
+       },
+       {
+        "id": "payment.intake",
+        "label": "Intake",
+        "type": "text",
+        "help": "Fills in the fee and currency for you",
+        "required": "Choose the class they are paying for"
+       }
+      ]
+     },
+     {
+      "section": "Payment",
+      "fields": [
+       {
+        "id": "payment.method",
+        "label": "How did they pay?",
+        "type": "choose one",
+        "options": [
+         "M-Pesa",
+         "Bank transfer",
+         "Cash",
+         "Card",
+         "PayPal"
+        ]
+       },
+       {
+        "id": "payment.cur",
+        "label": "Currency",
+        "type": "choose one",
+        "options": [
+         "KES",
+         "USD"
+        ]
+       },
+       {
+        "id": "payment.amount",
+        "label": "Amount",
+        "type": "number",
+        "required": "Enter the amount"
+       },
+       {
+        "id": "payment.date",
+        "label": "Date paid",
+        "type": "date",
+        "required": "Enter the date they paid"
+       },
+       {
+        "id": "payment.code",
+        "label": "M-Pesa code or bank reference",
+        "type": "text",
+        "help": "Copy it from the payment message. Not needed for cash."
+       },
+       {
+        "id": "payment.rec",
+        "label": "Receipt",
+        "type": "file",
+        "help": "Optional. A photo or screenshot."
+       },
+       {
+        "id": "payment.note",
+        "label": "Notes",
+        "type": "long text",
+        "help": "Only staff see this."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "enquiry": {
+   "tabs": {
+    "Message": [
+     {
+      "section": "Who wrote",
+      "fields": [
+       {
+        "id": "enquiry.from",
+        "label": "Name",
+        "type": "read only"
+       },
+       {
+        "id": "enquiry.org",
+        "label": "Organisation",
+        "type": "read only"
+       },
+       {
+        "id": "enquiry.em",
+        "label": "Email",
+        "type": "read only"
+       },
+       {
+        "id": "enquiry.ph",
+        "label": "Phone",
+        "type": "read only"
+       }
+      ]
+     },
+     {
+      "section": "What they need",
+      "fields": [
+       {
+        "id": "enquiry.type",
+        "label": "Type",
+        "type": "read only"
+       },
+       {
+        "id": "enquiry.n",
+        "label": "People to train",
+        "type": "read only"
+       },
+       {
+        "id": "enquiry.msg",
+        "label": "Message",
+        "type": "read only"
+       },
+       {
+        "id": "enquiry.st",
+        "label": "Status",
+        "type": "choose one",
+        "options": [
+         "New",
+         "In progress",
+         "Closed"
+        ]
+       },
+       {
+        "id": "enquiry.loc",
+        "label": "Site location",
+        "type": "read only"
+       },
+       {
+        "id": "enquiry.sv",
+        "label": "Services wanted",
+        "type": "read only"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "course": {
+   "tabs": {
+    "About the course": [
+     {
+      "section": "Course",
+      "fields": [
+       {
+        "id": "course.name",
+        "label": "Course name",
+        "type": "text",
+        "required": "Add the course name"
+       },
+       {
+        "id": "course.cat",
+        "label": "Category",
+        "type": "choose one",
+        "options": [
+         "Security Systems",
+         "Automotive",
+         "Electrical & Power",
+         "ICT & Technical",
+         "Professional & Management"
+        ]
+       },
+       {
+        "id": "course.sum",
+        "label": "Short summary",
+        "type": "long text",
+        "help": "One or two sentences. Shown on course cards."
+       },
+       {
+        "id": "course.desc",
+        "label": "Full description",
+        "type": "long text"
+       },
+       {
+        "id": "course.img",
+        "label": "Photo",
+        "type": "file"
+       }
+      ]
+     }
+    ],
+    "Fee and format": [
+     {
+      "section": "Fee and format",
+      "fields": [
+       {
+        "id": "course.fee",
+        "label": "Usual fee in KES",
+        "type": "number",
+        "help": "Each intake can set its own fee, in KES or USD."
+       },
+       {
+        "id": "course.len",
+        "label": "Length",
+        "type": "text"
+       },
+       {
+        "id": "course.mode",
+        "label": "How it is taught",
+        "type": "choose one",
+        "options": [
+         "In person",
+         "Online",
+         "Hybrid"
+        ]
+       },
+       {
+        "id": "course.tags",
+        "label": "Tags",
+        "type": "text",
+        "help": "Separate with commas."
+       }
+      ]
+     }
+    ],
+    "What students learn": [
+     {
+      "section": "What students will learn",
+      "fields": [
+       {
+        "id": "course.out",
+        "label": "One point per line",
+        "type": "long text"
+       }
+      ]
+     }
+    ],
+    "Show on website": [
+     {
+      "section": "Where it shows",
+      "fields": [
+       {
+        "id": "course.on",
+        "label": "Show on the website",
+        "type": "yes/no"
+       },
+       {
+        "id": "course.home",
+        "label": "Feature on the homepage",
+        "type": "yes/no"
+       }
+      ]
+     },
+     {
+      "section": "Search and sharing",
+      "fields": [
+       {
+        "id": "course.mt",
+        "label": "Title in search results",
+        "type": "text",
+        "help": "Leave empty to use the page title."
+       },
+       {
+        "id": "course.md",
+        "label": "Description",
+        "type": "long text"
+       },
+       {
+        "id": "course.mi",
+        "label": "Photo when shared",
+        "type": "file"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "intake": {
+   "tabs": {
+    "Dates and places": [
+     {
+      "section": "Class",
+      "fields": [
+       {
+        "id": "intake.course",
+        "label": "Course",
+        "type": "text",
+        "help": "Start typing a course name",
+        "required": "Choose a course"
+       },
+       {
+        "id": "intake.code",
+        "label": "Class code",
+        "type": "text"
+       },
+       {
+        "id": "intake.venue",
+        "label": "Venue",
+        "type": "text"
+       },
+       {
+        "id": "intake.partner",
+        "label": "Partner",
+        "type": "text",
+        "help": "Optional. For example, Run with Beam Auto."
+       }
+      ]
+     },
+     {
+      "section": "Dates",
+      "fields": [
+       {
+        "id": "intake.start",
+        "label": "Starts",
+        "type": "date",
+        "help": "Day first, for example 4 Jan 2027",
+        "required": "Enter the first day"
+       },
+       {
+        "id": "intake.end",
+        "label": "Ends",
+        "type": "date",
+        "required": "Enter the last day"
+       },
+       {
+        "id": "intake.close",
+        "label": "Last day to apply",
+        "type": "date",
+        "required": "Enter the last day to apply"
+       },
+       {
+        "id": "intake.hours",
+        "label": "Daily hours",
+        "type": "text"
+       },
+       {
+        "id": "intake.len",
+        "label": "Length",
+        "type": "text"
+       }
+      ]
+     },
+     {
+      "section": "Fee and places",
+      "fields": [
+       {
+        "id": "intake.cur",
+        "label": "Currency",
+        "type": "choose one",
+        "options": [
+         "KES",
+         "USD"
+        ]
+       },
+       {
+        "id": "intake.fee",
+        "label": "Fee",
+        "type": "number",
+        "required": "Enter the fee"
+       },
+       {
+        "id": "intake.seats",
+        "label": "Number of places",
+        "type": "number",
+        "required": "Enter how many people can join"
+       },
+       {
+        "id": "intake.taken",
+        "label": "Places taken",
+        "type": "read only"
+       }
+      ]
+     }
+    ],
+    "Class page": [
+     {
+      "section": "What students read",
+      "fields": [
+       {
+        "id": "intake.over",
+        "label": "Overview",
+        "type": "long text"
+       },
+       {
+        "id": "intake.aud",
+        "label": "Who it is for",
+        "type": "long text"
+       },
+       {
+        "id": "intake.req",
+        "label": "What they need first",
+        "type": "long text"
+       },
+       {
+        "id": "intake.img",
+        "label": "Photo",
+        "type": "file",
+        "help": "Leave empty to use the course photo."
+       }
+      ]
+     }
+    ],
+    "Daily plan and policies": [
+     {
+      "section": "Daily plan",
+      "fields": [
+       {
+        "id": "intake.plan",
+        "label": "One day per line",
+        "type": "long text",
+        "help": "For example, Day 1: Site survey and camera types"
+       }
+      ]
+     },
+     {
+      "section": "What is included",
+      "fields": [
+       {
+        "id": "intake.inc",
+        "label": "One item per line",
+        "type": "long text"
+       }
+      ]
+     },
+     {
+      "section": "Booking policies",
+      "fields": [
+       {
+        "id": "intake.pol",
+        "label": "One policy per line",
+        "type": "long text",
+        "help": "Leave empty to use the ones on the policies page."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "enrolment": {
+   "tabs": {
+    "Place": [
+     {
+      "section": "Place in class",
+      "fields": [
+       {
+        "id": "enrolment.who",
+        "label": "Student",
+        "type": "text",
+        "required": "Add the student’s name"
+       },
+       {
+        "id": "enrolment.intake",
+        "label": "Intake",
+        "type": "text",
+        "required": "Choose a class"
+       },
+       {
+        "id": "enrolment.src",
+        "label": "Came from",
+        "type": "read only"
+       },
+       {
+        "id": "enrolment.st",
+        "label": "Status",
+        "type": "choose one",
+        "options": [
+         "Waiting for payment",
+         "Confirmed",
+         "In progress",
+         "Completed",
+         "Cancelled"
+        ]
+       }
+      ]
+     }
+    ],
+    "Joining details": [
+     {
+      "section": "What the student sees",
+      "fields": [
+       {
+        "id": "enrolment.tr",
+        "label": "Trainer",
+        "type": "text"
+       },
+       {
+        "id": "enrolment.attn",
+        "label": "Attendance, %",
+        "type": "text"
+       },
+       {
+        "id": "enrolment.join",
+        "label": "Joining instructions",
+        "type": "long text"
+       },
+       {
+        "id": "enrolment.bring",
+        "label": "What to bring",
+        "type": "long text"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "student": {
+   "tabs": {
+    "Details": [
+     {
+      "section": "Student",
+      "fields": [
+       {
+        "id": "student.name",
+        "label": "Full name",
+        "type": "text",
+        "required": "Add the student’s name"
+       },
+       {
+        "id": "student.email",
+        "label": "Email",
+        "type": "text",
+        "check": "email address"
+       },
+       {
+        "id": "student.phone",
+        "label": "Phone",
+        "type": "text"
+       },
+       {
+        "id": "student.num",
+        "label": "Student number",
+        "type": "text"
+       },
+       {
+        "id": "student.org",
+        "label": "Organisation",
+        "type": "text"
+       },
+       {
+        "id": "student.country",
+        "label": "Country",
+        "type": "text"
+       },
+       {
+        "id": "student.st",
+        "label": "Status",
+        "type": "choose one",
+        "options": [
+         "Active",
+         "Inactive",
+         "Suspended",
+         "Past student"
+        ]
+       },
+       {
+        "id": "student.note",
+        "label": "Notes",
+        "type": "long text",
+        "help": "Only staff see this."
+       }
+      ]
+     }
+    ],
+    "Portal access": [
+     {
+      "section": "What they can do in the portal",
+      "fields": [
+       {
+        "id": "student.pa",
+        "label": "Portal access",
+        "type": "choose one",
+        "options": [
+         "Off",
+         "On",
+         "Suspended"
+        ]
+       },
+       {
+        "id": "student.exp",
+        "label": "Access ends on",
+        "type": "text"
+       },
+       {
+        "id": "student.bal",
+        "label": "Balance to pay",
+        "type": "text"
+       },
+       {
+        "id": "student.bk",
+        "label": "Can book classes",
+        "type": "yes/no"
+       },
+       {
+        "id": "student.dl",
+        "label": "Can download certificates",
+        "type": "yes/no"
+       },
+       {
+        "id": "student.cs",
+        "label": "Courses they can open",
+        "type": "text"
+       },
+       {
+        "id": "student.ex",
+        "label": "Extra resources",
+        "type": "text"
+       },
+       {
+        "id": "student.an",
+        "label": "Access note",
+        "type": "long text"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "certificate": {
+   "tabs": {
+    "Certificate": [
+     {
+      "section": "Certificate",
+      "fields": [
+       {
+        "id": "certificate.name",
+        "label": "Student",
+        "type": "text",
+        "required": "Add the student’s name"
+       },
+       {
+        "id": "certificate.course",
+        "label": "Course",
+        "type": "text",
+        "required": "Choose a course"
+       },
+       {
+        "id": "certificate.date",
+        "label": "Date issued",
+        "type": "text"
+       },
+       {
+        "id": "certificate.num",
+        "label": "Certificate code",
+        "type": "text",
+        "help": "Printed under the QR code"
+       },
+       {
+        "id": "certificate.file",
+        "label": "Certificate file",
+        "type": "file"
+       },
+       {
+        "id": "certificate.st",
+        "label": "Status",
+        "type": "choose one",
+        "options": [
+         "Valid",
+         "Cancelled"
+        ],
+        "help": "A cancelled certificate fails the check on the website."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "resource": {
+   "tabs": {
+    "Resource": [
+     {
+      "section": "Resource",
+      "fields": [
+       {
+        "id": "resource.t",
+        "label": "Title",
+        "type": "text",
+        "required": "Add a title"
+       },
+       {
+        "id": "resource.c",
+        "label": "Course",
+        "type": "text"
+       },
+       {
+        "id": "resource.d",
+        "label": "Description",
+        "type": "long text"
+       },
+       {
+        "id": "resource.ty",
+        "label": "Type",
+        "type": "choose one",
+        "options": [
+         "Document",
+         "Video",
+         "Link",
+         "Image"
+        ]
+       },
+       {
+        "id": "resource.f",
+        "label": "File",
+        "type": "file"
+       },
+       {
+        "id": "resource.l",
+        "label": "Or a link",
+        "type": "text"
+       },
+       {
+        "id": "resource.on",
+        "label": "Show in the student portal",
+        "type": "yes/no"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "announcement": {
+   "tabs": {
+    "Announcement": [
+     {
+      "section": "Announcement",
+      "fields": [
+       {
+        "id": "announcement.title",
+        "label": "Title",
+        "type": "text",
+        "required": "Add a title"
+       },
+       {
+        "id": "announcement.body",
+        "label": "Message",
+        "type": "long text"
+       },
+       {
+        "id": "announcement.to",
+        "label": "Send to",
+        "type": "choose one",
+        "options": [
+         "All students",
+         "One intake",
+         "One course"
+        ]
+       },
+       {
+        "id": "announcement.which",
+        "label": "Which intake or course",
+        "type": "text",
+        "help": "Only needed if it is not for everyone."
+       },
+       {
+        "id": "announcement.mail",
+        "label": "Also send by email",
+        "type": "yes/no"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "page": {
+   "tabs": {
+    "Sections": [
+     {
+      "section": "Page",
+      "fields": [
+       {
+        "id": "page.t",
+        "label": "Page name",
+        "type": "text",
+        "required": "Add the page name"
+       },
+       {
+        "id": "page.nl",
+        "label": "Name in menus",
+        "type": "text",
+        "help": "Leave empty to use the page name."
+       }
+      ]
+     }
+    ],
+    "Address and search": [
+     {
+      "section": "Web address",
+      "fields": [
+       {
+        "id": "page.u",
+        "label": "Address",
+        "type": "text",
+        "help": "Changing this also redirects the old address."
+       }
+      ]
+     },
+     {
+      "section": "Search and sharing",
+      "fields": [
+       {
+        "id": "page.mt",
+        "label": "Title in search results",
+        "type": "text",
+        "help": "Leave empty to use the page title."
+       },
+       {
+        "id": "page.md",
+        "label": "Description",
+        "type": "long text"
+       },
+       {
+        "id": "page.mi",
+        "label": "Photo when shared",
+        "type": "file"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "article": {
+   "tabs": {
+    "Content": [
+     {
+      "section": "Content",
+      "fields": [
+       {
+        "id": "article.t",
+        "label": "Title",
+        "type": "text",
+        "required": "Add a title"
+       },
+       {
+        "id": "article.ty",
+        "label": "Type",
+        "type": "choose one",
+        "options": [
+         "Article",
+         "Course",
+         "Event",
+         "Download",
+         "Page"
+        ]
+       },
+       {
+        "id": "article.in",
+        "label": "Short introduction",
+        "type": "long text",
+        "help": "Shown under the title, on cards and in search results."
+       },
+       {
+        "id": "article.img",
+        "label": "Main photo",
+        "type": "file"
+       },
+       {
+        "id": "article.b",
+        "label": "Page content",
+        "type": "long text",
+        "help": "Everything visitors see on the page is edited here."
+       },
+       {
+        "id": "article.dl",
+        "label": "Files to download",
+        "type": "file"
+       }
+      ]
+     }
+    ],
+    "Dates and booking": [
+     {
+      "section": "For events and classes",
+      "fields": [
+       {
+        "id": "article.s",
+        "label": "Starts",
+        "type": "text"
+       },
+       {
+        "id": "article.e",
+        "label": "Ends",
+        "type": "text"
+       },
+       {
+        "id": "article.f",
+        "label": "Fee",
+        "type": "text"
+       },
+       {
+        "id": "article.v",
+        "label": "Venue",
+        "type": "text"
+       },
+       {
+        "id": "article.a",
+        "label": "Address",
+        "type": "text"
+       },
+       {
+        "id": "article.i",
+        "label": "Linked intake",
+        "type": "text",
+        "help": "Sends the Book button to this class."
+       },
+       {
+        "id": "article.bd",
+        "label": "Label",
+        "type": "text",
+        "help": "For example, New"
+       }
+      ]
+     }
+    ],
+    "Address and search": [
+     {
+      "section": "Web address",
+      "fields": [
+       {
+        "id": "article.u",
+        "label": "Address",
+        "type": "text"
+       },
+       {
+        "id": "article.to",
+        "label": "Send visitors to another page",
+        "type": "text",
+        "help": "Optional."
+       }
+      ]
+     },
+     {
+      "section": "Search and sharing",
+      "fields": [
+       {
+        "id": "article.mt",
+        "label": "Title in search results",
+        "type": "text",
+        "help": "Leave empty to use the page title."
+       },
+       {
+        "id": "article.md",
+        "label": "Description",
+        "type": "long text"
+       },
+       {
+        "id": "article.mi",
+        "label": "Photo when shared",
+        "type": "file"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "testimonial": {
+   "tabs": {
+    "Testimonial": [
+     {
+      "section": "Testimonial",
+      "fields": [
+       {
+        "id": "testimonial.q",
+        "label": "What they said",
+        "type": "long text"
+       },
+       {
+        "id": "testimonial.n",
+        "label": "Name",
+        "type": "text",
+        "required": "Add their name"
+       },
+       {
+        "id": "testimonial.o",
+        "label": "Organisation",
+        "type": "text"
+       },
+       {
+        "id": "testimonial.p",
+        "label": "Photo",
+        "type": "file"
+       },
+       {
+        "id": "testimonial.on",
+        "label": "Show on the website",
+        "type": "yes/no"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "client": {
+   "tabs": {
+    "Client": [
+     {
+      "section": "Client",
+      "fields": [
+       {
+        "id": "client.n",
+        "label": "Name",
+        "type": "text",
+        "required": "Add the client’s name"
+       },
+       {
+        "id": "client.w",
+        "label": "Website",
+        "type": "text"
+       },
+       {
+        "id": "client.l",
+        "label": "Logo",
+        "type": "file"
+       },
+       {
+        "id": "client.on",
+        "label": "Show on the website",
+        "type": "yes/no"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "person": {
+   "tabs": {
+    "Person": [
+     {
+      "section": "Person",
+      "fields": [
+       {
+        "id": "person.n",
+        "label": "Name",
+        "type": "text",
+        "required": "Add their name"
+       },
+       {
+        "id": "person.r",
+        "label": "Role",
+        "type": "text"
+       },
+       {
+        "id": "person.b",
+        "label": "About them",
+        "type": "long text"
+       },
+       {
+        "id": "person.p",
+        "label": "Photo",
+        "type": "file"
+       },
+       {
+        "id": "person.on",
+        "label": "Show on the website",
+        "type": "yes/no"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "settings": {
+  "Website details": [
+   {
+    "section": "Business",
+    "fields": [
+     {
+      "id": "details.brand",
+      "label": "Business name",
+      "type": "text",
+      "required": "Add the business name"
+     },
+     {
+      "id": "details.map",
+      "label": "Google Maps link",
+      "type": "text",
+      "check": "https link"
+     },
+     {
+      "id": "details.addr",
+      "label": "Address",
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "section": "Contacts",
+    "fields": [
+     {
+      "id": "details.em",
+      "label": "Main email",
+      "type": "text",
+      "required": "Add the main email",
+      "check": "email address"
+     },
+     {
+      "id": "details.ph",
+      "label": "Main phone",
+      "type": "text",
+      "required": "Add the main phone number"
+     },
+     {
+      "id": "details.tem",
+      "label": "Training email",
+      "type": "text",
+      "check": "email address"
+     },
+     {
+      "id": "details.tph",
+      "label": "Training phone",
+      "type": "text"
+     }
+    ]
+   }
+  ],
+  "Menu": [
+   {
+    "section": "Menu button",
+    "fields": [
+     {
+      "id": "menu.bl",
+      "label": "Button text",
+      "type": "text"
+     },
+     {
+      "id": "menu.bh",
+      "label": "Opens page",
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "section": "Links at the bottom of the training menu",
+    "fields": [
+     {
+      "id": "menu.f1",
+      "label": "First link",
+      "type": "text"
+     },
+     {
+      "id": "menu.f1h",
+      "label": "Opens page",
+      "type": "text"
+     },
+     {
+      "id": "menu.f2",
+      "label": "Second link",
+      "type": "text"
+     },
+     {
+      "id": "menu.f2h",
+      "label": "Opens page",
+      "type": "text"
+     }
+    ]
+   }
+  ],
+  "Footer": [
+   {
+    "section": "Footer text",
+    "fields": [
+     {
+      "id": "footer.ft",
+      "label": "Short description",
+      "type": "long text"
+     },
+     {
+      "id": "footer.cp",
+      "label": "Copyright line",
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "section": "Links, one per line",
+    "fields": [
+     {
+      "id": "footer.c1",
+      "label": "Training",
+      "type": "long text"
+     },
+     {
+      "id": "footer.c2",
+      "label": "Company",
+      "type": "long text"
+     },
+     {
+      "id": "footer.c4",
+      "label": "Explore Kenvision",
+      "type": "long text"
+     },
+     {
+      "id": "footer.c3",
+      "label": "Legal",
+      "type": "long text"
+     }
+    ]
+   },
+   {
+    "section": "Videos and courses, one per line",
+    "fields": [
+     {
+      "id": "footer.vd",
+      "label": "Training videos",
+      "type": "long text"
+     },
+     {
+      "id": "footer.fc",
+      "label": "Featured courses",
+      "type": "long text"
+     }
+    ]
+   }
+  ],
+  "Social": [
+   {
+    "section": "Accounts",
+    "fields": [
+     {
+      "id": "social.ha",
+      "label": "Handle shown on the site",
+      "type": "text"
+     },
+     {
+      "id": "social.fb",
+      "label": "Facebook",
+      "type": "text",
+      "check": "https link"
+     },
+     {
+      "id": "social.tw",
+      "label": "Twitter",
+      "type": "text",
+      "check": "https link"
+     },
+     {
+      "id": "social.ig",
+      "label": "Instagram",
+      "type": "text",
+      "check": "https link"
+     },
+     {
+      "id": "social.yt",
+      "label": "YouTube",
+      "type": "text",
+      "check": "https link"
+     },
+     {
+      "id": "social.tt",
+      "label": "TikTok",
+      "type": "text",
+      "check": "https link"
+     }
+    ]
+   }
+  ],
+  "Banner": [
+   {
+    "section": "Bar above the menu",
+    "fields": [
+     {
+      "id": "announce.on",
+      "label": "Show it on the website",
+      "type": "yes/no"
+     },
+     {
+      "id": "announce.tx",
+      "label": "Announcement text",
+      "type": "text"
+     },
+     {
+      "id": "announce.ln",
+      "label": "Opens page",
+      "type": "text",
+      "help": "Optional"
+     }
+    ]
+   }
+  ],
+  "Payments": [
+   {
+    "section": "M-Pesa",
+    "fields": [
+     {
+      "id": "pay.mt",
+      "label": "Payment type",
+      "type": "choose one",
+      "options": [
+       "Phone",
+       "Till",
+       "Paybill"
+      ]
+     },
+     {
+      "id": "pay.mn",
+      "label": "M-Pesa number",
+      "type": "text"
+     },
+     {
+      "id": "pay.ma",
+      "label": "Account name",
+      "type": "text"
+     },
+     {
+      "id": "pay.mr",
+      "label": "What to enter as the reference",
+      "type": "text"
+     },
+     {
+      "id": "pay.mh",
+      "label": "Hours to confirm a payment",
+      "type": "number",
+      "required": "Enter the number of hours"
+     },
+     {
+      "id": "pay.mi",
+      "label": "Extra instructions",
+      "type": "long text",
+      "help": "Optional. Shown under the M-Pesa details."
+     }
+    ]
+   }
+  ],
+  "Emails": [
+   {
+    "section": "Emails to students",
+    "fields": [
+     {
+      "id": "emails.fn",
+      "label": "Sender name",
+      "type": "text"
+     },
+     {
+      "id": "emails.fe",
+      "label": "Sender email",
+      "type": "text",
+      "check": "email address"
+     },
+     {
+      "id": "emails.rt",
+      "label": "Replies go to",
+      "type": "text",
+      "check": "email address"
+     }
+    ]
+   },
+   {
+    "section": "Emails to staff",
+    "fields": [
+     {
+      "id": "emails.sn",
+      "label": "Send notifications to",
+      "type": "text",
+      "help": "Separate several addresses with commas."
+     }
+    ]
+   }
+  ],
+  "Time limits": [
+   {
+    "section": "Hours before something is late",
+    "fields": [
+     {
+      "id": "limits.ah",
+      "label": "New applications",
+      "type": "number",
+      "required": "Enter the number of hours"
+     },
+     {
+      "id": "limits.eh",
+      "label": "New enquiries",
+      "type": "number",
+      "help": "The limit for payments is in the Payments tab.",
+      "required": "Enter the number of hours"
+     }
+    ]
+   }
+  ],
+  "Search": [
+   {
+    "section": "Used when a page has no text of its own",
+    "fields": [
+     {
+      "id": "search.st",
+      "label": "Title",
+      "type": "text"
+     },
+     {
+      "id": "search.sd",
+      "label": "Description",
+      "type": "long text"
+     },
+     {
+      "id": "search.si",
+      "label": "Photo when shared",
+      "type": "file"
+     }
+    ]
+   }
+  ],
+  "Redirects": [
+   {
+    "section": "Send an old address to a new page",
+    "fields": [
+     {
+      "id": "redirect.rf",
+      "label": "Old address",
+      "type": "text",
+      "help": "For example, /old-page"
+     },
+     {
+      "id": "redirect.rt2",
+      "label": "New page",
+      "type": "text"
+     }
+    ]
+   },
+   {
+    "section": "Already set up",
+    "fields": [
+     {
+      "id": "redirect.rn",
+      "label": "Page redirects",
+      "type": "read only"
+     },
+     {
+      "id": "redirect.rl",
+      "label": "Files from the old website",
+      "type": "read only"
+     }
+    ]
+   }
+  ],
+  "Code": []
+ },
+ "profile": {
+  "My details": [
+   {
+    "section": "About you",
+    "fields": [
+     {
+      "id": "me.n",
+      "label": "Full name",
+      "type": "text",
+      "required": "Add your name"
+     },
+     {
+      "id": "me.p",
+      "label": "Phone",
+      "type": "text"
+     },
+     {
+      "id": "me.e",
+      "label": "Sign-in email",
+      "type": "text",
+      "help": "We will email you to confirm a change.",
+      "required": "Add your email",
+      "check": "email address"
+     },
+     {
+      "id": "me.r",
+      "label": "Role",
+      "type": "read only"
+     }
+    ]
+   }
+  ],
+  "Password": [
+   {
+    "section": "Change your password",
+    "fields": [
+     {
+      "id": "pass.o",
+      "label": "Current password",
+      "type": "password"
+     },
+     {
+      "id": "pass.w",
+      "label": "New password",
+      "type": "password",
+      "help": "At least 12 characters"
+     }
+    ]
+   },
+   {
+    "section": "Signed-in devices",
+    "fields": [
+     {
+      "id": "pass.d",
+      "label": "This browser",
+      "type": "read only"
+     }
+    ]
+   }
+  ],
+  "Appearance": [
+   {
+    "section": "Colours",
+    "fields": [
+     {
+      "id": "look.theme",
+      "label": "Mode",
+      "type": "choose one",
+      "options": [
+       "Light",
+       "Dark"
+      ],
+      "help": "Only changes what you see."
+     }
+    ]
+   }
+  ],
+  "Notifications": [
+   {
+    "section": "Email me when",
+    "fields": [
+     {
+      "id": "note.n1",
+      "label": "A payment is waiting to be confirmed",
+      "type": "yes/no"
+     },
+     {
+      "id": "note.n2",
+      "label": "Someone applies for a class",
+      "type": "yes/no"
+     },
+     {
+      "id": "note.n3",
+      "label": "A new enquiry comes in",
+      "type": "yes/no"
+     },
+     {
+      "id": "note.n4",
+      "label": "An intake is full",
+      "type": "yes/no"
+     }
+    ]
+   }
+  ]
+ },
+ "permissions": {
+  "sections": [
+   "Applications",
+   "Payments",
+   "Enquiries",
+   "Courses and intakes",
+   "Students and enrolments",
+   "Certificates",
+   "Announcements",
+   "Resources",
+   "Website content",
+   "Reports"
+  ],
+  "roles": {
+   "Registrar": [
+    "Applications",
+    "Enquiries",
+    "Courses and intakes",
+    "Students and enrolments",
+    "Certificates",
+    "Announcements",
+    "Resources"
+   ],
+   "Finance": [
+    "Applications",
+    "Payments",
+    "Reports"
+   ],
+   "Editor": [
+    "Enquiries",
+    "Website content"
+   ]
+  }
+ },
+ "statusColours": {
+  "green": [
+   "Confirmed",
+   "Open",
+   "On website",
+   "Active",
+   "Valid",
+   "Sent",
+   "Completed",
+   "In portal"
+  ],
+  "amber": [
+   "New",
+   "To confirm",
+   "Waiting for payment",
+   "Payment sent",
+   "In progress",
+   "Running"
+  ],
+  "red": [
+   "Rejected"
+  ],
+  "grey": "everything else"
+ },
+ "archive": {
+  "application": "It leaves the list of applications. Nothing is deleted.",
+  "enquiry": "It leaves the list of enquiries. Nothing is deleted.",
+  "enrolment": "It leaves the list of enrolments. Payments and certificates are kept.",
+  "student": "They leave the list and can no longer open the student portal. Their payments and certificates are kept.",
+  "intake": "It comes off the website and stops taking applications. Students already in the class keep their place.",
+  "course": "It comes off the website. Intakes already set up for it keep running.",
+  "page": "Visitors who open this address will see a “page not found” message."
+ },
+ "delete": {
+  "article": "It comes off the website, and links to it stop working.",
+  "resource": "Students will no longer see it in the portal.",
+  "announcement": "It leaves the student portal. Emails already sent stay in people’s inboxes.",
+  "testimonial": "It comes off the website.",
+  "client": "It comes off the website.",
+  "person": "They come off the About page. This does not change staff sign-ins."
+ },
+ "paymentRejectionReasons": {
+  "Not found in our account": "We could not find your payment of {amount} using the code you sent. Please check the code and send it again.",
+  "Wrong amount": "The amount we received does not match the fee for your class. Please call us so we can sort out the difference.",
+  "Code already used": "The payment code you sent has already been used for another booking. Please send us the code for this payment.",
+  "Something else": ""
+ },
+ "rejectionEmail": "Hello {firstName},\n\n{reason text}\n\nYour place is not confirmed yet. Call us on +254 731 983 371 if you need help.\n\nKenvision Techniks"
+}

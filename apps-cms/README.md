@@ -1,11 +1,8 @@
-# Kenvision Payload CMS
+# Kenvision CMS
 
-Payload 3 with PostgreSQL. The CMS admin is served at `/admin` on port 3000 (port 3001 when using the repository Docker Compose mapping). See the root README for local setup and editorial collection descriptions.
+Payload 3 on Next.js, with PostgreSQL and our own admin screens. Staff sign in at `/admin`.
 
-Copy `.env.example` to `.env`, set a private `PAYLOAD_SECRET`, then run the Compose file from the repository root:
+- **Developers:** [docs/CMS_OPERATIONS.md](../docs/CMS_OPERATIONS.md) covers setup, structure, tests, migrations and releases.
+- **Staff:** [docs/handover/CMS_GUIDE.md](../docs/handover/CMS_GUIDE.md).
 
-```sh
-docker compose -f apps-cms/docker-compose.yml up
-```
-
-For local development without Compose, set `DATABASE_URL` to the local PostgreSQL instance and run `pnpm install && pnpm dev` from this directory. The Postgres adapter uses development schema push by default; use Payload migrations for production changes.
+The database only changes through migrations. Run `pnpm payload migrate` before the first start and after pulling new ones.

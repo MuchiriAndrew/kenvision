@@ -1,19 +1,37 @@
 import type { CollectionConfig } from 'payload'
-import { hasRole } from '../access/roles'
+import { hasSection } from '../access/roles'
+import { card, needed, row } from '../lib/fields'
+
 export const Clients: CollectionConfig = {
   slug: 'clients',
+  labels: { singular: 'Client', plural: 'Clients' },
   admin: { group: 'Website', useAsTitle: 'name' },
   access: {
     read: () => true,
-    create: hasRole('admin', 'editor'),
-    update: hasRole('admin', 'editor'),
-    delete: hasRole('admin'),
+    create: hasSection('website'),
+    update: hasSection('website'),
+    delete: hasSection('website'),
   },
   fields: [
-    { name: 'name', type: 'text', required: true },
-    { name: 'logo', type: 'upload', relationTo: 'media' },
-    { name: 'url', type: 'text' },
-    { name: 'sortOrder', type: 'number', defaultValue: 0 },
-    { name: 'published', type: 'checkbox', defaultValue: false },
+    card('Client', [
+      row(
+        {
+          name: 'name',
+          type: 'text',
+          label: 'Name',
+          required: true,
+          ...needed('Add the client’s name'),
+        },
+        { name: 'url', type: 'text', label: 'Website' },
+      ),
+      { name: 'logo', type: 'upload', relationTo: 'media', label: 'Logo' },
+      {
+        name: 'published',
+        type: 'checkbox',
+        label: 'Show on the website',
+        defaultValue: false,
+      },
+    ]),
+    { name: 'sortOrder', type: 'number', defaultValue: 0, admin: { hidden: true } },
   ],
 }

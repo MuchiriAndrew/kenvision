@@ -1,16 +1,22 @@
-import { pageBlocks } from '../blocks/pageBlocks'
-import type { CollectionConfig } from 'payload'
-import { hasRole, isRole } from '../access/roles'
+import { type CollectionConfig, type Where } from 'payload'
+import { can, hasSection, nobody } from '../access/roles'
+import { olderBlocks, pageBlocks } from '../blocks/pageBlocks'
+import { also, card, needed, row } from '../lib/fields'
+import { slugify } from '../lib/intakes'
+import { movedAddress } from '../lib/redirects'
+
+const PREVIEW = 'x-kenvision-preview'
 
 export const ContentPages: CollectionConfig = {
   slug: 'content-pages',
+  labels: { singular: 'Page', plural: 'Pages' },
   admin: {
     group: 'Website',
     useAsTitle: 'title',
-    defaultColumns: ['title', 'slug', 'updatedAt'],
     preview: ({ doc }) => {
-      const pageDoc = doc as { slug?: string }
-      const siteURL = process.env.SITE_URL || process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+      const pageDoc = (doc || {}) as { slug?: string }
+      const siteURL =
+        process.env.SITE_URL || process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000'
       const secret = process.env.PAYLOAD_PREVIEW_SECRET
       if (!secret || typeof pageDoc.slug !== 'string') return null
       const path = pageDoc.slug === 'home' ? '/' : `/${pageDoc.slug}`
@@ -19,24 +25,141 @@ export const ContentPages: CollectionConfig = {
   },
   access: {
     read: ({ req }) =>
-      isRole(req.user, 'admin', 'editor') ||
+      can(req.user, 'website') ||
       Boolean(
         process.env.PAYLOAD_PREVIEW_SECRET &&
-        req.headers.get('x-kenvision-preview') === process.env.PAYLOAD_PREVIEW_SECRET,
-      )
-        ? true
-        : { _status: { equals: 'published' } },
-    create: hasRole('admin', 'editor'),
-    update: hasRole('admin', 'editor'),
-    delete: hasRole('admin'),
+        req.headers.get(PREVIEW) === process.env.PAYLOAD_PREVIEW_SECRET,
+      ) ||
+      ({
+        // BIN-4: an archived page is a page that does not exist, as far as visitors can tell.
+        and: [{ _status: { equals: 'published' } }, { archivedAt: { exists: false } }],
+      } as Where),
+    create: hasSection('website'),
+    update: hasSection('website'),
+    delete: nobody,
   },
-  versions: { drafts: { autosave: { interval: 1500 } }, maxPerDoc: 30 },
+  // SAVE-6: nothing saves by itself. Drafts and earlier versions are kept.
+  versions: { drafts: { validate: true }, maxPerDoc: 30 },
+  hooks: {
+    beforeValidate: [
+      ({ data, operation, originalDoc }) => {
+        if (!data) return data
+        if (operation === 'create' && !data.slug && data.title) data.slug = data.title
+        if (typeof data.slug === 'string' && data.slug !== originalDoc?.slug)
+          data.slug = data.slug.split('/').map(slugify).filter(Boolean).join('/')
+        return data
+      },
+    ],
+    afterChange: [
+      async ({ doc, operation, previousDoc, req }) => {
+        // Only a page visitors could already open has an old address worth keeping.
+        if (
+          operation === 'update' &&
+          doc._status === 'published' &&
+          previousDoc?.slug &&
+          previousDoc.slug !== doc.slug
+        )
+          await movedAddress(req, `/${previousDoc.slug}`, `/${doc.slug}`)
+        return doc
+      },
+    ],
+  },
   fields: [
-    { name: 'title', type: 'text', required: true },
-    { name: 'slug', type: 'text', required: true, unique: true, index: true },
+    {
+      type: 'tabs',
+      tabs: [
+        {
+          label: 'Sections',
+          fields: [
+            card('Page', [
+              row(
+                {
+                  name: 'title',
+                  type: 'text',
+                  label: 'Page name',
+                  required: true,
+                  ...needed('Add the page name'),
+                },
+                {
+                  name: 'navigationLabel',
+                  type: 'text',
+                  label: 'Name in menus',
+                  admin: { description: 'Leave empty to use the page name.' },
+                },
+              ),
+              {
+                name: 'summary',
+                type: 'textarea',
+                label: 'Summary',
+                admin: { hidden: true },
+              },
+            ]),
+            {
+              name: 'sections',
+              type: 'blocks',
+              label: 'Sections',
+              labels: { singular: 'a section', plural: 'sections' },
+              admin: { className: 'kv-sections', initCollapsed: false },
+              blocks: [...pageBlocks, ...olderBlocks],
+            },
+          ],
+        },
+        {
+          label: 'Address and search',
+          fields: [
+            card('Web address', [
+              {
+                name: 'slug',
+                type: 'text',
+                label: 'Address',
+                required: true,
+                unique: true,
+                index: true,
+                admin: { description: 'Changing this also redirects the old address.' },
+                ...also(
+                  (value, { previousValue }) =>
+                    previousValue !== 'home' || value === 'home' || 'The Home page keeps its address',
+                  needed('Add the web address'),
+                ),
+              },
+            ]),
+            card('Search and sharing', [
+              {
+                name: 'seo',
+                type: 'group',
+                label: false,
+                admin: { hideGutter: true, className: 'kv-plain-group' },
+                fields: [
+                  {
+                    name: 'title',
+                    type: 'text',
+                    label: 'Title in search results',
+                    admin: { description: 'Leave empty to use the page title.' },
+                  },
+                  {
+                    name: 'description',
+                    type: 'textarea',
+                    label: 'Description',
+                    admin: { rows: 3 },
+                  },
+                  {
+                    name: 'image',
+                    type: 'upload',
+                    relationTo: 'media',
+                    label: 'Photo when shared',
+                  },
+                ],
+              },
+            ]),
+          ],
+        },
+      ],
+    },
+    // Left from the first design. The website no longer reads any of it, and nothing stored is dropped.
     {
       name: 'renderMode',
       type: 'select',
+      admin: { hidden: true },
       required: true,
       defaultValue: 'native',
       options: [
@@ -47,12 +170,12 @@ export const ContentPages: CollectionConfig = {
     {
       name: 'prototypeFile',
       type: 'text',
-      admin: { condition: (_, siblingData) => siblingData.renderMode === 'prototype' },
+      admin: { hidden: true },
     },
     {
       name: 'copyOverrides',
       type: 'array',
-      admin: { condition: (_, siblingData) => siblingData.renderMode === 'prototype' },
+      admin: { hidden: true },
       fields: [
         {
           name: 'label',
@@ -85,11 +208,10 @@ export const ContentPages: CollectionConfig = {
         { name: 'content', type: 'textarea', required: true },
       ],
     },
-    { name: 'navigationLabel', type: 'text' },
-    { name: 'summary', type: 'textarea' },
     {
       name: 'hero',
       type: 'group',
+      admin: { hidden: true },
       fields: [
         { name: 'eyebrow', type: 'text' },
         { name: 'heading', type: 'text' },
@@ -104,7 +226,7 @@ export const ContentPages: CollectionConfig = {
     {
       name: 'homeContent',
       type: 'group',
-      admin: { condition: (_, siblingData) => siblingData.slug === 'home' },
+      admin: { hidden: true },
       fields: [
         { name: 'scheduleHeading', type: 'text' },
         { name: 'servicesHeading', type: 'text' },
@@ -147,72 +269,6 @@ export const ContentPages: CollectionConfig = {
         },
         { name: 'ctaHeading', type: 'text' },
         { name: 'ctaBody', type: 'textarea' },
-      ],
-    },
-    {
-      name: 'sections',
-      type: 'blocks',
-      blocks: [
-        ...pageBlocks,
-        {
-          slug: 'text',
-          labels: { singular: 'Text section', plural: 'Text sections' },
-          fields: [
-            { name: 'heading', type: 'text' },
-            { name: 'body', type: 'richText', required: true },
-          ],
-        },
-        {
-          slug: 'imageText',
-          labels: { singular: 'Image and text', plural: 'Image and text sections' },
-          fields: [
-            { name: 'heading', type: 'text', required: true },
-            { name: 'body', type: 'richText' },
-            { name: 'image', type: 'upload', relationTo: 'media' },
-            {
-              name: 'imageSide',
-              type: 'select',
-              defaultValue: 'right',
-              options: ['left', 'right'],
-            },
-          ],
-        },
-        {
-          slug: 'cards',
-          labels: { singular: 'Card grid', plural: 'Card grids' },
-          fields: [
-            { name: 'heading', type: 'text' },
-            {
-              name: 'cards',
-              type: 'array',
-              fields: [
-                { name: 'title', type: 'text', required: true },
-                { name: 'body', type: 'textarea' },
-                { name: 'image', type: 'upload', relationTo: 'media' },
-                { name: 'url', type: 'text' },
-              ],
-            },
-          ],
-        },
-        {
-          slug: 'callToAction',
-          labels: { singular: 'Call to action', plural: 'Calls to action' },
-          fields: [
-            { name: 'heading', type: 'text', required: true },
-            { name: 'body', type: 'textarea' },
-            { name: 'label', type: 'text' },
-            { name: 'url', type: 'text' },
-          ],
-        },
-      ],
-    },
-    {
-      name: 'seo',
-      type: 'group',
-      fields: [
-        { name: 'title', type: 'text' },
-        { name: 'description', type: 'textarea' },
-        { name: 'image', type: 'upload', relationTo: 'media' },
       ],
     },
   ],

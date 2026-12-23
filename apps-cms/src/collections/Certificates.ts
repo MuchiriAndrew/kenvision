@@ -1,21 +1,74 @@
-import { emailSettings, sendSafe } from '../lib/email/send'
-import { certificateIssued } from '../lib/email/templates'
-import { actionEndpoint, confirmApplication, sendInvite } from '../lib/admissions'
-import type { CollectionConfig } from 'payload'
-import { hasRole, ownRecordOrRole, isRole } from '../access/roles'
+import { type CollectionConfig } from 'payload'
+import { hasSection, idOf, nobody, ownRecordOrSection } from '../access/roles'
+import { attachFile, emailCertificate, madeHere, newCode, verifyUrl } from '../lib/certificates'
+import { withContext } from '../lib/context'
+import { formatDate } from '../lib/dates'
+import { actionEndpoint } from '../lib/endpoint'
+import { card, choice, day, needed, row, section, serverOnly } from '../lib/fields'
+import { claimFile } from '../lib/files'
+import { options } from '../lib/text'
 
 export const Certificates: CollectionConfig = {
   slug: 'certificates',
-  admin: {
-    group: 'Students',
-    useAsTitle: 'code',
-    defaultColumns: ['code', 'student', 'course', 'issuedAt'],
-  },
+  labels: { singular: 'Certificate', plural: 'Certificates' },
+  admin: { group: 'Training', useAsTitle: 'studentName' },
   access: {
-    read: ownRecordOrRole('student', 'admin', 'registrar', 'registrar'),
-    create: hasRole('admin', 'registrar'),
-    update: hasRole('admin', 'registrar'),
-    delete: hasRole('admin'),
+    read: ownRecordOrSection('student', 'certificates'),
+    create: hasSection('certificates'),
+    update: hasSection('certificates'),
+    // CLS-8 and BIN-3.
+    delete: nobody,
+  },
+  hooks: {
+    beforeValidate: [
+      ({ data, operation }) => {
+        if (data && operation === 'create' && !String(data.code || '').trim()) data.code = newCode()
+        if (typeof data?.code === 'string') data.code = data.code.trim()
+        return data
+      },
+    ],
+    beforeChange: [
+      async ({ data, originalDoc, req }) => {
+        const student = idOf(data.student)
+        if (student && (student !== idOf(originalDoc?.student) || !originalDoc?.studentName)) {
+          const person: any = await req.payload.findByID({
+            collection: 'students',
+            id: student,
+            depth: 0,
+            overrideAccess: true,
+            req,
+          })
+          data.studentName = person.fullName
+        }
+        return data
+      },
+    ],
+    afterChange: [
+      // Every certificate has a file to download. Staff can still choose their own instead.
+      async ({ doc, previousDoc, req }) => {
+        const [chosen, before] = [idOf(doc.certificateFile), idOf(previousDoc?.certificateFile)]
+        if (chosen && chosen !== before) {
+          await claimFile(req, chosen, 'certificate')
+          return doc
+        }
+        // The name, course and date are printed on the file, so a correction needs a new one.
+        const corrected =
+          idOf(doc.student) !== idOf(previousDoc?.student) ||
+          idOf(doc.course) !== idOf(previousDoc?.course) ||
+          formatDate(doc.issuedAt) !== formatDate(previousDoc?.issuedAt)
+        if (chosen && !(corrected && (await madeHere(req, chosen, doc.code)))) return doc
+        const file = await attachFile(req, { ...doc, certificateFile: null })
+        await (req.payload as any).update({
+          collection: 'certificates',
+          id: doc.id,
+          data: { certificateFile: file },
+          depth: 0,
+          overrideAccess: true,
+          req: withContext(req, { history: false }),
+        })
+        return { ...doc, certificateFile: file }
+      },
+    ],
   },
   endpoints: [
     {
@@ -44,74 +97,99 @@ export const Certificates: CollectionConfig = {
       },
     },
     {
-      path: '/:id/issue',
+      path: '/:id/email',
       method: 'post',
-      handler: actionEndpoint(async (req) => {
-        if (!isRole(req.user, 'admin', 'registrar')) throw new Error('Not authorised')
-        const cms = req.payload as any
-        const doc = await cms.findByID({
-          collection: 'certificates',
-          id: String(req.routeParams?.id),
-          depth: 1,
-          req,
-          overrideAccess: false,
-        })
-        if (!doc.certificateFile) throw new Error('Attach the certificate PDF before issuing')
-        const code = doc.code || 'KVT-' + crypto.randomUUID().slice(0, 12).toUpperCase()
-        await cms.update({
-          collection: 'certificates',
-          id: doc.id,
-          data: { code, status: 'valid', issuedAt: new Date().toISOString() },
-          req,
-          overrideAccess: false,
-        })
-        const settings=await emailSettings(req)
-        await sendSafe(req,doc.student.email,certificateIssued({...doc,code},settings),{collection:'certificates',id:doc.id},settings)
-        return { success: true, code }
-      }),
+      handler: actionEndpoint((req) => emailCertificate(req, String(req.routeParams?.id))),
     },
   ],
   fields: [
-    {name:'emailLog',type:'json',admin:{readOnly:true},access:{read:({req})=>isRole(req.user,'admin','registrar'),create:()=>false,update:()=>false}},
+    card('Certificate', [
+      row(
+        {
+          name: 'student',
+          type: 'relationship',
+          relationTo: 'students',
+          label: 'Student',
+          required: true,
+          index: true,
+          filterOptions: { archivedAt: { exists: false } },
+          admin: { allowCreate: false, allowEdit: false },
+          ...needed('Add the student’s name'),
+        },
+        {
+          name: 'course',
+          type: 'relationship',
+          relationTo: 'courses',
+          label: 'Course',
+          required: true,
+          admin: { allowCreate: false, allowEdit: false },
+          ...needed('Choose a course'),
+        },
+      ),
+      row(
+        {
+          name: 'issuedAt',
+          type: 'date',
+          label: 'Date issued',
+          required: true,
+          defaultValue: () => new Date().toISOString(),
+          admin: day,
+          ...needed('Enter the date it was issued'),
+        },
+        {
+          name: 'code',
+          type: 'text',
+          label: 'Certificate code',
+          required: true,
+          unique: true,
+          index: true,
+          defaultValue: () => newCode(),
+          // The code is printed on the file and checked on the website, so it never changes.
+          access: { create: section('certificates'), update: nobody },
+          admin: { description: 'Printed under the QR code' },
+          ...needed('Enter the certificate code'),
+        },
+      ),
+      {
+        name: 'certificateFile',
+        type: 'upload',
+        relationTo: 'files',
+        label: 'Certificate file',
+        admin: { description: 'Made for you when you save. Choose a file only to use your own.' },
+      },
+      {
+        name: 'status',
+        type: 'select',
+        label: 'Status',
+        defaultValue: 'valid',
+        options: options('certificate'),
+        admin: {
+          components: { Field: choice },
+          description: 'A cancelled certificate fails the check on the website.',
+        },
+      },
+    ]),
+    {
+      name: 'intake',
+      type: 'relationship',
+      relationTo: 'intakes',
+      index: true,
+      access: serverOnly,
+      admin: { hidden: true },
+    },
+    { name: 'studentName', type: 'text', index: true, access: serverOnly, admin: { hidden: true } },
     {
       name: 'verificationUrl',
       type: 'text',
       virtual: true,
-      hooks: {
-        afterRead: [
-          ({ data }) =>
-            `${process.env.SITE_URL || 'http://localhost:3000'}/verify?code=${encodeURIComponent(data?.code || '')}`,
-        ],
-      },
+      admin: { hidden: true },
+      hooks: { afterRead: [({ data }) => verifyUrl(data?.code || '')] },
     },
     {
-      name: 'actions',
-      type: 'ui',
-      admin: { components: { Field: '/components/admin/CertificateActions#CertificateActions' } },
-    },
-    {
-      name: 'code',
-      type: 'text',
-      required: true,
-      defaultValue: () => 'KVT-' + crypto.randomUUID().slice(0, 12).toUpperCase(),
-      unique: true,
-      index: true,
-    },
-    { name: 'student', type: 'relationship', relationTo: 'students', required: true },
-    { name: 'course', type: 'relationship', relationTo: 'courses', required: true },
-    {
-      name: 'issuedAt',
-      type: 'date',
-      required: true,
-      defaultValue: () => new Date().toISOString(),
-    },
-    { name: 'certificateFile', type: 'upload', relationTo: 'files' },
-    {
-      name: 'status',
-      admin: { components: { Cell: '/components/admin/StatusCell#StatusCell' } },
-      type: 'select',
-      defaultValue: 'valid',
-      options: ['valid', 'revoked'],
+      name: 'emailLog',
+      type: 'json',
+      admin: { hidden: true },
+      access: { ...serverOnly, read: section('certificates') },
     },
   ],
 }

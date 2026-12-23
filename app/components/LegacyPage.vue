@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const props = defineProps<{ document: any }>()
-const config = useRuntimeConfig(), doc = computed(() => props.document)
+const config = useRuntimeConfig(), doc = computed(() => props.document), { data: settings } = useSiteSettings()
 const kind = computed(() => doc.value.template as string)
 const training = computed(() => ['event', 'course'].includes(kind.value))
 const when = computed(() => dateRange(doc.value.details.startsAt, doc.value.details.endsAt))
@@ -23,11 +23,12 @@ const size = (bytes?: number) => !bytes ? '' : bytes > 1e6 ? `${(bytes / 1e6).to
 const hideImage = (event: Event) => { const image = event.target; if (image instanceof HTMLImageElement) (image.closest('figure') || image).hidden = true }
 
 const url = computed(() => String(config.public.siteUrl).replace(/\/$/, '') + doc.value.path)
+const usualPhoto = computed(() => { const image = settings.value?.defaultSeo?.shareImage?.url; return image ? new URL(image, config.public.payloadUrl).href : undefined })
 const description = computed(() => doc.value.seo?.description || doc.value.excerpt || doc.value.title)
 useSeoMeta({
   title: () => `${doc.value.seo?.title || doc.value.title}${/kenvision/i.test(doc.value.seo?.title || doc.value.title) ? '' : ' | Kenvision Techniks'}`,
   description: () => description.value, ogTitle: () => doc.value.title, ogDescription: () => description.value, ogUrl: () => url.value,
-  ogType: () => kind.value === 'article' ? 'article' : 'website', ogImage: () => doc.value.image?.share, twitterCard: 'summary_large_image',
+  ogType: () => kind.value === 'article' ? 'article' : 'website', ogImage: () => doc.value.share || usualPhoto.value, twitterCard: 'summary_large_image',
   robots: () => config.public.staging || !doc.value.published ? 'noindex, nofollow' : 'index, follow',
 })
 useHead(() => {

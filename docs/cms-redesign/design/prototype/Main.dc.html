@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kenvision CMS</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+.kv{--rest:#b9bed2;--bg:#f4f5f9;--card:#ffffff;--ink:#171a2e;--mute:#565c76;--line:#dcdfea;--edge:#8c92ab;--in:#ffffff;--acc:#34439a;--on:#ffffff;--soft:#e7e9f7;--red:#b3312d;--late:#fbdedc;--latet:#8a1d19;--warn:#fdebc8;--warnt:#5e3b00;--good:#d9f2e3;--goodt:#0d5130;--off:#e6e8f0;--offt:#40455c;color:var(--ink);background:var(--bg);font:400 16px/1.5 Outfit,system-ui,sans-serif}
+.kv.dark{--rest:#4a5070;--bg:#11131b;--card:#1a1d29;--ink:#f1f2f8;--mute:#a9aec4;--line:#2c3041;--edge:#6c7290;--in:#131620;--acc:#aab4ff;--on:#141833;--soft:#262b45;--red:#ff9d94;--late:#561f1c;--latet:#ffc9c3;--warn:#45320c;--warnt:#ffd993;--good:#143d2a;--goodt:#a5e8c3;--off:#2e3140;--offt:#cfd3e6;color-scheme:dark}
+.kv *{box-sizing:border-box}
+.kv button,.kv input,.kv textarea{font:inherit;color:inherit}
+.kv button{cursor:pointer;border:0;background:none}
+.kv button:disabled{cursor:default}
+.kv a{color:var(--acc)}
+.kv :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.kv svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.kv .nav:hover,.kv .row:hover{background:var(--soft)}
+.kv .in{display:block;width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--edge);border-radius:4px;background:var(--in)}
+.kv .b1{min-height:44px;padding:0 20px;border-radius:4px;background:var(--acc);color:var(--on);font-weight:600}
+.kv .b1:disabled{background:var(--off);color:var(--offt)}
+.kv .b2{min-height:44px;padding:0 16px;border:1px solid var(--edge);border-radius:4px;font-weight:500}
+.kv .b2:disabled{opacity:.35}.kv .pick:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.kv .card{background:var(--card);border:1px solid var(--line);border-radius:6px}
+.kv .t{width:100%;min-width:680px;border-collapse:separate;border-spacing:0}
+.kv .t th,.kv .t td{padding:14px 20px;text-align:left;border-bottom:1px solid var(--line);font-weight:400;vertical-align:middle}
+.kv .t th,.kv .t td{white-space:nowrap}.kv .t tbody th{white-space:normal;min-width:140px}.kv .t td:nth-child(2){white-space:normal;min-width:134px}
+.kv .t thead th{color:var(--mute);font-size:14px;font-weight:500}
+.kv .t tbody tr:last-child>*{border-bottom:0}
+.kv .chip{display:inline-block;padding:3px 10px;border-radius:4px;font-size:14px;font-weight:500;white-space:nowrap;background:var(--off);color:var(--offt)}
+.kv .good{background:var(--good);color:var(--goodt)}.kv .wait{background:var(--warn);color:var(--warnt)}.kv .late{background:var(--late);color:var(--latet)}
+</style>
+</helmet>
+<div ref="{{ setRoot }}" class="{{ rootClass }}" style="position: relative; min-height: 100vh">
+
+<sc-if value="{{ v.login }}" hint-placeholder-val="{{ false }}">
+<div style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; padding: 32px 20px">
+<sc-if value="{{ light }}" hint-placeholder-val="{{ true }}"><img src="/_blob/25e2c549bc31cf986e77445de6842eb8" alt="Kenvision" style="width: 190px; height: auto"></sc-if>
+<sc-if value="{{ dark }}" hint-placeholder-val="{{ false }}"><img src="/_blob/fff59c3c8b771f4a402e20be973fc8b9" alt="Kenvision" style="width: 190px; height: auto"></sc-if>
+<div class="card" style="width: 100%; max-width: 420px; padding: 32px; display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font-size: 26px; font-weight: 500">Staff sign-in</h1>
+<label style="font-weight: 500">Email<input class="in" type="email" autocomplete="username" style="margin-top: 6px"></label>
+<label style="font-weight: 500">Password<input class="in" type="password" autocomplete="current-password" style="margin-top: 6px"></label>
+<button class="b1" type="button" onClick="{{ goHome }}">Sign in</button>
+<button type="button" style="min-height: 44px; color: var(--acc); font-weight: 500">Forgot your password?</button>
+</div>
+<p style="margin: 0; color: var(--mute)">Are you a student? <a href="https://staging.kenvisiontechniks.com/login">Sign in here</a></p>
+</div>
+</sc-if>
+
+<sc-if value="{{ v.shell }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: {{ shellDir }}; min-height: 100vh">
+
+<aside style="flex: none; width: {{ sideW }}; background: var(--card); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 14px 24px">
+<button type="button" onClick="{{ goHome }}" aria-label="Kenvision, go to dashboard" style="padding: 0; line-height: 0">
+<sc-if value="{{ light }}" hint-placeholder-val="{{ true }}"><img src="/_blob/25e2c549bc31cf986e77445de6842eb8" alt="" style="width: 138px; height: auto"></sc-if>
+<sc-if value="{{ dark }}" hint-placeholder-val="{{ false }}"><img src="/_blob/fff59c3c8b771f4a402e20be973fc8b9" alt="" style="width: 138px; height: auto"></sc-if>
+</button>
+<sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}"><button type="button" class="b2" aria-expanded="{{ navOpen }}" onClick="{{ toggleNav }}" style="display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menu</button></sc-if>
+</div>
+<sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Main" style="flex: 1; padding: 4px 12px 24px">
+<sc-for list="{{ nav }}" as="g" hint-placeholder-count="5">
+<div style="margin-bottom: 14px">
+<sc-if value="{{ g.title }}" hint-placeholder-val="{{ true }}"><button type="button" class="nav" aria-expanded="{{ g.isOpen }}" onClick="{{ g.flip }}" style="display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 0 12px; border-radius: 4px; text-align: left; color: {{ g.color }}; font-size: 14px; font-weight: {{ g.weight }}"><span style="flex: 1">{{ g.title }}</span><sc-if value="{{ g.count }}" hint-placeholder-val="{{ false }}"><span class="chip wait" style="padding: 1px 8px">{{ g.count }}</span></sc-if><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="transform: {{ g.turn }}"><path d="M6 9l6 6 6-6"></path></svg></button></sc-if>
+<sc-for list="{{ g.items }}" as="n" hint-placeholder-count="3">
+<button type="button" class="nav" aria-current="{{ n.current }}" onClick="{{ n.go }}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 40px; padding: 0 12px; border-radius: 4px; text-align: left; font-weight: {{ n.weight }}; color: {{ n.color }}; background: {{ n.bg }}"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><path d="{{ n.icon }}"></path></svg><span style="flex: 1">{{ n.label }}</span><sc-if value="{{ n.count }}" hint-placeholder-val="{{ false }}"><span class="chip wait" style="padding: 1px 8px">{{ n.count }}</span></sc-if></button>
+</sc-for>
+</div>
+</sc-for>
+<button type="button" class="nav" onClick="{{ logOut }}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 42px; padding: 0 12px; border-radius: 4px; text-align: left"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"></path></svg>Log out</button>
+</nav>
+</sc-if>
+</aside>
+
+<div style="flex: 1; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; padding: 14px {{ gutter }}; border-bottom: 1px solid var(--line); background: var(--card)">
+<a href="https://staging.kenvisiontechniks.com" style="margin-right: auto; font-weight: 500">View website</a>
+<button type="button" onClick="{{ goNotes }}" aria-label="{{ bellLabel }}" aria-current="{{ bellCurrent }}" style="position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 4px; background: {{ bellBg }}"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7zM10 20h4"></path></svg><sc-if value="{{ unread }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 2px; right: 0; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--red); color: var(--card); font-size: 13px; line-height: 20px; font-weight: 600; text-align: center">{{ unread }}</span></sc-if></button>
+<button type="button" onClick="{{ flipTheme }}" aria-label="{{ themeLabel }}" style="display: grid; place-items: center; width: 44px; height: 44px; padding: 0"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="{{ themeIcon }}"></path></svg></button>
+<button type="button" class="nav" onClick="{{ goProfile }}" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 10px 0 4px; border-radius: 4px"><sc-if value="{{ pic }}" hint-placeholder-val="{{ false }}"><img src="{{ pic }}" alt="" style="flex: none; width: 36px; height: 36px; border-radius: 50%; object-fit: cover"></sc-if><sc-if value="{{ noPic }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--acc); color: var(--on); font-weight: 600; font-size: 14px">KA</span></sc-if><span style="font-weight: 500">My profile</span></button>
+</div>
+
+<main style="max-width: 1160px; margin: 0 auto; padding: 36px {{ gutter }} 64px">
+<sc-if value="{{ v.back }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ goBack }}" style="min-height: 44px; margin-top: -16px; padding: 0; color: var(--acc); font-weight: 500">Back to {{ backTo }}</button></sc-if>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px">
+<div style="flex: 1 1 340px; min-width: 0">
+<h1 style="margin: 0; font-size: 32px; line-height: 1.2; font-weight: 500">{{ title }}</h1>
+<sc-if value="{{ intro }}" hint-placeholder-val="{{ true }}"><p style="margin: 6px 0 0; max-width: 620px; color: var(--mute)">{{ intro }}</p></sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+<sc-if value="{{ status }}" hint-placeholder-val="{{ false }}"><span role="status" style="color: var(--mute)">{{ status }}</span></sc-if>
+<sc-if value="{{ v.save }}" hint-placeholder-val="{{ false }}"><button type="button" class="b1" onClick="{{ save }}" disabled="{{ clean }}">Save changes</button></sc-if>
+<sc-if value="{{ cta }}" hint-placeholder-val="{{ false }}"><button type="button" class="b1" onClick="{{ ctaGo }}">{{ cta }}</button></sc-if>
+</div>
+</div>
+
+<sc-if value="{{ v.dash }}" hint-placeholder-val="{{ true }}">
+<div class="card" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-bottom: 28px; overflow: hidden">
+<sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+<button type="button" class="row" onClick="{{ s.go }}" style="padding: 20px 24px; text-align: left; box-shadow: 0 0 0 0.5px var(--line)"><span style="display: block; color: var(--mute)">{{ s.label }}</span><span style="display: block; margin-top: 4px; font-size: 28px; line-height: 1.2; font-weight: 500; white-space: nowrap">{{ s.value }}</span></button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 28px">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<section class="card">
+<div style="padding: 20px 24px 14px"><h2 style="margin: 0; font-size: 20px; font-weight: 500">Needs your attention</h2><p style="margin: 2px 0 0; color: var(--mute)">Most urgent first. Each one stays until someone deals with it.</p></div>
+<sc-for list="{{ todo }}" as="t" hint-placeholder-count="5">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 14px 24px; border-top: 1px solid var(--line)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="color: {{ t.tint }}"><path d="{{ t.icon }}"></path></svg><div style="flex: 1 1 240px; min-width: 0"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px"><span style="font-weight: 500">{{ t.title }}</span><sc-if value="{{ t.due }}" hint-placeholder-val="{{ false }}"><span class="{{ t.chip }}" style="padding: 0 8px">{{ t.due }}</span></sc-if></div><div style="color: var(--mute)">{{ t.sub }}</div></div><button type="button" class="b2" onClick="{{ t.go }}">{{ t.act }}</button></div>
+</sc-for>
+<sc-if value="{{ todoMore }}" hint-placeholder-val="{{ true }}"><div style="padding: 6px 24px; border-top: 1px solid var(--line)"><button type="button" onClick="{{ flipTodo }}" style="min-height: 44px; padding: 0; color: var(--acc); font-weight: 500">{{ todoMore }}</button></div></sc-if>
+<sc-if value="{{ todoNone }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 28px 24px; border-top: 1px solid var(--line); color: var(--mute)">Nothing is waiting. New payments, applications and enquiries will show here.</p></sc-if>
+</section>
+<section class="card">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 14px 24px 6px"><h2 style="margin: 0; font-size: 20px; font-weight: 500">Next intakes</h2><button type="button" onClick="{{ goIntakes }}" style="min-height: 44px; padding: 0; color: var(--acc); font-weight: 500">See all</button></div>
+<sc-for list="{{ next }}" as="i" hint-placeholder-count="4">
+<button type="button" class="row" onClick="{{ i.go }}" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; width: 100%; padding: 14px 24px; border-top: 1px solid var(--line); text-align: left"><span style="flex: 1 1 260px; font-weight: 500">{{ i.name }}</span><span style="flex: 0 0 100px; color: var(--mute)">{{ i.date }}</span><span style="flex: 0 0 130px"><span style="display: block">{{ i.seats }}</span><span style="display: block; height: 6px; margin-top: 4px; border-radius: 3px; background: var(--off); overflow: hidden"><span style="display: block; height: 6px; width: {{ i.pct }}; background: var(--acc)"></span></span></span></button>
+</sc-for>
+</section>
+</div>
+<section class="card" style="flex: 1 1 280px; padding: 20px 12px 12px">
+<h2 style="margin: 0 12px 10px; font-size: 20px; font-weight: 500">Quick actions</h2>
+<sc-for list="{{ quick }}" as="q" hint-placeholder-count="5"><button type="button" class="nav" onClick="{{ q.go }}" style="display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 0 12px; border-radius: 4px; text-align: left; font-weight: 500"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" style="color: var(--acc)"><path d="{{ q.icon }}"></path></svg>{{ q.label }}</button></sc-for>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><div class="card" style="padding: 56px 24px; text-align: center"><div style="font-size: 20px; font-weight: 500">{{ noneTitle }}</div><p style="margin: 6px 0 18px; color: var(--mute)">This part of the website stays hidden until you add one.</p><button type="button" class="b1" onClick="{{ ctaGo }}">{{ cta }}</button></div></sc-if>
+<sc-if value="{{ v.table }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 16px; margin-bottom: 18px">
+<label style="position: relative; flex: 1 1 260px; max-width: 420px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Search</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="position: absolute; left: 14px; top: 13px; color: var(--mute)"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l4 4"></path></svg><input class="in" value="{{ q }}" onChange="{{ setQ }}" placeholder="{{ searchHint }}" style="padding-left: 44px"></label>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ filters }}" as="f" hint-placeholder-count="3"><button type="button" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}" style="min-height: 44px; padding: 0 14px; border-radius: 4px; font-weight: 500; background: {{ f.bg }}; color: {{ f.color }}">{{ f.label }}</button></sc-for></div>
+</div>
+<sc-if value="{{ is.history }}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 18px; color: var(--mute)"><span class="chip" style="margin-right: 10px">Example entries</span>Kept for good. Nobody can change or delete this list, not even a super admin.</p></sc-if>
+<div class="card" style="overflow-x: auto">
+<table class="t">
+<thead><tr><sc-for list="{{ cols }}" as="c" hint-placeholder-count="4"><th scope="col">{{ c }}</th></sc-for></tr></thead>
+<tbody><sc-for list="{{ rows }}" as="r" hint-placeholder-count="5"><tr class="row"><th scope="row"><button type="button" onClick="{{ r.open }}" style="min-height: 32px; padding: 0; text-align: left; font-weight: 500; text-decoration: underline; text-decoration-color: var(--edge); text-underline-offset: 4px">{{ r.first }}</button></th><sc-for list="{{ r.mid }}" as="m" hint-placeholder-count="2"><td>{{ m }}</td></sc-for><td><span class="{{ r.chip }}">{{ r.status }}</span></td></tr></sc-for></tbody>
+</table>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 36px 24px; text-align: center; color: var(--mute)">Nothing matches. Try a different search or choose All.</p></sc-if>
+<sc-if value="{{ beyond }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 36px 24px; text-align: center; color: var(--mute)">The example rows in this design stop before this page.</p></sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; color: var(--mute)"><span role="status">{{ countText }}</span>
+<sc-if value="{{ sizable }}" hint-placeholder-val="{{ true }}"><div role="group" aria-label="Rows per page" style="display: flex; align-items: center; gap: 2px"><span style="margin-right: 6px">Rows per page</span><sc-for list="{{ sizes }}" as="z" hint-placeholder-count="3"><button type="button" aria-label="{{ z.aria }}" aria-pressed="{{ z.on }}" onClick="{{ z.pick }}" style="min-width: 44px; min-height: 44px; padding: 0; border-radius: 4px; font-weight: 500; background: {{ z.bg }}; color: {{ z.color }}">{{ z.label }}</button></sc-for></div></sc-if></div>
+<sc-if value="{{ many }}" hint-placeholder-val="{{ true }}"><nav aria-label="Pages" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px">
+<button type="button" class="b2" disabled="{{ atStart }}" onClick="{{ prev }}" style="display: flex; align-items: center; gap: 6px; padding: 0 14px 0 10px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg>Previous</button>
+<sc-for list="{{ pager }}" as="g" hint-placeholder-count="4"><sc-if value="{{ g.gap }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 28px; text-align: center; color: var(--mute)">…</span></sc-if><sc-if value="{{ g.num }}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="{{ g.label }}" aria-current="{{ g.current }}" onClick="{{ g.go }}" style="min-width: 44px; min-height: 44px; padding: 0 8px; border-radius: 4px; font-weight: 500; background: {{ g.bg }}; color: {{ g.color }}">{{ g.n }}</button></sc-if></sc-for>
+<button type="button" class="b2" disabled="{{ atEnd }}" onClick="{{ nextPage }}" style="display: flex; align-items: center; gap: 6px; padding: 0 10px 0 14px">Next<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></button>
+</nav></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ v.media }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 24px">
+<div><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: var(--soft); color: var(--mute); display: grid; place-items: center">Homepage photo</div><div style="margin-top: 10px; font-weight: 500">Trainees at a CCTV bench</div><div style="color: var(--mute)">Used on Home</div></div>
+<div><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: var(--soft); color: var(--mute); display: grid; place-items: center">Control room photo</div><div style="margin-top: 10px; font-weight: 500">CCTV control room</div><div style="color: var(--mute)">Used on Home and Services</div></div>
+<div><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: var(--soft); color: var(--mute); display: grid; place-items: center">Workshop photo</div><div style="margin-top: 10px; font-weight: 500">Training workshop</div><div style="color: var(--mute)">Used on Contact</div></div>
+<div><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: var(--soft); color: var(--mute); display: grid; place-items: center">Phone repair photo</div><div style="margin-top: 10px; font-weight: 500">Mobile phone repair class</div><div style="color: var(--mute)">Not used yet</div></div>
+<div><div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; background: var(--soft); color: var(--mute); display: grid; place-items: center">Fibre photo</div><div style="margin-top: 10px; font-weight: 500">Fibre splicing demo</div><div style="color: var(--mute)">Not used yet</div></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ v.notes }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 20px">
+<sc-for list="{{ noteTabs }}" as="f" hint-placeholder-count="2"><button type="button" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}" style="min-height: 44px; padding: 0 14px; border-radius: 4px; font-weight: 500; background: {{ f.bg }}; color: {{ f.color }}">{{ f.label }}</button></sc-for>
+<button type="button" onClick="{{ goNoteSet }}" style="min-height: 44px; margin-left: auto; padding: 0; color: var(--acc); font-weight: 500">Choose what you hear about</button>
+</div>
+<sc-for list="{{ noteDays }}" as="d" hint-placeholder-count="2">
+<section class="card" style="margin-bottom: 24px; overflow: hidden">
+<h2 style="margin: 0; padding: 18px 24px 12px; font-size: 19px; font-weight: 500">{{ d.day }}</h2>
+<sc-for list="{{ d.items }}" as="n" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 24px; border-top: 1px solid var(--line)">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="color: {{ n.tone }}"><path d="{{ n.icon }}"></path></svg>
+<div style="flex: 1 1 240px; min-width: 0"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px"><span style="font-weight: {{ n.weight }}">{{ n.title }}</span><sc-if value="{{ n.fresh }}" hint-placeholder-val="{{ true }}"><span class="chip wait" style="padding: 0 8px">New</span></sc-if></div><div style="color: var(--mute)">{{ n.sub }}</div></div>
+<sc-if value="{{ n.fresh }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ n.mark }}" aria-label="{{ n.markLabel }}" style="min-height: 44px; padding: 0 8px; color: var(--acc); font-weight: 500">Mark as read</button></sc-if>
+<button type="button" class="b2" onClick="{{ n.open }}">{{ n.act }}</button>
+</div>
+</sc-for>
+</section>
+</sc-for>
+<sc-if value="{{ noNotes }}" hint-placeholder-val="{{ false }}"><div class="card" style="padding: 48px 24px; text-align: center"><div style="font-size: 19px; font-weight: 500">You're all caught up</div><p style="margin: 6px 0 0; color: var(--mute)">New payments, applications and enquiries will show here.</p></div></sc-if>
+</sc-if>
+
+<sc-if value="{{ v.staff }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 28px">
+<div class="card" style="flex: 1 1 300px; padding: 12px">
+<sc-for list="{{ people }}" as="p" hint-placeholder-count="3"><button type="button" class="nav" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}" style="display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px; border-radius: 4px; text-align: left; background: {{ p.bg }}"><sc-if value="{{ p.pic }}" hint-placeholder-val="{{ false }}"><img src="{{ p.pic }}" alt="" style="flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover"></sc-if><sc-if value="{{ p.noPic }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--off); color: var(--offt); font-weight: 600; font-size: 14px">{{ p.ini }}</span></sc-if><span><span style="display: block; font-weight: 500">{{ p.name }}</span><span style="display: block; color: var(--mute)">{{ p.role }}</span></span><sc-if value="{{ p.invited }}" hint-placeholder-val="{{ false }}"><span class="chip wait" style="margin-left: auto">Invited</span></sc-if></button></sc-for>
+</div>
+<section class="card" style="flex: 999 1 460px; min-width: 0; padding: 24px">
+<h2 style="margin: 0; font-size: 20px; font-weight: 500">What {{ who }} can use</h2>
+<p style="margin: 6px 0 16px; color: var(--mute)">{{ whoNote }}</p>
+<sc-if value="{{ whoStaff }}" hint-placeholder-val="{{ true }}"><div role="group" aria-label="Role" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px"><sc-for list="{{ rolePick }}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" style="min-height: 44px; padding: 0 16px; border: 1px solid {{ o.edge }}; border-radius: 4px; background: {{ o.bg }}; font-weight: 500">{{ o.label }}</button></sc-for></div></sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 4px 24px">
+<sc-for list="{{ mods }}" as="m" hint-placeholder-count="8"><label style="display: flex; align-items: center; gap: 12px; min-height: 48px"><input type="checkbox" checked="{{ m.on }}" disabled="{{ whoSuper }}" onChange="{{ m.flip }}" style="width: 20px; height: 20px; accent-color: var(--acc)">{{ m.label }}</label></sc-for>
+</div>
+<p style="margin: 18px 0 0; padding: 14px 16px; border-radius: 4px; background: var(--warn); color: var(--warnt)">Only a super admin can accept cash payments and see the change history. These can't be switched on for office staff.</p>
+<sc-if value="{{ whoStaff }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line)"><span style="flex: 1 1 200px; color: var(--mute); overflow-wrap: anywhere">{{ whoMail }}</span><sc-if value="{{ whoInvited }}" hint-placeholder-val="{{ false }}"><button type="button" class="b2" onClick="{{ resend }}">Send the invitation again</button></sc-if><button type="button" onClick="{{ removeWho }}" style="min-height: 44px; padding: 0; color: var(--red); font-weight: 500">{{ removeAct }}</button></div></sc-if>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ v.tabs }}" hint-placeholder-val="{{ false }}">
+<div role="tablist" aria-label="{{ title }}" style="display: flex; flex-wrap: wrap; gap: 2px; margin-bottom: 28px; border-bottom: 1px solid var(--line)">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6"><button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}" style="display: flex; align-items: center; gap: 8px; min-height: 46px; margin-bottom: -1px; padding: 0 8px; border-bottom: 3px solid {{ t.line }}; color: {{ t.color }}; font-weight: 500">{{ t.label }}<sc-if value="{{ t.warn }}" hint-placeholder-val="{{ false }}"><span class="chip wait" style="padding: 0 7px; font-size: 13px">To do</span></sc-if></button></sc-for>
+</div>
+<sc-if value="{{ tabNote }}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 24px; padding: 14px 18px; border-radius: 4px; background: var(--warn); color: var(--warnt)">{{ tabNote }}</p></sc-if>
+</sc-if>
+
+<sc-if value="{{ v.rep }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px"><sc-if value="{{ rep.period }}" hint-placeholder-val="{{ true }}"><sc-for list="{{ rep.spans }}" as="f" hint-placeholder-count="3"><button type="button" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}" style="min-height: 44px; padding: 0 14px; border-radius: 4px; font-weight: 500; background: {{ f.bg }}; color: {{ f.color }}">{{ f.label }}</button></sc-for></sc-if><sc-if value="{{ rep.example }}" hint-placeholder-val="{{ true }}"><span class="chip" style="margin-left: 8px">Example figures</span></sc-if></div>
+<button type="button" class="b2" onClick="{{ rep.download }}">Download as spreadsheet</button>
+</div>
+<div class="card" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-bottom: 28px; overflow: hidden"><sc-for list="{{ rep.stats }}" as="x" hint-placeholder-count="3"><div style="padding: 20px 24px; box-shadow: 0 0 0 0.5px var(--line)"><div style="color: var(--mute)">{{ x.label }}</div><div style="margin-top: 4px; font-size: 28px; line-height: 1.2; font-weight: 500">{{ x.value }}</div><div style="margin-top: 4px; color: var(--mute)">{{ x.note }}</div></div></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 28px; margin-bottom: 28px">
+<section class="card" style="padding: 24px"><h2 style="margin: 0 0 18px; font-size: 19px; font-weight: 500">{{ rep.colTitle }}</h2>
+<div style="display: flex; align-items: flex-end; gap: 10px; border-bottom: 1px solid var(--edge)"><sc-for list="{{ rep.cols }}" as="c" hint-placeholder-count="6"><div title="{{ c.tip }}" style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 184px"><span style="margin-bottom: 4px; font-size: 15px; font-weight: {{ c.weight }}">{{ c.text }}</span><span style="display: block; width: 100%; max-width: 44px; height: {{ c.h }}; border-radius: 4px 4px 0 0; background: {{ c.fill }}"></span></div></sc-for></div>
+<div style="display: flex; gap: 10px; margin-top: 8px; color: var(--mute)"><sc-for list="{{ rep.cols }}" as="c" hint-placeholder-count="6"><span style="flex: 1; min-width: 0; text-align: center">{{ c.label }}</span></sc-for></div></section>
+<section class="card" style="padding: 24px 24px 10px"><h2 style="margin: 0 0 18px; font-size: 19px; font-weight: 500">{{ rep.barTitle }}</h2>
+<sc-for list="{{ rep.bars }}" as="b" hint-placeholder-count="3"><div style="margin-bottom: 16px"><div style="display: flex; justify-content: space-between; gap: 16px; margin-bottom: 5px"><span>{{ b.label }}</span><span style="white-space: nowrap"><span style="font-weight: 600">{{ b.text }}</span> <span style="color: var(--mute)">{{ b.note }}</span></span></div><div style="height: 12px; border-radius: 0 4px 4px 0; background: var(--soft)"><div style="width: {{ b.w }}; height: 12px; border-radius: 0 4px 4px 0; background: var(--acc)"></div></div></div></sc-for></section>
+<sc-if value="{{ rep.two }}" hint-placeholder-val="{{ false }}"><section class="card" style="grid-column: 1 / -1; padding: 24px 24px 10px"><h2 style="margin: 0 0 18px; font-size: 19px; font-weight: 500">{{ rep.bar2Title }}</h2>
+<sc-for list="{{ rep.bars2 }}" as="b" hint-placeholder-count="3"><div style="margin-bottom: 16px"><div style="display: flex; justify-content: space-between; gap: 16px; margin-bottom: 5px"><span>{{ b.label }}</span><span style="white-space: nowrap"><span style="font-weight: 600">{{ b.text }}</span> <span style="color: var(--mute)">{{ b.note }}</span></span></div><div style="height: 12px; border-radius: 0 4px 4px 0; background: var(--soft)"><div style="width: {{ b.w }}; height: 12px; border-radius: 0 4px 4px 0; background: var(--acc)"></div></div></div></sc-for></section></sc-if>
+</div>
+<section class="card" style="overflow-x: auto"><h2 style="margin: 0; padding: 20px 20px 6px; font-size: 19px; font-weight: 500">{{ rep.tableTitle }}</h2>
+<table class="t" style="min-width: 520px"><thead><tr><sc-for list="{{ rep.heads }}" as="h" hint-placeholder-count="3"><th scope="col">{{ h }}</th></sc-for></tr></thead><tbody><sc-for list="{{ rep.rows }}" as="w" hint-placeholder-count="3"><tr><th scope="row">{{ w.first }}</th><sc-for list="{{ w.cells }}" as="k" hint-placeholder-count="2"><td>{{ k }}</td></sc-for></tr></sc-for></tbody></table></section>
+</sc-if>
+
+<sc-if value="{{ is.menu }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px">
+<sc-for list="{{ menu }}" as="m" hint-placeholder-count="5">
+<div style="padding-left: {{ m.pad }}">
+<sc-if value="{{ m.item }}" hint-placeholder-val="{{ true }}">
+<div class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 12px">
+<input class="in" aria-label="Menu label" value="{{ m.label }}" onChange="{{ m.setLabel }}" style="flex: {{ m.wide }}; width: auto; min-width: 0">
+<input class="in" aria-label="Opens page" value="{{ m.href }}" onChange="{{ m.setHref }}" style="flex: 2 1 150px; width: auto; min-width: 0; color: var(--mute)">
+<sc-if value="{{ m.nest }}" hint-placeholder-val="{{ true }}"><button type="button" class="b2" aria-expanded="{{ m.open }}" onClick="{{ m.toggle }}" style="flex: 0 0 124px; padding: 0 8px">{{ m.subLabel }}</button></sc-if>
+<button type="button" class="b2" aria-label="{{ m.upLabel }}" disabled="{{ m.first }}" onClick="{{ m.up }}" style="width: 44px; padding: 0; display: grid; place-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button>
+<button type="button" class="b2" aria-label="{{ m.downLabel }}" disabled="{{ m.last }}" onClick="{{ m.down }}" style="width: 44px; padding: 0; display: grid; place-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button>
+<button type="button" aria-label="{{ m.rmLabel }}" onClick="{{ m.remove }}" style="min-height: 44px; padding: 0 6px; color: var(--red); font-weight: 500">Remove</button>
+</div>
+</sc-if>
+<sc-if value="{{ m.add }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ m.go }}" style="min-height: 44px; padding: 0; color: var(--acc); font-weight: 500; text-align: left">{{ m.addLabel }}</button></sc-if>
+</div>
+</sc-for>
+</div>
+<button type="button" class="b2" onClick="{{ addMenu }}" style="margin-bottom: 32px">Add menu item</button>
+</sc-if>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 28px">
+<div style="flex: 999 1 460px; min-width: 0">
+<sc-if value="{{ is.me }}" hint-placeholder-val="{{ false }}">
+<section class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px 24px; margin-bottom: 24px; padding: 24px">
+<sc-if value="{{ pic }}" hint-placeholder-val="{{ false }}"><img src="{{ pic }}" alt="Your profile photo" style="flex: none; width: 96px; height: 96px; border-radius: 50%; object-fit: cover"></sc-if>
+<sc-if value="{{ noPic }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex: none; display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: var(--acc); color: var(--on); font-size: 32px; font-weight: 600">KA</span></sc-if>
+<div style="flex: 1 1 260px; min-width: 0">
+<h2 style="margin: 0; font-size: 19px; font-weight: 500">Profile photo</h2>
+<p style="margin: 4px 0 14px; color: var(--mute)">Other staff see this next to your name. JPG or PNG, up to 5 MB. A square one works best.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px">
+<label class="b2 pick" style="position: relative; display: inline-flex; align-items: center; cursor: pointer">{{ picAct }}<input type="file" accept="image/png,image/jpeg" onChange="{{ setPic }}" style="position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer"></label>
+<sc-if value="{{ pic }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ dropPic }}" style="min-height: 44px; padding: 0; color: var(--red); font-weight: 500">Remove photo</button></sc-if>
+</div>
+<sc-if value="{{ picErr }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 10px 0 0; color: var(--red)">{{ picErr }}</p></sc-if>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ errCount }}" hint-placeholder-val="{{ false }}"><div role="alert" class="card" style="margin-bottom: 24px; padding: 18px 24px; border-color: var(--red); background: var(--late); color: var(--latet)"><div style="font-weight: 600">{{ errCount }}</div><div style="display: flex; flex-direction: column; align-items: flex-start"><sc-for list="{{ errList }}" as="e" hint-placeholder-count="2"><button type="button" onClick="{{ e.go }}" style="min-height: 40px; padding: 0; text-align: left; text-decoration: underline; text-underline-offset: 4px">{{ e.label }}: {{ e.msg }}</button></sc-for></div></div></sc-if>
+<sc-if value="{{ starred }}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 14px; color: var(--mute)">Fields marked * are needed.</p></sc-if>
+<sc-if value="{{ v.cls }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ cls.nobody }}" hint-placeholder-val="{{ false }}"><section class="card" style="padding: 40px 24px; text-align: center"><div style="font-size: 19px; font-weight: 500">Nobody has a place yet</div><p style="margin: 6px 0 0; color: var(--mute)">{{ cls.nobodyText }}</p></section></sc-if>
+<sc-if value="{{ cls.some }}" hint-placeholder-val="{{ true }}">
+<section class="card" style="margin-bottom: 24px; padding: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px"><h2 style="margin: 0; font-size: 19px; font-weight: 500">Attendance</h2><span class="chip">Example names</span></div>
+<p style="margin: 4px 0 18px; color: var(--mute)">{{ cls.when }}</p>
+<div role="group" aria-label="Choose a day" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<sc-if value="{{ cls.weeks }}" hint-placeholder-val="{{ false }}"><button type="button" class="b2" aria-label="Earlier week" disabled="{{ cls.firstWeek }}" onClick="{{ cls.prevWeek }}" style="display: grid; place-items: center; width: 44px; padding: 0"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></svg></button></sc-if>
+<sc-for list="{{ cls.days }}" as="d" hint-placeholder-count="5"><button type="button" aria-pressed="{{ d.on }}" disabled="{{ d.off }}" onClick="{{ d.pick }}" style="min-width: 78px; min-height: 52px; padding: 4px 12px; border: 1px solid {{ d.edge }}; border-radius: 4px; background: {{ d.bg }}; color: {{ d.color }}; line-height: 1.3"><span style="display: block; font-size: 14px">{{ d.name }}</span><span style="display: block; font-weight: 500">{{ d.date }}</span></button></sc-for>
+<sc-if value="{{ cls.weeks }}" hint-placeholder-val="{{ false }}"><button type="button" class="b2" aria-label="Later week" disabled="{{ cls.lastWeek }}" onClick="{{ cls.nextWeek }}" style="display: grid; place-items: center; width: 44px; padding: 0"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></button></sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin: 20px 0 6px"><span style="font-weight: 500">{{ cls.dayText }}</span><button type="button" class="b2" onClick="{{ cls.allHere }}">Mark everyone here</button></div>
+<sc-for list="{{ cls.people }}" as="p" hint-placeholder-count="4"><div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 0; border-top: 1px solid var(--line)"><div style="flex: 1 1 160px; min-width: 0"><div style="font-weight: 500">{{ p.name }}</div><div style="color: var(--mute)">{{ p.total }}</div></div><div role="group" aria-label="{{ p.name }}" style="display: flex; gap: 8px"><button type="button" aria-pressed="{{ p.here }}" onClick="{{ p.setHere }}" style="min-width: 74px; min-height: 44px; border: 1px solid {{ p.hereEdge }}; border-radius: 4px; background: {{ p.hereBg }}; color: {{ p.hereInk }}; font-weight: 500">Here</button><button type="button" aria-pressed="{{ p.away }}" onClick="{{ p.setAway }}" style="min-width: 74px; min-height: 44px; border: 1px solid {{ p.awayEdge }}; border-radius: 4px; background: {{ p.awayBg }}; color: {{ p.awayInk }}; font-weight: 500">Away</button></div></div></sc-for>
+</section>
+<section class="card" style="margin-bottom: 24px; padding: 24px">
+<h2 style="margin: 0; font-size: 19px; font-weight: 500">Certificates</h2>
+<p style="margin: 4px 0 14px; color: var(--mute)">{{ cls.certText }}</p>
+<sc-if value="{{ cls.over }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ cls.people }}" as="p" hint-placeholder-count="3"><label style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; min-height: 60px; padding: 8px 0; border-top: 1px solid var(--line)"><input type="checkbox" checked="{{ p.ticked }}" disabled="{{ p.issued }}" onChange="{{ p.tick }}" style="width: 20px; height: 20px; accent-color: var(--acc)"><span style="flex: 1 1 140px; min-width: 0"><span style="display: block; font-weight: 500">{{ p.name }}</span><span style="display: block; color: var(--mute)">{{ p.total }}</span></span><sc-if value="{{ p.issued }}" hint-placeholder-val="{{ false }}"><span class="chip good">Issued</span></sc-if></label></sc-for>
+<sc-if value="{{ cls.owed }}" hint-placeholder-val="{{ true }}"><button type="button" class="b1" disabled="{{ cls.noPick }}" onClick="{{ cls.issue }}" style="margin-top: 16px">{{ cls.issueText }}</button></sc-if>
+</sc-if>
+</section>
+</sc-if>
+</sc-if>
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+<section class="card" style="margin-bottom: 24px; padding: 24px">
+<div style="display: flex; align-items: center; gap: 8px; margin-bottom: 18px"><h2 style="flex: 1; margin: 0; font-size: 19px; font-weight: 500">{{ g.title }}</h2><sc-if value="{{ g.mv }}" hint-placeholder-val="{{ false }}"><button type="button" class="b2" aria-label="{{ g.upLabel }}" disabled="{{ g.first }}" onClick="{{ g.up }}" style="width: 44px; padding: 0; display: grid; place-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"></path></svg></button><button type="button" class="b2" aria-label="{{ g.downLabel }}" disabled="{{ g.last }}" onClick="{{ g.down }}" style="width: 44px; padding: 0; display: grid; place-items: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"></path></svg></button></sc-if></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px 24px">
+<sc-for list="{{ g.fields }}" as="f" hint-placeholder-count="4">
+<div data-k="{{ f.k }}" style="grid-column: {{ f.span }}; min-width: 0">
+<sc-if value="{{ f.isText }}" hint-placeholder-val="{{ true }}"><label style="display: block; font-weight: 500">{{ f.label }}<input class="in" type="{{ f.type }}" value="{{ f.value }}" onChange="{{ f.set }}" aria-invalid="{{ f.bad }}" aria-describedby="{{ f.errId }}" style="margin-top: 6px; font-weight: 400; border-color: {{ f.line }}"></label></sc-if>
+<sc-if value="{{ f.isArea }}" hint-placeholder-val="{{ false }}"><label style="display: block; font-weight: 500">{{ f.label }}<textarea class="in" rows="{{ f.lines }}" value="{{ f.value }}" onChange="{{ f.set }}" aria-invalid="{{ f.bad }}" aria-describedby="{{ f.errId }}" style="margin-top: 6px; font-weight: 400; resize: vertical; border-color: {{ f.line }}"></textarea></label></sc-if>
+<sc-if value="{{ f.isRead }}" hint-placeholder-val="{{ false }}"><div style="font-weight: 500">{{ f.label }}</div><div style="min-height: 46px; margin-top: 6px; padding: 11px 0">{{ f.value }}</div></sc-if>
+<sc-if value="{{ f.isPick }}" hint-placeholder-val="{{ false }}"><div style="font-weight: 500">{{ f.label }}</div><div role="group" aria-label="{{ f.label }}" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px"><sc-for list="{{ f.opts }}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" style="min-height: 46px; padding: 0 16px; border: 1px solid {{ o.edge }}; border-radius: 4px; background: {{ o.bg }}; font-weight: 500">{{ o.label }}</button></sc-for></div></sc-if>
+<sc-if value="{{ f.isUp }}" hint-placeholder-val="{{ false }}"><div style="font-weight: 500">{{ f.label }}</div><div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 6px; padding: 12px 14px; border: 1px dashed var(--edge); border-radius: 4px"><span style="color: var(--mute)">{{ f.upText }}</span><button type="button" class="b2">{{ f.upAct }}</button></div></sc-if>
+<sc-if value="{{ f.isTick }}" hint-placeholder-val="{{ false }}"><label style="display: flex; align-items: center; gap: 12px; min-height: 46px"><input type="checkbox" checked="{{ f.value }}" onChange="{{ f.flip }}" style="width: 20px; height: 20px; accent-color: var(--acc)">{{ f.label }}</label></sc-if>
+<sc-if value="{{ f.err }}" hint-placeholder-val="{{ false }}"><p id="{{ f.errId }}" style="margin: 6px 0 0; color: var(--red); font-weight: 500">{{ f.err }}</p></sc-if>
+<sc-if value="{{ f.help }}" hint-placeholder-val="{{ false }}"><p style="margin: 6px 0 0; color: var(--mute); font-size: 15px">{{ f.help }}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+
+<sc-if value="{{ v.sections }}" hint-placeholder-val="{{ false }}"><button type="button" class="b2" onClick="{{ addSection }}">Add a section</button></sc-if>
+<sc-if value="{{ is.details }}" hint-placeholder-val="{{ false }}">
+<section class="card" style="padding: 24px"><h2 style="margin: 0 0 18px; font-size: 19px; font-weight: 500">Logos</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 24px">
+<div><div style="display: grid; place-items: center; height: 130px; border: 1px solid var(--line); border-radius: 4px; background: #ffffff"><img src="/_blob/25e2c549bc31cf986e77445de6842eb8" alt="Colour logo" style="width: 180px; height: auto"></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px"><span>On light backgrounds</span><button type="button" class="b2">Replace</button></div></div>
+<div><div style="display: grid; place-items: center; height: 130px; border: 1px solid var(--line); border-radius: 4px; background: #171a2e"><img src="/_blob/fff59c3c8b771f4a402e20be973fc8b9" alt="White logo" style="width: 180px; height: auto"></div><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px"><span>On dark backgrounds</span><button type="button" class="b2">Replace</button></div></div>
+</div></section>
+</sc-if>
+<sc-if value="{{ is.search }}" hint-placeholder-val="{{ false }}">
+<section class="card" style="padding: 24px"><h2 style="margin: 0 0 18px; font-size: 19px; font-weight: 500">Preview in search results</h2>
+<div style="max-width: 640px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 4px; background: #ffffff; color: #444444"><div style="font-size: 14px">kenvisiontechniks.com</div><div style="margin: 2px 0; color: #1f1fa8; font-size: 20px">{{ seoTitle }}</div><div>{{ seoDesc }}</div></div></section>
+</sc-if>
+<sc-if value="{{ is.code }}" hint-placeholder-val="{{ false }}">
+<pre class="card" tabindex="0" style="margin: 0; padding: 20px; overflow-x: auto; font-size: 14px; line-height: 1.6">{{ code }}</pre>
+</sc-if>
+</div>
+
+<sc-if value="{{ v.aside }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1 1 270px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<sc-if value="{{ v.side }}" hint-placeholder-val="{{ false }}">
+<section class="card" style="padding: 24px">
+<h2 style="margin: 0 0 14px; font-size: 19px; font-weight: 500">{{ sideTitle }}</h2>
+<sc-for list="{{ checks }}" as="c" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 10px; min-height: 36px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="color: {{ c.color }}"><path d="{{ c.icon }}"></path></svg><span>{{ c.label }}</span></div></sc-for>
+<p style="margin: 12px 0 18px; color: var(--mute)">{{ sideNote }}</p>
+<sc-if value="{{ sideAct }}" hint-placeholder-val="{{ true }}"><button type="button" class="b1" disabled="{{ sideOff }}" onClick="{{ sideGo }}" style="width: 100%">{{ sideAct }}</button></sc-if>
+<sc-if value="{{ sideB }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ sideBGo }}" style="width: 100%; min-height: 44px; margin-top: 8px; color: var(--red); font-weight: 500">{{ sideB }}</button></sc-if>
+</section>
+</sc-if>
+<sc-if value="{{ v.copy }}" hint-placeholder-val="{{ false }}">
+<section class="card" style="padding: 24px"><h2 style="margin: 0 0 6px; font-size: 19px; font-weight: 500">Running it again?</h2><p style="margin: 0 0 16px; color: var(--mute)">Copy everything except the dates and the students.</p><button type="button" class="b2" onClick="{{ copyGo }}" style="width: 100%">Copy this intake</button></section></sc-if>
+<sc-if value="{{ v.hist }}" hint-placeholder-val="{{ false }}">
+<section class="card" style="padding: 24px"><h2 style="margin: 0 0 6px; font-size: 19px; font-weight: 500">Changes</h2>
+<sc-for list="{{ hist }}" as="h" hint-placeholder-count="2"><div style="padding: 12px 0; border-bottom: 1px solid var(--line)"><div style="font-weight: 500; overflow-wrap: anywhere">{{ h.what }}</div><sc-for list="{{ h.detail }}" as="d" hint-placeholder-count="1"><div style="overflow-wrap: anywhere">{{ d }}</div></sc-for><div style="color: var(--mute)">{{ h.who }} · {{ h.when }}</div></div></sc-for>
+<sc-if value="{{ noHist }}" hint-placeholder-val="{{ false }}"><p style="margin: 6px 0 0; color: var(--mute)">No changes recorded yet.</p></sc-if>
+</section></sc-if>
+<sc-if value="{{ v.bin }}" hint-placeholder-val="{{ false }}">
+<section class="card" style="padding: 20px 24px"><p style="margin: 0; color: var(--mute)">{{ binNote }}</p><sc-if value="{{ binAct }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ binGo }}" style="min-height: 44px; margin-top: 6px; padding: 0; color: {{ binColor }}; font-weight: 500">{{ binAct }}</button></sc-if></section></sc-if>
+</div>
+</sc-if>
+</div>
+</main>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ dlg }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 20; background: rgba(10, 12, 24, .55)">
+<div style="position: sticky; top: 0; display: flex; align-items: flex-start; justify-content: center; max-height: 100vh; padding: min(9vh, 90px) 16px 16px">
+<div ref="{{ setDlg }}" role="dialog" aria-modal="true" aria-labelledby="dlg-t" tabindex="-1" onKeyDown="{{ dlg.keys }}" class="card" style="width: 100%; max-width: 560px; max-height: calc(100vh - 110px); overflow-y: auto; padding: 28px; outline: none">
+<h2 id="dlg-t" style="margin: 0; font-size: 23px; line-height: 1.3; font-weight: 500; overflow-wrap: anywhere">{{ dlg.title }}</h2>
+<sc-if value="{{ dlg.text }}" hint-placeholder-val="{{ true }}"><p style="margin: 8px 0 0; color: var(--mute)">{{ dlg.text }}</p></sc-if>
+<div style="display: grid; gap: 20px; margin-top: 22px"><sc-for list="{{ dlg.fields }}" as="f" hint-placeholder-count="4">
+<div data-k="{{ f.k }}" style="grid-column: {{ f.span }}; min-width: 0">
+<sc-if value="{{ f.isText }}" hint-placeholder-val="{{ true }}"><label style="display: block; font-weight: 500">{{ f.label }}<input class="in" type="{{ f.type }}" value="{{ f.value }}" onChange="{{ f.set }}" aria-invalid="{{ f.bad }}" aria-describedby="{{ f.errId }}" style="margin-top: 6px; font-weight: 400; border-color: {{ f.line }}"></label></sc-if>
+<sc-if value="{{ f.isArea }}" hint-placeholder-val="{{ false }}"><label style="display: block; font-weight: 500">{{ f.label }}<textarea class="in" rows="{{ f.lines }}" value="{{ f.value }}" onChange="{{ f.set }}" aria-invalid="{{ f.bad }}" aria-describedby="{{ f.errId }}" style="margin-top: 6px; font-weight: 400; resize: vertical; border-color: {{ f.line }}"></textarea></label></sc-if>
+<sc-if value="{{ f.isRead }}" hint-placeholder-val="{{ false }}"><div style="font-weight: 500">{{ f.label }}</div><div style="min-height: 46px; margin-top: 6px; padding: 11px 0">{{ f.value }}</div></sc-if>
+<sc-if value="{{ f.isPick }}" hint-placeholder-val="{{ false }}"><div style="font-weight: 500">{{ f.label }}</div><div role="group" aria-label="{{ f.label }}" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px"><sc-for list="{{ f.opts }}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{ o.on }}" onClick="{{ o.pick }}" style="min-height: 46px; padding: 0 16px; border: 1px solid {{ o.edge }}; border-radius: 4px; background: {{ o.bg }}; font-weight: 500">{{ o.label }}</button></sc-for></div></sc-if>
+<sc-if value="{{ f.isUp }}" hint-placeholder-val="{{ false }}"><div style="font-weight: 500">{{ f.label }}</div><div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 6px; padding: 12px 14px; border: 1px dashed var(--edge); border-radius: 4px"><span style="color: var(--mute)">{{ f.upText }}</span><button type="button" class="b2">{{ f.upAct }}</button></div></sc-if>
+<sc-if value="{{ f.isTick }}" hint-placeholder-val="{{ false }}"><label style="display: flex; align-items: center; gap: 12px; min-height: 46px"><input type="checkbox" checked="{{ f.value }}" onChange="{{ f.flip }}" style="width: 20px; height: 20px; accent-color: var(--acc)">{{ f.label }}</label></sc-if>
+<sc-if value="{{ f.err }}" hint-placeholder-val="{{ false }}"><p id="{{ f.errId }}" style="margin: 6px 0 0; color: var(--red); font-weight: 500">{{ f.err }}</p></sc-if>
+<sc-if value="{{ f.help }}" hint-placeholder-val="{{ false }}"><p style="margin: 6px 0 0; color: var(--mute); font-size: 15px">{{ f.help }}</p></sc-if>
+</div>
+</sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px">
+<button type="button" class="b1" onClick="{{ dlg.go }}" style="background: {{ dlg.bg }}; color: {{ dlg.ink }}">{{ dlg.act }}</button>
+<sc-if value="{{ dlg.alt }}" hint-placeholder-val="{{ false }}"><button type="button" class="b2" onClick="{{ dlg.altGo }}" style="color: var(--red)">{{ dlg.alt }}</button></sc-if>
+<button type="button" class="b2" onClick="{{ dlg.close }}">{{ dlg.no }}</button>
+</div></div></div></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"screen":{"editor":"enum","options":["dashboard","payment","intake","page","applications","intakes","courses","settings","profile","staff","notifications","media","reports","history","login"],"default":"dashboard"},"demo":{"editor":"enum","options":["none","reject","invite","errors","copy","class","certs"],"default":"none"},"$preview":{"width":1440,"height":1080}}'>
+const I = {
+reports: 'M3 20h18M6 20v-7M12 20V5M18 20v-11',
+dashboard: 'M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z', applications: 'M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5',
+payments: 'M3 6h18v12H3zM3 10h18M7 15h4', enquiries: 'M3 5h18v14H3zM3 7l9 6 9-6',
+courses: 'M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v13', intakes: 'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',
+enrolments: 'M6 4h12v17H6zM9 2.500h6v3H9zM9 13l2 2 4-4', students: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500M16 3.500a4 4 0 0 1 0 7M18.500 15c2 .8 3.500 2.500 3.500 5',
+resources: 'M3 6h6l2 2h10v11H3z', certificates: 'M12 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM9 13.500L7.500 21l4.500-2.500 4.500 2.500L15 13.500', announcements: 'M4 10v4h3l8 5V5l-8 5zM18.500 9a4 4 0 0 1 0 6',
+pages: 'M4 4h16v16H4zM4 9h16M9 9v11', articles: 'M5 5h14M5 10h14M5 15h9M5 20h6', media: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.500 9h.01',
+testimonials: 'M4 5h16v11h-8l-5 4v-4H4zM8 9h8M8 12h5', clients: 'M4 20V6l8-3v17M12 9h8v11M2 20h20M8 8v.01M8 12v.01M8 16v.01M16 13v.01M16 16v.01', team: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 20c0-3.500 3-5.500 7-5.500s7 2 7 5.500',
+settings: 'M4 7h9M17 7h3M15 5v4M4 17h3M11 17h9M9 15v4', staff: 'M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4',
+history: 'M12 8v4l3 2M5 5v4h4M5.500 9a8 8 0 1 1-1.300 5',
+sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19',
+moon: 'M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z', yes: 'M5 12l5 5 9-10', no: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z'
+};
+const NAV = [['', [['dashboard', 'Dashboard'], ['reports', 'Reports']]], ['Admissions', [['applications', 'Applications'], ['payments', 'Payments'], ['enquiries', 'Enquiries']]], ['Training', [['courses', 'Courses'], ['intakes', 'Intakes'], ['enrolments', 'Enrolments'], ['students', 'Students'], ['certificates', 'Certificates'], ['resources', 'Resources'], ['announcements', 'Announcements']]], ['Website', [['pages', 'Pages'], ['articles', 'Articles'], ['media', 'Media'], ['testimonials', 'Testimonials'], ['clients', 'Clients'], ['team', 'Team']]], ['Admin', [['settings', 'Website settings'], ['staff', 'Staff access'], ['history', 'Change history']]]];
+const PHONE = 'Mobile Phone Hardware & Software Repair Skills Training', CCTV = 'Comprehensive CCTV Design & Installation Skills Training', BIO = 'Biometric Access Control Systems Installation Skills', FENCE = 'Premier Electric Fence Construction & Installation', FIBRE = 'Fibre Optic Installation, Maintenance & Repair', ROOM = 'CCTV Control Room Operation & Management', ECU = 'Practical ECU Programming & Remapping', IP = 'CCTV Installation over IP & Basic Networking', PPA = 'Executive Training Masterplan: The High-Stakes Political Personal Assistant (Kenya Election Edition)', DESIGN = 'CCTV Architecture, Design, Installation & Management Skills Training', AUTO = 'Auto (Car) Electrical Systems', ALARM = 'Car Alarm, Immobiliser & GPS Tracker Installation', GEN = 'Emergency Power Generator Installation & Repair';
+const HOME = 'Talent Centre, Kahawa Sukari', DAY = '09:00 – 16:30';
+// real intake details: code, length, ends, last day to apply, venue, overview, audience, requirements, partner, hours
+const DET = {
+[PHONE]: ['MPR-27/01', '11 weeks', '19 Mar 2027', '30 Dec 2026', HOME, 'Diagnose and repair mobile phone hardware and software faults, from assembly to circuit board work.', 'Aspiring phone technicians, IT students and anyone planning to open a repair business.', 'Trainees should be over 18. Contact the training team about the school certificate requirement.'],
+[CCTV]: ['CCTVD-27/01', '10 days', '15 Jan 2027', '30 Dec 2026', HOME, 'Design a CCTV system from the site survey onwards, then install, configure and maintain it.'],
+[BIO]: ['BAC-27/01', '5 days', '8 Jan 2027', '30 Dec 2026', HOME, 'Install, wire and program card, keypad and fingerprint access control, from a single door to a networked system.', 'IT technicians, security installers, electricians, facility managers and anyone looking to move into physical security.', 'No previous experience is needed. Some background in electrical or electronics work helps.'],
+[FENCE]: ['PEF-27/01', '5 days', '8 Jan 2027', '30 Dec 2026', HOME, 'Plan, build and maintain an electric security fence, from the energiser and earthing to testing and fault-finding.', 'Installers and technicians, building contractors, project and security managers, engineers, sales staff and anyone planning to start an electric fence business.'],
+[FIBRE]: ['FO/Ins/2027/01', '5 days', '8 Jan 2027', '30 Dec 2026', HOME, 'Install, join, test and repair fibre optic cable.', 'Telecom technicians, network installers, IT staff, electrical engineers, maintenance teams and students.', 'No fibre experience is needed. A basic understanding of networking helps.'],
+[ROOM]: ['C-RM-27/1', '5 days', '8 Jan 2027', '30 Dec 2026', HOME, 'Learn to run a CCTV control room: operating the equipment, watching effectively, and handling and recording incidents properly.'],
+[ECU]: ['AWEPR/01', '5 days', '8 Jan 2027', '30 Dec 2026', 'Beam Auto & Talent Centre', "A five-day, hands-on master class in reading, programming and remapping engine control units, taught on real vehicles and bench equipment with Kenvision's automotive partner, Beam Auto.", 'Automotive technicians, ECU tuners and programmers, engineers and technical college students.', 'A basic understanding of engines, sensors and actuators, and everyday computer skills. Bring a laptop you have administrator rights on.', 'Run with Beam Auto'],
+[PPA]: ['PPA-27/01', '5 days', '22 Jan 2027', '13 Jan 2027', 'Sunstar Hotel, Garden Estate', 'Prepare to support a political leader through a campaign: managing time, access, events, crises and confidential information.', 'Personal assistants, chiefs of staff, executive assistants and confidential secretaries supporting political candidates and their campaign offices.', '', '', '09:00 – 16:00'],
+[DESIGN]: ['CCTVD-27/01-18', '5 days', '22 Jan 2027', '13 Jan 2027', HOME, 'Design a CCTV system from the site survey onwards, then install, configure and maintain it.'],
+[AUTO]: ['EAS', '10 days', '29 Jan 2027', '13 Jan 2027', 'Beam Auto', 'Understand, test, repair and maintain modern vehicle electrical systems, with most of the time spent in the workshop.', 'Automotive technicians, mechanics, apprentices, electrical technicians and auto engineering students.'],
+[ALARM]: ['CAGT/2027/1', '10 days', '29 Jan 2027', '13 Jan 2027', HOME, 'Install, configure and troubleshoot car alarms, engine immobilisers and GPS trackers.', 'Automotive technicians, security installers, fleet managers and anyone planning a vehicle security business.'],
+[GEN]: ['GREPM/2027/8', '10 days', '29 Jan 2027', '13 Jan 2027', HOME, 'Install, operate, service and repair diesel standby generators.', 'Technicians, engineers, electrical freelancers, entrepreneurs and students who work with generators.']
+};
+const ENDS = {"Mobile Phone Hardware & Software Repair Skills Training|4 Jan 2027": ["19 Mar 2027", "30 Dec 2026"], "Comprehensive CCTV Design & Installation Skills Training|4 Jan 2027": ["15 Jan 2027", "30 Dec 2026"], "Biometric Access Control Systems Installation Skills|4 Jan 2027": ["8 Jan 2027", "30 Dec 2026"], "Premier Electric Fence Construction & Installation|4 Jan 2027": ["8 Jan 2027", "30 Dec 2026"], "Fibre Optic Installation, Maintenance & Repair|4 Jan 2027": ["8 Jan 2027", "30 Dec 2026"], "CCTV Control Room Operation & Management|4 Jan 2027": ["8 Jan 2027", "30 Dec 2026"], "Practical ECU Programming & Remapping|4 Jan 2027": ["8 Jan 2027", "30 Dec 2026"], "Executive Training Masterplan: The High-Stakes Political Personal Assistant (Kenya Election Edition)|18 Jan 2027": ["22 Jan 2027", "13 Jan 2027"], "CCTV Architecture, Design, Installation & Management Skills Training|18 Jan 2027": ["22 Jan 2027", "13 Jan 2027"], "Auto (Car) Electrical Systems|18 Jan 2027": ["29 Jan 2027", "13 Jan 2027"], "Car Alarm, Immobiliser & GPS Tracker Installation|18 Jan 2027": ["29 Jan 2027", "13 Jan 2027"], "Emergency Power Generator Installation & Repair|18 Jan 2027": ["29 Jan 2027", "13 Jan 2027"], "Intruder Alarm System Installation Skills Training|19 Jan 2027": ["21 Jan 2027", "14 Jan 2027"], "Practical Car Engine Component Diagnostics|25 Jan 2027": ["29 Jan 2027", "20 Jan 2027"], "Executive Training Masterplan: The High-Stakes Political Personal Assistant (Kenya Election Edition)|8 Feb 2027": ["12 Feb 2027", "3 Feb 2027"], "Premier Electric Fence Construction & Installation Skills Training|8 Feb 2027": ["12 Feb 2027", "3 Feb 2027"], "Biometric Access Control Installation Skills Training|8 Feb 2027": ["12 Feb 2027", "3 Feb 2027"], "Fibre Optic Installation, Maintenance & Repair Skills Training|8 Feb 2027": ["12 Feb 2027", "3 Feb 2027"], "CCTV Control Room Operation, Monitoring & Management|15 Feb 2027": ["19 Feb 2027", "10 Feb 2027"], "Mobile Phone Repair & Maintenance Skills Training|15 Feb 2027": ["30 Apr 2027", "10 Feb 2027"], "Burglar & Intruder Alarm Specialist Installation Skills Training|16 Feb 2027": ["18 Feb 2027", "11 Feb 2027"], "Car Key Programming & Duplication Skills Training|22 Feb 2027": ["26 Feb 2027", "17 Feb 2027"], "Car Tracker Systems Installation & Maintenance Skills Training|22 Feb 2027": ["5 Mar 2027", "17 Feb 2027"], "Electric Fence Construction, Installation Skills Training|3 Mar 2027": ["5 Mar 2027", "26 Feb 2027"], "Car Alarm, Engine Immobilizer & Tracker Systems Installation Skills Training|15 Mar 2027": ["26 Mar 2027", "10 Mar 2027"], "Biometric Access Control Systems Installation Skills Training|15 Mar 2027": ["19 Mar 2027", "10 Mar 2027"], "CCTV Control Room Operation, Monitoring & Management Training|15 Mar 2027": ["19 Mar 2027", "10 Mar 2027"], "Fibre Optic Installation, Maintenance & Repair Skills Training|15 Mar 2027": ["19 Mar 2027", "10 Mar 2027"], "Burglar & Intruder Alarm Installation Skills Training|17 Mar 2027": ["19 Mar 2027", "12 Mar 2027"], "Mobile Phone Repair & Maintenance Skills Training|22 Mar 2027": ["25 Jun 2027", "17 Mar 2027"], "CCTV Camera System Installation & Basic Networking Skills Training|22 Mar 2027": ["26 Mar 2027", "17 Mar 2027"], "Intruder & Burglar Alarm Systems Planning & Installation Skills Training|12 Apr 2027": ["16 Apr 2027", "7 Apr 2027"], "Car Alarm, Engine Immobilizer & Tracker Systems Installation Skills Training|12 Apr 2027": ["23 Apr 2027", "7 Apr 2027"], "Biometric Access Control & Time Attendance Systems Installation Skills|12 Apr 2027": ["16 Apr 2027", "7 Apr 2027"], "CCTV Control Room Operation, Monitoring & Management Skills Training|12 Apr 2027": ["16 Apr 2027", "7 Apr 2027"], "Practical CCTV Installation & Basic Networking Skills Training|12 Apr 2027": ["16 Apr 2027", "7 Apr 2027"], "Electric Fence Construction & Installation Skills Training|14 Apr 2027": ["16 Apr 2027", "9 Apr 2027"], "Car Alarm, Immobilizer & Tracker Systems Installation & Maintenance Skills|3 May 2027": ["14 May 2027", "28 Apr 2027"], "CCTV Architecture, Design, Installation & Management Skills Training|3 May 2027": ["7 May 2027", "28 Apr 2027"], "Premier Electric Fence Construction Skills Training|10 May 2027": ["14 May 2027", "5 May 2027"], "Integrated Facility Security Systems + Electric Fence Installation & Management Skills Training|17 May 2027": ["4 Jun 2027", "12 May 2027"], "Car Key Programming & Duplication Skills Training|17 May 2027": ["21 May 2027", "12 May 2027"], "CCTV Camera System Installation & Basic Networking Skills Training|14 Jun 2027": ["18 Jun 2027", "9 Jun 2027"], "Executive Training Masterplan: The High-Stakes Political Personal Assistant (Kenya Election Edition)|21 Dec 2026": ["25 Dec 2026", "20 Dec 2026"], "Electric Fence Installation & Maintenance Skills Training|21 Dec 2026": ["23 Dec 2026", "20 Dec 2026"], "Biometric Access Control & Installation Skills Training|21 Dec 2026": ["24 Dec 2026", "20 Dec 2026"], "CCTV Installation over IP & Basic Networking|14 Dec 2026": ["18 Dec 2026", "9 Dec 2026"], "Premier Electric Fence Construction & Installation|14 Dec 2026": ["18 Dec 2026", "9 Dec 2026"], "Intruder & Burglar Alarm Installation|9 Dec 2026": ["11 Dec 2026", "4 Dec 2026"], "Car Alarm, Immobiliser & GPS Tracker Installation|7 Dec 2026": ["18 Dec 2026", "2 Dec 2026"], "Generator Synchronisation & UPS (ComAp InteliGen 4 200)|7 Dec 2026": ["18 Dec 2026", "2 Dec 2026"], "Fire Detection, Suppression & Alarm Systems|7 Dec 2026": ["11 Dec 2026", "2 Dec 2026"], "Fibre Optic Installation, Maintenance & Repair|7 Dec 2026": ["11 Dec 2026", "2 Dec 2026"], "Executive Public Speaking & Presentation Skills|7 Dec 2026": ["11 Dec 2026", "2 Dec 2026"], "Biometric Access Control & Time Attendance|7 Dec 2026": ["11 Dec 2026", "2 Dec 2026"]};
+const COURSE = {
+'Biometric Access Control Installation': ['Install, wire and program card, keypad and fingerprint access control, from a single door to a networked system.', 'Carry out a site survey to the client’s requirements\nChoose locks, power supplies and door hardware\nInstall standalone and networked access control\nProgram access control software, cards and keypads\nTest the system and trace faults'],
+'CCTV Installation over IP & Basic Networking Skills Training': ['Install IP cameras and recorders, and build the basic network that carries their pictures.', 'Choose network cameras and other equipment\nUnderstand LANs, Ethernet and power over Ethernet\nDesign a small network for IP video\nWork out bandwidth and storage\nSet up video management and recording'],
+[ECU]: ["A five-day, hands-on master class in reading, programming and remapping engine control units, taught on real vehicles and bench equipment with Kenvision's automotive partner, Beam Auto.", 'Explain what an ECU does and how its memory is organised\nConnect to vehicles and read live data\nRead an ECU on board and on the bench\nEdit and manage ECU files, including checksums\nLog data and judge engine performance']
+};
+// title, intro, add button, form, columns, rows, real total, column the filters use
+const LIST = {
+applications: ['Applications', 'People who have asked to join a class.', 'Add an application', 'application', ['Applicant', 'Intake', 'Applied', 'Status'], [['Achieng O.', CCTV, '21 Dec 2026', 'New'], ['Brian K.', PHONE, '21 Dec 2026', 'New'], ['Faith W.', FIBRE, '19 Dec 2026', 'Payment sent'], ['Daniel M.', IP, '7 Dec 2026', 'Confirmed']]],
+payments: ['Payments', 'Check each payment against the M-Pesa or bank message before you confirm it.', 'Record a payment', 'payment', ['Student', 'Intake', 'Method', 'Amount', 'Status'], [['Faith W.', FIBRE, 'M-Pesa', 'KES 40,400', 'To confirm'], ['Omar S.', ECU, 'PayPal', 'USD 600', 'To confirm'], ['Peter N.', CCTV, 'Bank transfer', 'KES 40,000', 'To confirm'], ['Daniel M.', IP, 'M-Pesa', 'KES 20,000', 'Confirmed'], ['Grace A.', FENCE, 'Cash', 'KES 18,000', 'Confirmed']]],
+enquiries: ['Enquiries', 'Messages from the contact, team training and site survey forms.', '', 'enquiry', ['From', 'Type', 'Received', 'Status'], [['Mercy T.', 'Team training', '22 Dec 2026', 'New'], ['Joseph R.', 'Site survey', '21 Dec 2026', 'In progress'], ['James L.', 'General', '18 Dec 2026', 'Closed']]],
+courses: ['Courses', 'What Kenvision teaches. Dates and places are set in Intakes.', 'Add a course', 'course', ['Course', 'Category', 'Usual fee', 'Status'], [["Accounting Records Management Skills Training", "Professional & Management", "KES 85,000", "On website"], ["Advanced Supervisory Skills Certificate Course", "Professional & Management", "KES 150,000", "On website"], ["ArchiCAD Specialist Skills", "ICT & Technical", "KES 80,000", "On website"], ["Auto (Car) Electrical Systems", "Automotive", "Not set", "On website"], ["Auto (Car) Electrical Systems Skills Training", "Automotive", "KES 47,500", "On website"], ["Basic Auto Electrics, Electronics & Diagnostics Skills", "Automotive", "KES 135,000", "On website"], ["Basic Electricity Skills for Non-Electricians Skills Training", "Electrical & Power", "KES 52,000", "On website"], ["Biometric Access Control & Time Attendance", "Security Systems", "Not set", "On website"], ["Biometric Access Control Installation", "Security Systems", "KES 30,000", "On website"], ["Burglar & Intruder Alarm Specialist Installation Training", "Security Systems", "KES 15,000", "On website"], ["Burglar & Intruder Alarm Specialist Installation Training", "Security Systems", "KES 15,000", "On website"], ["CCTV Architecture, Design & Management", "Security Systems", "KES 20,000", "On website"], ["CCTV Architecture, Design & Management Skills Training", "Security Systems", "KES 20,000", "On website"], ["CCTV Architecture, Design, Installation & Maintenance Skills Training", "Security Systems", "KES 20,000", "On website"], ["CCTV Control Room Operation & Management", "Security Systems", "Not set", "On website"], ["CCTV Installation over IP & Basic Networking", "Security Systems", "Not set", "On website"], ["CCTV Installation over IP & Basic Networking Skills Training", "Security Systems", "KES 20,000", "On website"], ["CCTV System Operator & Control Room Management Skills Training", "Security Systems", "KES 30,000", "On website"], ["CCTV System Operator & Control Room Management Skills Training", "Security Systems", "KES 30,000", "On website"], ["Car Alarm, Engine Immobilizer & Tracking Systems Installation & Management Skills Training", "Automotive", "KES 48,000", "On website"], ["Car Alarm, Immobiliser & GPS Tracker Installation", "Automotive", "Not set", "On website"], ["Car Audio Systems Installation & Servicing Skills Certificate Training", "Automotive", "KES 48,000", "On website"], ["Car Engine Component Diagnostics Skills Training", "Automotive", "KES 46,000", "On website"], ["Car Engine Diagnostics Skills Training", "Automotive", "KES 47,500", "On website"], ["Car Key Programming & Duplication Skills Training", "Automotive", "KES 47,500", "On website"], ["Corporate Document Control Training", "Professional & Management", "KES 85,000", "On website"], ["ECU Programming & Remapping Skills Training", "Automotive", "KES 78,000", "On website"], ["ECU Programming & Remapping Skills Training", "Automotive", "KES 78,000", "On website"], ["Emergency Power Generator Installation & Repair", "Electrical & Power", "Not set", "On website"], ["Emergency Power Generator Repair & Maintenance Skills Training", "Electrical & Power", "KES 102,000", "On website"], ["Executive Personal and Administrative Secretaries Skills Training", "Professional & Management", "KES 85,000", "On website"], ["Executive Public Speaking & Presentation Skills", "Professional & Management", "Not set", "On website"], ["Executive Public Speaking Skills Workshop", "Professional & Management", "KES 78,000", "On website"], ["Facilities & Property Management Specialist Training", "Professional & Management", "KES 90,000", "On website"], ["Facilities Infrastructure, Maintenance and Management (FIMM) Training", "Professional & Management", "KES 150,000", "On website"], ["Fibre Optic Installation, Maintenance & Repair", "ICT & Technical", "Not set", "On website"], ["Fibre Optic Installation, Maintenance & Repair Skills Training", "ICT & Technical", "KES 51,200", "On website"], ["Fire Detection, Suppression & Alarm System Installation", "Security Systems", "KES 60,000", "On website"], ["Fire Detection, Suppression & Alarm Systems", "Security Systems", "Not set", "On website"], ["Generator Synchronisation & UPS (ComAp InteliGen 4 200)", "Electrical & Power", "Not set", "On website"], ["Generator Synchronization & UPS Management with ComAp InteliGen 4 200 Skills Training", "Electrical & Power", "KES 113,200", "On website"], ["Integrated Facilities Security Systems Installation Program", "Security Systems", "KES 59,500", "On website"], ["Integrated Facility Security Systems Installation + Electric Fencing Skills", "Security Systems", "KES 76,000", "On website"], ["Intruder & Burglar Alarm Installation", "Security Systems", "Not set", "On website"], ["Intruder Alarm System Installation Skills Training – 2026", "Security Systems", "KES 15,000", "On website"], ["Mobile Phone Repair & Maintenance Skills Training", "ICT & Technical", "KES 55,000", "On website"], ["Political Personal Assistant Training", "Professional & Management", "Not set", "On website"], ["Practical Car Engine Component Diagnostics", "Automotive", "Not set", "On website"], ["Practical ECU Programming & Remapping", "Automotive", "Not set", "On website"], ["Practical ECU Programming & Remapping Skills Training – Master Automotive Electronics", "Automotive", "KES 78,000", "On website"], ["Practical ECU Programming Skills Training – Master Automotive Electronics", "Automotive", "KES 78,000", "On website"], ["Practical Electric Fencing Specialist Skills Training – 2026", "Security Systems", "KES 18,000", "On website"], ["Premier Electric Fence Construction & Installation", "Security Systems", "Not set", "On website"], ["Total Property Security Systems Installation Course", "Security Systems", "KES 128,000", "On website"]], 0, 1],
+intakes: ['Intakes', 'Each intake is one class with dates, a fee and a number of places.', 'Add an intake', 'intake', ['Intake', 'Starts', 'Places taken', 'Fee', 'Status'], [["Mobile Phone Hardware & Software Repair Skills Training", "4 Jan 2027", "0 of 5", "KES 55,000", "Open"], ["Comprehensive CCTV Design & Installation Skills Training", "4 Jan 2027", "0 of 5", "KES 40,000", "Open"], ["Biometric Access Control Systems Installation Skills", "4 Jan 2027", "0 of 5", "KES 30,000", "Open"], ["Premier Electric Fence Construction & Installation", "4 Jan 2027", "0 of 5", "KES 18,000", "Open"], ["Fibre Optic Installation, Maintenance & Repair", "4 Jan 2027", "0 of 10", "KES 40,400", "Open"], ["CCTV Control Room Operation & Management", "4 Jan 2027", "0 of 5", "KES 30,000", "Open"], ["Practical ECU Programming & Remapping", "4 Jan 2027", "0 of 5", "USD 600", "Open"], ["Executive Training Masterplan: The High-Stakes Political Personal Assistant (Kenya Election Edition)", "18 Jan 2027", "0 of 20", "KES 85,000", "Open"], ["CCTV Architecture, Design, Installation & Management Skills Training", "18 Jan 2027", "0 of 5", "KES 30,000", "Open"], ["Auto (Car) Electrical Systems", "18 Jan 2027", "0 of 5", "USD 950", "Open"], ["Car Alarm, Immobiliser & GPS Tracker Installation", "18 Jan 2027", "0 of 5", "USD 400", "Open"], ["Emergency Power Generator Installation & Repair", "18 Jan 2027", "0 of 5", "USD 1,300", "Open"], ["Intruder Alarm System Installation Skills Training", "19 Jan 2027", "0 of 5", "KES 18,000", "Open"], ["Practical Car Engine Component Diagnostics", "25 Jan 2027", "0 of 5", "USD 790", "Open"], ["Executive Training Masterplan: The High-Stakes Political Personal Assistant (Kenya Election Edition)", "8 Feb 2027", "0 of 20", "KES 85,000", "Open"], ["Premier Electric Fence Construction & Installation Skills Training", "8 Feb 2027", "0 of 5", "KES 18,000", "Open"], ["Biometric Access Control Installation Skills Training", "8 Feb 2027", "0 of 5", "KES 30,000", "Open"], ["Fibre Optic Installation, Maintenance & Repair Skills Training", "8 Feb 2027", "0 of 10", "KES 40,400", "Open"], ["CCTV Control Room Operation, Monitoring & Management", "15 Feb 2027", "0 of 5", "KES 30,000", "Open"], ["Mobile Phone Repair & Maintenance Skills Training", "15 Feb 2027", "0 of 5", "KES 55,000", "Open"], ["Burglar & Intruder Alarm Specialist Installation Skills Training", "16 Feb 2027", "0 of 5", "KES 18,000", "Open"], ["Car Key Programming & Duplication Skills Training", "22 Feb 2027", "0 of 5", "KES 47,500", "Open"], ["Car Tracker Systems Installation & Maintenance Skills Training", "22 Feb 2027", "0 of 5", "KES 48,000", "Open"], ["Electric Fence Construction, Installation Skills Training", "3 Mar 2027", "0 of 5", "KES 18,000", "Open"], ["Car Alarm, Engine Immobilizer & Tracker Systems Installation Skills Training", "15 Mar 2027", "0 of 5", "KES 47,500", "Open"], ["Biometric Access Control Systems Installation Skills Training", "15 Mar 2027", "0 of 5", "KES 30,000", "Open"], ["CCTV Control Room Operation, Monitoring & Management Training", "15 Mar 2027", "0 of 5", "KES 30,000", "Open"], ["Fibre Optic Installation, Maintenance & Repair Skills Training", "15 Mar 2027", "0 of 10", "KES 40,400", "Open"], ["Burglar & Intruder Alarm Installation Skills Training", "17 Mar 2027", "0 of 5", "KES 15,000", "Open"], ["Mobile Phone Repair & Maintenance Skills Training", "22 Mar 2027", "0 of 5", "KES 55,000", "Open"], ["CCTV Camera System Installation & Basic Networking Skills Training", "22 Mar 2027", "0 of 5", "KES 20,000", "Open"], ["Intruder & Burglar Alarm Systems Planning & Installation Skills Training", "12 Apr 2027", "0 of 5", "KES 15,000", "Open"], ["Car Alarm, Engine Immobilizer & Tracker Systems Installation Skills Training", "12 Apr 2027", "0 of 5", "KES 48,000", "Open"], ["Biometric Access Control & Time Attendance Systems Installation Skills", "12 Apr 2027", "0 of 5", "KES 30,000", "Open"], ["CCTV Control Room Operation, Monitoring & Management Skills Training", "12 Apr 2027", "0 of 5", "KES 30,000", "Open"], ["Practical CCTV Installation & Basic Networking Skills Training", "12 Apr 2027", "0 of 5", "KES 20,000", "Open"], ["Electric Fence Construction & Installation Skills Training", "14 Apr 2027", "0 of 5", "KES 18,000", "Open"], ["Car Alarm, Immobilizer & Tracker Systems Installation & Maintenance Skills", "3 May 2027", "0 of 5", "KES 48,000", "Open"], ["CCTV Architecture, Design, Installation & Management Skills Training", "3 May 2027", "0 of 5", "KES 20,000", "Open"], ["Premier Electric Fence Construction Skills Training", "10 May 2027", "0 of 5", "KES 18,000", "Open"], ["Integrated Facility Security Systems + Electric Fence Installation & Management Skills Training", "17 May 2027", "0 of 5", "KES 83,000", "Open"], ["Car Key Programming & Duplication Skills Training", "17 May 2027", "0 of 5", "KES 49,500", "Open"], ["CCTV Camera System Installation & Basic Networking Skills Training", "14 Jun 2027", "0 of 5", "KES 30,000", "Open"], ["Executive Training Masterplan: The High-Stakes Political Personal Assistant (Kenya Election Edition)", "21 Dec 2026", "0 of 20", "KES 85,000", "Running"], ["Electric Fence Installation & Maintenance Skills Training", "21 Dec 2026", "4 of 5", "KES 15,000", "Running"], ["Biometric Access Control & Installation Skills Training", "21 Dec 2026", "0 of 5", "KES 20,000", "Running"], ["CCTV Installation over IP & Basic Networking", "14 Dec 2026", "1 of 5", "KES 20,000", "Ended"], ["Premier Electric Fence Construction & Installation", "14 Dec 2026", "3 of 5", "KES 18,000", "Ended"], ["Intruder & Burglar Alarm Installation", "9 Dec 2026", "0 of 5", "KES 15,000", "Ended"], ["Car Alarm, Immobiliser & GPS Tracker Installation", "7 Dec 2026", "0 of 5", "USD 400", "Ended"], ["Generator Synchronisation & UPS (ComAp InteliGen 4 200)", "7 Dec 2026", "0 of 8", "USD 1,300", "Ended"], ["Fire Detection, Suppression & Alarm Systems", "7 Dec 2026", "0 of 5", "USD 600", "Ended"], ["Fibre Optic Installation, Maintenance & Repair", "7 Dec 2026", "0 of 10", "KES 40,400", "Ended"], ["Executive Public Speaking & Presentation Skills", "7 Dec 2026", "0 of 20", "USD 1,500", "Ended"], ["Biometric Access Control & Time Attendance", "7 Dec 2026", "0 of 5", "KES 25,000", "Ended"]]],
+enrolments: ['Enrolments', 'Who has a place in which class.', 'Enrol a student', 'enrolment', ['Student', 'Intake', 'Came from', 'Status'], [['Faith W.', FIBRE, 'Online application', 'Waiting for payment'], ['Daniel M.', IP, 'Online application', 'Completed'], ['Grace A.', FENCE, 'Added by staff', 'Completed']]],
+students: ['Students', 'Everyone with a student account.', 'Add a student', 'student', ['Student', 'Country', 'Student number', 'Portal', 'Status'], [['Daniel M.', 'Kenya', '[Number]', 'On', 'Active'], ['Faith W.', 'Uganda', '[Number]', 'Off', 'Active'], ['Grace A.', 'Kenya', '[Number]', 'On', 'Past student']]],
+certificates: ['Certificates', 'Issue one when a student finishes a course.', 'Issue a certificate', 'certificate', ['Student', 'Course', 'Issued', 'Status'], [['Daniel M.', IP, '18 Dec 2026', 'Valid'], ['Grace A.', FENCE, '18 Dec 2026', 'Valid']]],
+resources: ['Resources', 'Notes, videos and links that students can open in their portal.', 'Add a resource', 'resource', ['Title', 'Course', 'Type', 'Status'], [['Course outline', 'CCTV Installation over IP & Basic Networking Skills Training', 'Document', 'In portal'], ['Workshop safety', 'All fencing courses', 'Video', 'Draft']]],
+announcements: ['Announcements', 'Updates that students see in their portal.', 'Write an announcement', 'announcement', ['Title', 'Sent to', 'Date', 'Status'], [['Holiday closing dates', 'All students', '20 Dec 2026', 'Sent'], ['What to bring on day one', 'One intake', 'Not sent', 'Draft']]],
+pages: ['Pages', 'The main pages of the website and the student portal.', 'Add a page', 'page', ['Page', 'Web address', 'Updated', 'Status'], [['Home', '/', '17 Dec 2026', 'On website'], ['Services', '/services', '17 Dec 2026', 'On website'], ['About Kenvision Techniks', '/about', '', 'On website'], ['Corporate training', '/corporate', '', 'On website'], ['Contact', '/contact', '', 'On website'], ['Terms, policies and FAQ', '/policies', '', 'On website'], ['Training schedule 2026/27', '/schedule', '1 Dec 2026', 'Draft'], ['Verify a certificate', '/verify', '1 Dec 2026', 'Draft'], ['Apply: your details', '/apply', '', 'Draft'], ['Payment', '/payment', '', 'Draft'], ['Booking confirmation', '/confirmation', '', 'Draft'], ['Sign in', '/login', '', 'Draft'], ['Student portal – Dashboard', '/portal', '1 Dec 2026', 'Draft'], ['Student portal – My classes', '', '1 Dec 2026', 'Draft'], ['Student portal – Payments', '', '1 Dec 2026', 'Draft'], ['Student portal – Resources', '', '1 Dec 2026', 'Draft'], ['Student portal – Certificates', '', '1 Dec 2026', 'Draft'], ['Student portal – Book a class', '', '1 Dec 2026', 'Draft']]],
+articles: ['Articles', 'Blog posts, downloads and pages brought over from the old website.', 'Write an article', 'article', ['Title', 'Type', 'Updated', 'Status'], [['Skill Acquisition: The Indispensable Hand', 'Article', '17 Dec 2026', 'On website'], ['The 5-Day Revolution: Why Shorter, Smarter Training is Beating Lengthy Learning', 'Article', '17 Dec 2026', 'On website'], ['Facilities & Property Management Specialist Training', 'Course', '17 Dec 2026', 'On website'], ['ECU Programming & Remapping Skills Training', 'Course', '17 Dec 2026', 'On website'], ['5-Day Practical ECU Programming Skills Training Program', 'Download', '17 Dec 2026', 'On website'], ['Emergency Generator Installation & Maintenance Skills', 'Event', '17 Dec 2026', 'On website'], ['Intruder Alarm System Installation Skills Training', 'Event', '17 Dec 2026', 'On website'], ['CCTV Control Room Operation & Management Skills Training – 2026', 'Page', '22 Dec 2026', 'On website'], ['CCTV Installation Over IP & Basic Networking – 2026', 'Page', '22 Dec 2026', 'On website'], ["The Modern Car: Why Today's Technicians Must Master New Automotive Technologies", "Article", "17 Dec 2026", "On website"], ["The Need for CCTV Operations & Control Room Management Skills for All Security Staff", "Article", "17 Dec 2026", "On website"], ["Electric Fence Installation: Common Mistakes & How to Avoid Them", "Article", "17 Dec 2026", "On website"], ["Generator Synchronization: Ensuring Stability in Power Grids for Emergency Services and Businesses", "Article", "17 Dec 2026", "On website"], ["Thermal CCTV Cameras: The Ultimate Solution for Enhanced Security", "Article", "17 Dec 2026", "On website"], ["Mobile Surveillance: CCTV on the Go – Your Secret Weapon for Security!", "Article", "17 Dec 2026", "On website"], ["Hikvision or Uniview: A Superiority Dance", "Article", "17 Dec 2026", "On website"], ["Burglar & Intruder Alarm Specialist Installation Training", "Course", "17 Dec 2026", "On website"], ["Car Engine Component Diagnostics Skills Training", "Course", "17 Dec 2026", "On website"], ["Basic Auto Electrics, Electronics & Diagnostics Skills", "Course", "17 Dec 2026", "On website"], ["Practical Electric Fencing Specialist Skills Training – 2026", "Course", "17 Dec 2026", "On website"], ["Integrated Facility Security Systems Installation + Electric Fencing Skills", "Course", "17 Dec 2026", "On website"], ["Executive Personal and Administrative Secretaries Skills Training", "Course", "17 Dec 2026", "On website"], ["Car Alarm, Engine Immobilizer & Tracking Systems Installation & Management Skills Training", "Course", "17 Dec 2026", "On website"], ["Car audio systems certification", "Download", "17 Dec 2026", "On website"], ["Auto-locksmith & Key Programming Skills", "Download", "17 Dec 2026", "On website"], ["Document Control & Management", "Download", "17 Dec 2026", "On website"], ["Accounting Records Management", "Download", "17 Dec 2026", "On website"], ["CCTV System Design and Planning", "Download", "17 Dec 2026", "On website"], ["Biometric Access Control & Time Attendance Installation & Management", "Download", "17 Dec 2026", "On website"], ["CCTV Operation & Control Room Management", "Download", "17 Dec 2026", "On website"], ["Fire Detection, Suppression & Alarm System Installation Training", "Event", "17 Dec 2026", "On website"], ["Basic Electricity for the Non-Electrician Skills Training", "Event", "17 Dec 2026", "On website"], ["Intruder Alarm Installation Skills Training", "Event", "17 Dec 2026", "On website"], ["Car Alarms & GPS Tracker Systems Installation Skills Training", "Event", "17 Dec 2026", "On website"], ["Biometric Access Control & Installation Skills Training", "Event", "17 Dec 2026", "On website"], ["Generators Synchronization Using Comap 4 200 & Managing Generator UPS Skills Training", "Event", "17 Dec 2026", "On website"], ["Car Key Programming & Duplication Skills Training", "Event", "17 Dec 2026", "On website"]], { All: 1100, Article: 111, Course: 259, Download: 26, Event: 105, Page: 599 }, 1],
+testimonials: ['Testimonials', 'Quotes from trainees, shown on the homepage.', 'Add a testimonial', 'testimonial', ['Person', 'Organisation', 'Status'], []],
+clients: ['Clients', 'Logos in the “Our clients” strip on the homepage.', 'Add a client', 'client', ['Client', 'Website', 'Status'], []],
+team: ['Team', 'The people in “Meet the team” on the About page.', 'Add a person', 'person', ['Name', 'Role', 'Status'], []]
+};
+LIST.history = ['Change history', 'Who changed what, and when. Only super admins can see this.', '', 'history', ['What happened', 'Who', 'When', 'Section'], []];
+const PARENT = { application: 'applications', payment: 'payments', enquiry: 'enquiries', course: 'courses', intake: 'intakes', enrolment: 'enrolments', student: 'students', certificate: 'certificates', resource: 'resources', announcement: 'announcements', page: 'pages', article: 'articles', testimonial: 'testimonials', client: 'clients', person: 'team' };
+const NEW = Object.fromEntries(Object.entries(PARENT).map(([f, k]) => [f, LIST[k][2]]));
+// records about people, money and classes are archived. Website content can be deleted for good.
+const NOUN = { application: 'application', enquiry: 'enquiry', enrolment: 'enrolment', student: 'student', intake: 'intake', course: 'course', page: 'page', article: 'item', resource: 'resource', announcement: 'announcement', testimonial: 'testimonial', client: 'client', person: 'person' };
+const KEEP = {
+application: 'It leaves the list of applications. Nothing is deleted.', enquiry: 'It leaves the list of enquiries. Nothing is deleted.', enrolment: 'It leaves the list of enrolments. Payments and certificates are kept.',
+student: 'They leave the list and can no longer open the student portal. Their payments and certificates are kept.', intake: 'It comes off the website and stops taking applications. Students already in the class keep their place.',
+course: 'It comes off the website. Intakes already set up for it keep running.', page: 'Visitors who open this address will see a “page not found” message.'
+};
+const LOSE = { article: 'It comes off the website, and links to it stop working.', resource: 'Students will no longer see it in the portal.', announcement: 'It leaves the student portal. Emails already sent stay in people’s inboxes.', testimonial: 'It comes off the website.', client: 'It comes off the website.', person: 'They come off the About page. This does not change staff sign-ins.' };
+// what to tell the student for each reason
+const WHY = { 'Not found in our account': (a) => 'We could not find your payment of ' + a + ' using the code you sent. Please check the code and send it again.', 'Wrong amount': () => 'The amount we received does not match the fee for your class. Please call us so we can sort out the difference.', 'Code already used': () => 'The payment code you sent has already been used for another booking. Please send us the code for this payment.', 'Something else': () => '' };
+const letter = (name, why, amount) => 'Hello ' + name.split(' ')[0] + ',\n\n' + WHY[why](amount) + '\n\nYour place is not confirmed yet. Call us on +254 731 983 371 if you need help.\n\nKenvision Techniks';
+// what must be filled in before saving, and how each value is checked
+const NEED = { 'payment.who': 'Add the student’s name', 'payment.intake': 'Choose the class they are paying for', 'payment.amount': 'Enter the amount', 'payment.date': 'Enter the date they paid', 'application.name': 'Add the person’s name', 'application.intake': 'Choose a class', 'intake.course': 'Choose a course', 'intake.start': 'Enter the first day', 'intake.end': 'Enter the last day', 'intake.close': 'Enter the last day to apply', 'intake.fee': 'Enter the fee', 'intake.seats': 'Enter how many people can join', 'course.name': 'Add the course name', 'enrolment.who': 'Add the student’s name', 'enrolment.intake': 'Choose a class', 'student.name': 'Add the student’s name', 'certificate.name': 'Add the student’s name', 'certificate.course': 'Choose a course', 'resource.t': 'Add a title', 'announcement.title': 'Add a title', 'page.t': 'Add the page name', 'article.t': 'Add a title', 'testimonial.n': 'Add their name', 'client.n': 'Add the client’s name', 'person.n': 'Add their name', 'details.brand': 'Add the business name', 'details.em': 'Add the main email', 'details.ph': 'Add the main phone number', 'pay.mh': 'Enter the number of hours', 'limits.ah': 'Enter the number of hours', 'limits.eh': 'Enter the number of hours', 'me.n': 'Add your name', 'me.e': 'Add your email' };
+const isMail = (x) => /^[^\s@,]+@[^\s@,]+\.[^\s@,]+$/.test(x), num = (x) => Number(String(x).replace(/,/g, ''));
+const day = (x) => { const m = /^(\d{1,2}) ([A-Z][a-z]{2}) (\d{4})$/.exec(String(x).trim()); if (!m) return NaN; const at = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].indexOf(m[2]), d = new Date(Number(m[3]), at, Number(m[1])); return at >= 0 && d.getDate() === Number(m[1]) ? d.getTime() : NaN; };
+const MAILS = ['student.email', 'application.email', 'details.em', 'details.tem', 'emails.fe', 'emails.rt', 'me.e'], NUMS = ['payment.amount', 'intake.fee', 'intake.seats', 'course.fee', 'pay.mh', 'limits.ah', 'limits.eh'], DAYS = ['payment.date', 'intake.start', 'intake.end', 'intake.close'], LINKS = ['details.map', 'social.fb', 'social.tw', 'social.ig', 'social.yt', 'social.tt'];
+const GOOD = ['Confirmed', 'Open', 'On website', 'Active', 'Valid', 'Sent', 'Completed', 'In portal'], WAIT = ['New', 'To confirm', 'Waiting for payment', 'Payment sent', 'In progress', 'Running'];
+const CATS = ['Security Systems', 'Automotive', 'Electrical & Power', 'ICT & Technical', 'Professional & Management'], CUR = ['KES', 'USD'];
+const money = (x) => { const m = /^(KES|USD) (.+)$/.exec(x || ''); return m ? [m[1], m[2]] : ['KES', '']; };
+const SEARCH = ['Search and sharing', [['mt', 'Title in search results', '', 'w', 'Leave empty to use the page title.'], ['md', 'Description', '', 'a'], ['mi', 'Photo when shared', '', 'u']]];
+const CTA = ['Closing banner', ['Build skills you can use.', 'Find an upcoming intake or speak to us about training for your team.', 'View training schedule', 'Talk to us']];
+// section: [name, [heading, text, first button, second button], list title, list, note]
+const SECTIONS = {
+Home: [['Top banner', ['We frown at paper hunters. We smile at skill seekers.', 'Hands-on technical training in security systems, automotive electronics, power and ICT.', 'Explore the schedule', 'Corporate training'], '', '', '', 'make-v4-hero-poster.jpg'], ['Next intakes', ["See what's running, when, and what it costs"], '', '', 'Shows the next 3 classes from Intakes.'], ['Services', ['Security and smart infrastructure, designed and installed', 'The same engineers who teach our courses install systems for institutions across East and Southern Africa.'], '', '', '', 'make-v4-svc-control-room.jpg'], ['Steps', ['From the schedule to your certificate in four steps'], 'Steps, one per line', 'Pick an intake: Browse by month, discipline and venue.\nApply and pay: Apply online, then pay by M-Pesa.\nGet your portal login: Once your payment is confirmed, we email you a link to set your password.\nTrain and get certified: Access course materials and issued certificates in your portal.'], ['Disciplines', ['Five disciplines. One hands-on way of teaching.'], 'Disciplines, one per line', 'Security Systems: CCTV, access control, intruder and fire alarms, and electric fencing.\nAutomotive: Auto electrics, engine diagnostics, ECU programming, car keys, alarms and trackers.\nElectrical & Power: Generators, synchronisation, UPS systems and basic electricity.\nICT & Technical: Fibre optic installation and mobile phone repair.\nProfessional & Management: Public speaking, executive assistance, supervision and facilities management.'], ['Clients', ['Our clients'], '', '', 'Logos come from Clients. None added yet.'], ['Testimonials', ['From our trainees'], '', '', 'Quotes come from Testimonials. None added yet.'], CTA],
+Services: [['Top banner', ['Security and smart infrastructure, designed and installed', 'Talk to our engineering team about your site, requirements and existing systems.']], ['Services', ['What we install'], 'Services, one per line', 'CCTV & control rooms: Camera systems planned around your site, with recording, remote viewing and full control rooms.\nAccess control & biometrics: Card, keypad and fingerprint readers, electric locks and time attendance for one door or a whole building.\nFire detection & alarms: Smoke and heat detectors, call points, sounders and control panels, installed, tested and maintained.\nIntrusion & perimeter protection: Intruder alarms with motion sensors, door contacts, panic buttons and sirens.\nElectric fencing: Electric fences for walls and perimeters, with the energiser, earthing and warning signs done properly.\nGenerators, synchronisation & UPS: Standby generators, synchronising panels and UPS systems, with servicing and repairs.'], ['Site survey form', ['Tell us about your site'], '', '', 'Messages arrive in Enquiries as “Site survey”.']],
+'About Kenvision Techniks': [['Top banner', ['Train. Equip. Perfect.', 'Technical training and engineering services, grounded in practical work.']], ['Two pillars', ['Two pillars. One practical approach.', 'Kenvision combines hands-on technical training with security and infrastructure services.']], ['Team', ['Meet the team'], '', '', 'People come from Team. None added yet.'], CTA],
+'Corporate training': [['Top banner', ['Practical skills for your whole team', 'Choose a scheduled intake or discuss a dedicated session built around your equipment and team.']], ['Options', ['Two ways to train'], 'Options, one per line', 'Join a scheduled intake: Book places on our published schedule.\nA dedicated session: Discuss your team size, location and training objectives.'], ['Steps', ['How it works'], 'Steps, one per line', 'Tell us what you need: Share your objectives, team size and preferred dates.\nAgree the training plan: Our team will discuss content, location and a quote.\nTrain your team: Build practical skills with guided instruction.'], ['Team training form', ['Request team training'], '', '', 'Messages arrive in Enquiries as “Team training”.']],
+Contact: [['Top banner', ['Talk to us', 'Questions about a course, a booking or your site? Our team can help.']], ['Contact form', ['Send a message'], '', '', 'Messages arrive in Enquiries as “General”.']],
+'Terms, policies and FAQ': [['Top banner', ['Booking policies & FAQ', 'How booking, payment, attendance and refunds work.']], ['Policies', ['Booking information'], 'Policies', 'Registration\nPayment\nAttendance\nChanges, cancellations and refunds'], ['Questions', ['Frequently asked questions'], 'Questions, one per line', 'When do I receive portal access?\nCan my company book a team?']]
+};
+// field: [id, label, value, kind, help, options]
+const FORMS = {
+application: (r) => ({ Applicant: [['Contact person', [['name', 'Full name', r[0]], ['phone', 'Phone', ''], ['email', 'Email', ''], ['country', 'Country', ''], ['org', 'Organisation', '', '', 'If a company is paying'], ['ref', 'How they heard about Kenvision', '']]], ['People attending', [['att', 'One person per line', '', 'a', 'Name, email and phone. Leave empty if it is only the contact person.']]]], 'Class and payment': [['Class', [['intake', 'Intake', r[1], 'w'], ['ok', 'Agreed to the booking policies', !!r[0], 't']]], ['Payment', [['pm', 'How they will pay', 'M-Pesa', 'p', '', ['M-Pesa', 'PayPal or card', 'Bank transfer', 'Cash at the office']], ['code', 'M-Pesa code', ''], ['ps', 'Payment', r[3] === 'Confirmed' ? 'Paid' : 'Not paid yet', 'p', '', ['Not paid yet', 'Paid', 'Failed', 'Refunded']]]]], Progress: [['Progress', [['st', 'Status', r[3] || 'New', 'p', '', ['New', 'Reviewing', 'Waiting for payment', 'Payment sent', 'Confirmed', 'Rejected', 'Cancelled']], ['note', 'Notes', '', 'a', 'Only staff see this.']]]] }),
+payment: (r) => { const [c, n] = money(r[3]); return { Payment: [['Who is paying', [['who', 'Student', r[0], '', 'Start typing a name'], ['intake', 'Intake', r[1], '', 'Fills in the fee and currency for you']]], ['Payment', [['method', 'How did they pay?', r[2] || 'M-Pesa', 'p', '', ['M-Pesa', 'Bank transfer', 'Cash', 'Card', 'PayPal']], ['cur', 'Currency', c, 'p', '', CUR], ['amount', 'Amount', n], ['date', 'Date paid', '22 Dec 2026'], ['code', 'M-Pesa code or bank reference', '', 'w', 'Copy it from the payment message. Not needed for cash.'], ['rec', 'Receipt', '', 'u', 'Optional. A photo or screenshot.'], ['note', 'Notes', '', 'a', 'Only staff see this.']]]] }; },
+enquiry: (r) => ({ Message: [['Who wrote', [['from', 'Name', r[0], 'r'], ['org', 'Organisation', '[Organisation]', 'r'], ['em', 'Email', '[Email]', 'r'], ['ph', 'Phone', '[Phone]', 'r']]], ['What they need', [['type', 'Type', r[1], 'r'], ...(r[1] === 'Team training' ? [['n', 'People to train', '[Number]', 'r']] : r[1] === 'Site survey' ? [['loc', 'Site location', '[Location]', 'r'], ['sv', 'Services wanted', '[Services]', 'r']] : []), ['msg', 'Message', '[Their message]', 'r'], ['st', 'Status', r[3] || 'New', 'p', '', ['New', 'In progress', 'Closed']]]]] }),
+course: (r) => { const d = COURSE[r[0]] || ['', '']; return { 'About the course': [['Course', [['name', 'Course name', r[0], 'w'], ['cat', 'Category', r[1] || '', 'p', '', CATS], ['sum', 'Short summary', d[0], 'a', 'One or two sentences. Shown on course cards.'], ['desc', 'Full description', '', 'a'], ['img', 'Photo', '', 'u']]]], 'Fee and format': [['Fee and format', [['fee', 'Usual fee in KES', money(r[2])[1], '', 'Each intake can set its own fee, in KES or USD.'], ['len', 'Length', r[2] === 'Not set' && !/^Political/.test(r[0]) ? '5 days' : ''], ['mode', 'How it is taught', 'In person', 'p', '', ['In person', 'Online', 'Hybrid']], ['tags', 'Tags', '', 'w', 'Separate with commas.']]]], 'What students learn': [['What students will learn', [['out', 'One point per line', d[1], 'a']]]], 'Show on website': [['Where it shows', [['on', 'Show on the website', !!r[0], 't'], ['home', 'Feature on the homepage', false, 't']]], SEARCH] }; },
+intake: (r) => { const e = ENDS[r[0] + '|' + r[1]] || [], d = /^(4|18) Jan/.test(r[1] || '') && DET[r[0]] || ['', '', e[0], e[1]], [c, n] = money(r[3]); return { 'Dates and places': [['Class', [['course', 'Course', r[0], 'w', 'Start typing a course name'], ['code', 'Class code', d[0]], ['venue', 'Venue', d[4] || HOME], ['partner', 'Partner', d[8], 'w', 'Optional. For example, Run with Beam Auto.']]], ['Dates', [['start', 'Starts', r[1], '', 'Day first, for example 4 Jan 2027'], ['end', 'Ends', d[2]], ['close', 'Last day to apply', d[3]], ['hours', 'Daily hours', d[9] || (d[0] ? DAY : '')], ['len', 'Length', d[1]]]], ['Fee and places', [['cur', 'Currency', c, 'p', '', CUR], ['fee', 'Fee', n], ['seats', 'Number of places', r[2] ? r[2].split(' of ')[1] : ''], ['taken', 'Places taken', r[2] || '0', 'r']]]], 'Class page': [['What students read', [['over', 'Overview', d[5], 'a'], ['aud', 'Who it is for', d[6], 'a'], ['req', 'What they need first', d[7], 'a'], ['img', 'Photo', '', 'u', 'Leave empty to use the course photo.']]]], 'Daily plan and policies': [['Daily plan', [['plan', 'One day per line', '', 'a', 'For example, Day 1: Site survey and camera types']]], ['What is included', [['inc', 'One item per line', '', 'a']]], ['Booking policies', [['pol', 'One policy per line', '', 'a', 'Leave empty to use the ones on the policies page.']]]] }; },
+enrolment: (r) => ({ Place: [['Place in class', [['who', 'Student', r[0]], ['intake', 'Intake', r[1]], ['src', 'Came from', r[2] || 'Added by staff', 'r'], ['st', 'Status', r[3] || 'Waiting for payment', 'p', '', ['Waiting for payment', 'Confirmed', 'In progress', 'Completed', 'Cancelled']]]]], 'Joining details': [['What the student sees', [['tr', 'Trainer', ''], ['attn', 'Attendance, %', ''], ['join', 'Joining instructions', '', 'a'], ['bring', 'What to bring', '', 'a']]]] }),
+student: (r) => ({ Details: [['Student', [['name', 'Full name', r[0]], ['email', 'Email', ''], ['phone', 'Phone', ''], ['num', 'Student number', r[2]], ['org', 'Organisation', ''], ['country', 'Country', r[1]], ['st', 'Status', r[4] || 'Active', 'p', '', ['Active', 'Inactive', 'Suspended', 'Past student']], ['note', 'Notes', '', 'a', 'Only staff see this.']]]], 'Portal access': [['What they can do in the portal', [['pa', 'Portal access', r[3] === 'On' ? 'On' : 'Off', 'p', '', ['Off', 'On', 'Suspended']], ['exp', 'Access ends on', ''], ['bal', 'Balance to pay', ''], ['bk', 'Can book classes', true, 't'], ['dl', 'Can download certificates', true, 't'], ['cs', 'Courses they can open', '', 'w'], ['ex', 'Extra resources', '', 'w'], ['an', 'Access note', '', 'a']]]] }),
+certificate: (r) => ({ Certificate: [['Certificate', [['name', 'Student', r[0]], ['course', 'Course', r[1]], ['date', 'Date issued', r[2] || '22 Dec 2026'], ['num', 'Certificate code', '[Code]', '', 'Printed under the QR code'], ['file', 'Certificate file', '', 'u'], ['st', 'Status', r[3] || 'Valid', 'p', 'A cancelled certificate fails the check on the website.', ['Valid', 'Cancelled']]]]] }),
+resource: (r) => ({ Resource: [['Resource', [['t', 'Title', r[0]], ['c', 'Course', r[1]], ['d', 'Description', '', 'a'], ['ty', 'Type', r[2] || 'Document', 'p', '', ['Document', 'Video', 'Link', 'Image']], ['f', 'File', '', 'u'], ['l', 'Or a link', '', 'w'], ['on', 'Show in the student portal', r[3] === 'In portal', 't']]]] }),
+announcement: (r) => ({ Announcement: [['Announcement', [['title', 'Title', r[0], 'w'], ['body', 'Message', '', 'a'], ['to', 'Send to', r[1] || 'All students', 'p', '', ['All students', 'One intake', 'One course']], ['which', 'Which intake or course', '', 'w', 'Only needed if it is not for everyone.'], ['mail', 'Also send by email', false, 't']]]] }),
+page: (r) => ({ Sections: [['Page', [['t', 'Page name', r[0]], ['nl', 'Name in menus', '', '', 'Leave empty to use the page name.']]]], 'Address and search': [['Web address', [['u', 'Address', r[1], 'w', 'Changing this also redirects the old address.']]], SEARCH] }),
+article: (r) => ({ Content: [['Content', [['t', 'Title', r[0], 'w'], ['ty', 'Type', r[1] || 'Article', 'p', '', ['Article', 'Course', 'Event', 'Download', 'Page']], ['in', 'Short introduction', '', 'a', 'Shown under the title, on cards and in search results.'], ['img', 'Main photo', '', 'u'], ['b', 'Page content', '', 'a', 'Everything visitors see on the page is edited here.'], ['dl', 'Files to download', '', 'u']]]], 'Dates and booking': [['For events and classes', [['s', 'Starts', ''], ['e', 'Ends', ''], ['f', 'Fee', ''], ['v', 'Venue', ''], ['a', 'Address', '', 'w'], ['i', 'Linked intake', '', 'w', 'Sends the Book button to this class.'], ['bd', 'Label', '', '', 'For example, New']]]], 'Address and search': [['Web address', [['u', 'Address', '', 'w'], ['to', 'Send visitors to another page', '', 'w', 'Optional.']]], SEARCH] }),
+testimonial: (r) => ({ Testimonial: [['Testimonial', [['q', 'What they said', '', 'a'], ['n', 'Name', r[0]], ['o', 'Organisation', ''], ['p', 'Photo', '', 'u'], ['on', 'Show on the website', true, 't']]]] }),
+client: (r) => ({ Client: [['Client', [['n', 'Name', r[0]], ['w', 'Website', ''], ['l', 'Logo', '', 'u'], ['on', 'Show on the website', true, 't']]]] }),
+person: (r) => ({ Person: [['Person', [['n', 'Name', r[0]], ['r', 'Role', ''], ['b', 'About them', '', 'a'], ['p', 'Photo', '', 'u'], ['on', 'Show on the website', true, 't']]]] })
+};
+const SET = {
+details: ['Website details', [['Business', [['brand', 'Business name', 'Kenvision Techniks'], ['map', 'Google Maps link', 'https://g.page/Kenvision?share'], ['addr', 'Address', 'Q7–Q9 Feliz Building, Kahawa Sukari Avenue, Nairobi', 'w']]], ['Contacts', [['em', 'Main email', 'info@kenvisiontechniks.com'], ['ph', 'Main phone', '+254 725 579 251'], ['tem', 'Training email', 'ken_trainers@kenvisiontechniks.com'], ['tph', 'Training phone', '+254 731 983 371']]]]],
+menu: ['Menu', [['Menu button', [['bl', 'Button text', 'Shop for a Course Now!'], ['bh', 'Opens page', '/course-galley/shop/']]], ['Links at the bottom of the training menu', [['f1', 'First link', 'Full training schedule with dates and fees'], ['f1h', 'Opens page', '/schedule'], ['f2', 'Second link', '2027 Course charges'], ['f2h', 'Opens page', '/course-galley/shop/']]]]],
+footer: ['Footer', [['Footer text', [['ft', 'Short description', 'Train. Equip. Perfect. Practical technical training in security systems, automotive electronics, power and ICT.', 'a'], ['cp', 'Copyright line', '© 2026 Kenvision Techniks Ltd · Reg. No. C.140996', 'w']]], ['Links, one per line', [['c1', 'Training', 'Training schedule\nCorporate training\nStudent login\nVerify certificate\nCourses, articles & downloads', 'a'], ['c2', 'Company', 'Services\nAbout\nContact', 'a'], ['c4', 'Explore Kenvision', 'Home\n2027 Training Schedules\nProducts\nUser Downloads', 'a'], ['c3', 'Legal', 'Policies & FAQ\nTerms and conditions\nPrivacy statement', 'a']]], ['Videos and courses, one per line', [['vd', 'Training videos', 'CCTV Control Room Training\nFinancial / Accounts Records Management\nFoundational CCTV Skills Training\nCCTV Design & Architecture Training', 'a'], ['fc', 'Featured courses', 'Generator Synchronization & UPS Management with ComAp InteliGen 4 200 Skills Training\nFacilities & Property Management Specialist Training\nECU Programming & Remapping Skills Training\nBiometric Access Control Installation\nFacilities Infrastructure, Maintenance and Management (FIMM) Training', 'a']]]]],
+social: ['Social', [['Accounts', [['ha', 'Handle shown on the site', '@Ken_Trainers'], ['fb', 'Facebook', 'https://facebook.com/Kenvision'], ['tw', 'Twitter', 'https://twitter.com/Ken_Trainers'], ['ig', 'Instagram', 'https://www.instagram.com/kenvisiontrainer/'], ['yt', 'YouTube', 'https://www.youtube.com/channel/UCrNzLYf4dMWZWL56bJh6Dwg'], ['tt', 'TikTok', 'https://www.tiktok.com/@kenvisiontrainers']]]]],
+announce: ['Banner', [['Bar above the menu', [['on', 'Show it on the website', false, 't'], ['tx', 'Announcement text', '', 'w'], ['ln', 'Opens page', '', 'w', 'Optional']]]]],
+pay: ['Payments', [['M-Pesa', [['mt', 'Payment type', 'Phone', 'p', '', ['Phone', 'Till', 'Paybill']], ['mn', 'M-Pesa number', 'TO CONFIRM'], ['ma', 'Account name', 'TO CONFIRM'], ['mr', 'What to enter as the reference', 'Use your application reference'], ['mh', 'Hours to confirm a payment', '24'], ['mi', 'Extra instructions', '', 'a', 'Optional. Shown under the M-Pesa details.']]]]],
+emails: ['Emails', [['Emails to students', [['fn', 'Sender name', ''], ['fe', 'Sender email', ''], ['rt', 'Replies go to', '']]], ['Emails to staff', [['sn', 'Send notifications to', 'ken_trainers@kenvisiontechniks.com', 'w', 'Separate several addresses with commas.']]]]],
+limits: ['Time limits', [['Hours before something is late', [['ah', 'New applications', '24'], ['eh', 'New enquiries', '48', '', 'The limit for payments is in the Payments tab.']]]]],
+search: ['Search', [['Used when a page has no text of its own', [['st', 'Title', 'Kenvision Techniks — Train. Equip. Perfect.', 'w'], ['sd', 'Description', 'Hands-on technical training and smart infrastructure services in Kenya and across the region.', 'a'], ['si', 'Photo when shared', 'make-v4-hero-poster.jpg', 'u']]]]],
+redirect: ['Redirects', [['Send an old address to a new page', [['rf', 'Old address', '', '', 'For example, /old-page'], ['rt2', 'New page', '']]], ['Already set up', [['rn', 'Page redirects', 'None yet', 'r'], ['rl', 'Files from the old website', '1,347 old links kept working automatically', 'r']]]]],
+code: ['Code', []]
+};
+const PRO = {
+me: ['My details', [['About you', [['n', 'Full name', 'Kenvision Admin'], ['p', 'Phone', ''], ['e', 'Sign-in email', 'admin@example.com', '', 'We will email you to confirm a change.'], ['r', 'Role', 'Super admin', 'r']]]]],
+pass: ['Password', [['Change your password', [['o', 'Current password', '', 'k'], ['w', 'New password', '', 'k', 'At least 12 characters']]], ['Signed-in devices', [['d', 'This browser', 'Active now', 'r']]]]],
+look: ['Appearance', [['Colours', [['theme', 'Mode', '', 'p', 'Only changes what you see.', ['Light', 'Dark']]]]]],
+note: ['Notifications', [['Email me when', [['n1', 'A payment is waiting to be confirmed', true, 't'], ['n2', 'Someone applies for a class', true, 't'], ['n3', 'A new enquiry comes in', true, 't'], ['n4', 'An intake is full', false, 't']]]]]
+};
+// notification: [id, day, icon, title, detail, button, screen, row, already read]
+const P = LIST.payments[5], A = LIST.applications[5];
+const NOTES = [
+['n1', 'Today', 'payments', 'Faith W. paid KES 40,400 by M-Pesa', FIBRE + ' · 9:42 AM', 'Check payment', 'payment', P[0]],
+['n8', 'Today', 'payments', 'Omar S. paid USD 600 by PayPal', ECU + ' · 8:50 AM', 'Check payment', 'payment', P[1]],
+['n2', 'Today', 'enquiries', 'Mercy T. asked about team training', 'From the team training form · 8:15 AM', 'View', 'enquiry', LIST.enquiries[5][0]],
+['n3', 'Yesterday', 'payments', 'Peter N. paid KES 40,000 by bank transfer', CCTV + ' · 4:30 PM', 'Check payment', 'payment', P[2]],
+['n4', 'Yesterday', 'applications', 'Achieng O. applied for a class', CCTV + ' · 2:05 PM', 'Review', 'application', A[0]],
+['n5', 'Yesterday', 'applications', 'Brian K. applied for a class', PHONE + ' · 11:20 AM', 'Review', 'application', A[1]],
+['n6', 'Earlier', 'intakes', 'Applications for 7 classes close on 30 Dec', 'All start on 4 Jan 2027 · 20 Dec', 'See intakes', 'intakes', null, true],
+['n7', 'Earlier', 'announcements', 'Your announcement was sent', 'Holiday closing dates, to all students · 20 Dec', 'View', 'announcement', LIST.announcements[5][0], true]
+];
+// example clock: 1 PM on 22 Dec 2026. Second value is hours waited so far.
+const WAITED = { 'Peter N.': ['Yesterday, 4:30 PM', 20.5], 'Omar S.': ['Today, 8:50 AM', 4.17], 'Faith W.': ['Today, 9:42 AM', 3.3], 'Brian K.': ['Yesterday, 11:20 AM', 25.67], 'Achieng O.': ['Yesterday, 2:05 PM', 22.92], 'Mercy T.': ['Today, 8:15 AM', 4.75] };
+// example change history: [what, who, when, section, form, row]
+const BOSS = 'Kenvision Admin', O1 = 'Office staff 1', O2 = 'Office staff 2';
+// example classes: who is in them, and the days each person came (1) or missed (0)
+const FENCE_NOW = 'Electric Fence Installation & Maintenance Skills Training';
+const CLASS = {
+[FENCE_NOW + '|21 Dec 2026']: { 'Amina H.': [1], 'Kevin O.': [1], 'Lucy N.': [1], 'Victor M.': [0] },
+[FENCE + '|14 Dec 2026']: { 'Grace A.': [1, 1, 1, 1, 1], 'Hassan J.': [1, 1, 1, 1, 1], 'Ruth C.': [1, 1, 0, 1, 1] },
+[IP + '|14 Dec 2026']: { 'Daniel M.': [1, 1, 1, 1, 1] }
+};
+LIST.enrolments[5].push(...['Amina H.', 'Kevin O.', 'Lucy N.', 'Victor M.'].map((n) => [n, FENCE_NOW, 'Online application', 'In progress']), ...['Hassan J.', 'Ruth C.'].map((n) => [n, FENCE, 'Online application', 'Completed']));
+LIST.students[5].push(...['Amina H.', 'Hassan J.', 'Kevin O.', 'Lucy N.', 'Ruth C.', 'Victor M.'].map((n) => [n, 'Kenya', '[Number]', 'On', 'Active']));
+const TODAY = '22 Dec 2026', DN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const say = (t) => { const d = new Date(t); return d.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + ' ' + d.getFullYear(); };
+const addDays = (t, n) => { const d = new Date(t); d.setDate(d.getDate() + n); return d.getTime(); }, gap = (a, b) => Math.round((b - a) / 864e5);
+// training days, Monday to Friday
+const teachDays = (a, b) => { const out = []; for (let t = a; t <= b && out.length < 200; t = addDays(t, 1)) if (![0, 6].includes(new Date(t).getDay())) out.push(t); return out; };
+const LOG = [
+['Changed Joseph R.’s enquiry from New to In progress', O1, 'Yesterday, 3:20 PM', 'Enquiries', 'enquiry', LIST.enquiries[5][1]],
+['Sent the announcement “Holiday closing dates”', O1, '20 Dec 2026, 10:05 AM', 'Announcements', 'announcement', LIST.announcements[5][0]],
+['Closed James L.’s enquiry', O1, '19 Dec 2026, 9:30 AM', 'Enquiries', 'enquiry', LIST.enquiries[5][2]],
+['Issued a certificate to Grace A.', O1, '18 Dec 2026, 4:45 PM', 'Certificates', 'certificate', LIST.certificates[5][1]],
+['Issued a certificate to Daniel M.', O1, '18 Dec 2026, 4:40 PM', 'Certificates', 'certificate', LIST.certificates[5][0]],
+['Changed the text on the Home page', O2, '17 Dec 2026, 11:15 AM', 'Pages', 'page', LIST.pages[5][0]],
+['Confirmed Grace A.’s payment of KES 18,000', BOSS, '10 Dec 2026, 2:40 PM', 'Payments', 'payment', LIST.payments[5][4]],
+['Confirmed Daniel M.’s place in the class', BOSS, '9 Dec 2026, 10:15 AM', 'Applications', 'application', LIST.applications[5][3]],
+['Confirmed Daniel M.’s payment of KES 20,000', BOSS, '9 Dec 2026, 10:12 AM', 'Payments', 'payment', LIST.payments[5][3]]
+].map(([what, who, when, sec, form, src]) => ({ what, who, when, sec, form, src, detail: [] }));
+// Example figures for July to December 2026. December matches the example payments, applications and students. Class places use the real intakes.
+const MONTHS = ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const FIG = {
+usd: [600, 1350, 400, 1900, 950, 0],
+method: { 'M-Pesa': [130000, 180000, 150000, 201000, 168500, 20000], 'Bank transfer': [52000, 70000, 60000, 90000, 66000, 0], Cash: [30000, 36500, 38000, 40000, 40000, 18000] },
+paid: [15, 19, 16, 24, 19, 2], placed: [14, 18, 15, 23, 18, 1],
+heard: { 'A friend or colleague': [9, 12, 10, 15, 11, 2], Google: [7, 9, 8, 11, 9, 1], 'Social media': [5, 7, 6, 8, 6, 1], 'Studied here before': [3, 3, 3, 4, 3, 0] },
+certs: [13, 17, 14, 20, 15, 2],
+country: { Kenya: [10, 13, 11, 16, 13, 2], Uganda: [1, 2, 2, 2, 2, 0], 'South Sudan': [1, 1, 1, 2, 1, 0], 'Other countries': [1, 1, 1, 1, 1, 0] },
+type: { General: [10, 12, 10, 14, 11, 1], 'Team training': [4, 5, 5, 6, 5, 1], 'Site survey': [4, 5, 4, 6, 5, 1] }
+};
+const REPORTS = { income: 'Income', places: 'Class places', apps: 'Applications', learners: 'Students', asks: 'Enquiries' };
+const MODS = ['Applications', 'Payments', 'Enquiries', 'Courses and intakes', 'Students and enrolments', 'Certificates', 'Announcements', 'Resources', 'Website content', 'Reports'];
+const ROLES = { Registrar: [0, 2, 3, 4, 5, 6, 7], Finance: [0, 1, 9], Editor: [2, 8] };
+let uid = 0;
+const N = (l, h, k) => ({ id: ++uid, l, h, k: k || [] });
+const T1 = '/training-programs/', PP = T1 + 'yr-2026-property-physical-security-courses/', CA = T1 + 'computerized-auto-attention-skills/', AP = T1 + 'alternative-power-equipment-maintenance-skills/';
+const MENU = [
+N('Home', '/', [N('Welcome', '/home-page/you-are-here/welcome/'), N('Vision for Kenya. Vision for our Globe', '/home-page/you-are-here/'), N('About us', '/home-page/you-are-here/about-us/', [N('Our Contacts', '/contact'), N('Our Business Profile', '/home-page/you-are-here/about-us/our-business-profile/'), N('Profile', '/login?next=/portal')]), N('Into the future…..', '/')]),
+N('2027 Training Schedules', T1, [
+N('YR 2027: Property Physical Security Courses', PP, [N('YR 2027: Electric Fence Construction & Installation Skills Schedule', PP + 'electric-fencing-skills-training-schedule-2025/'), N('YR 2027: Fire Detection & Suppression System Skills', PP + 'fire-detection-suppression-system-installation-management/'), N('YR 2027: Access Control & Time Attendance', PP + 'access-control-time-attendance/'), N('YR 2027: CCTV Installation Over IP & Basic Networking', PP + '2026-cctv-installation-over-ip-basic-networking/'), N('YR 2027: CCTV Control Room Operation & Management Skills Training', PP + 'cctv-control-room-operation-management/'), N('YR 2027: Intruder/Burglar Alarm Installation & Management Skills', T1 + 'intruder-burglar-alarm-installation-management-skills/'), N('YR 2027: Integrated Facilities Security Systems Installation & Management', PP + 'yr-2026-3-integrated-facilities-security-systems-installation-management/')]),
+N('YR 2027: Mobile Phone Repair Skills Training', T1 + 'yr-2026-mobile-phone-repair-skills-training/', [N('Mobile Phone Repair Skills Training – March, 2026', '/event/mobile-phone-repair-skills-training/'), N('Mobile Phone Repair & Maintenance Skills Training -June/Sept', '/event/mobile-phone-repair-maintenance-skills-training-mar-27/'), N('Mobile Phone Repair & Maintenance Skills Training – Jan, 2026', '/event/mobile-phone-repair-maintenance-skills-training/'), N('Mobile Phone Repair & Maintenance Skills Training', '/product/mobile-phone-repair-maintenance-skills-training/')]),
+N('YR 2027: Fibre Optic Installation, Repair & Maintenance SKills', '/yr-2026-fibre-optic-installation-repair-maintenance-skills/', [N('Fibre Optic Installation, Maintenance & Repair Skills Training & Mar 2027', '/event/fibre-optic-installation-maintenance-repair-skills-training/'), N('Fibre Optic Installation, Maintenance & Repair Skills Training:- Apr 2027', '/event/fibre-optic-installation-maintenance-repair-skills-training-oct-2026/'), N('Fibre Optic Installation, Maintenance & Repair Skills Training & May, 2027', '/event/fibre-optic-installation-maintenance-repair-skills/'), N('Fibre Optic Installation, Maintenance & Repair Skills Training- Jun, 2027', '/event/fibre-optic-installation-maintenance-repair-skills-training-2/'), N('Fibre Optic Installation, Maintenance & Repair Skills Training & Jul, 2027', '/event/fibre-optic-skills/')]),
+N('YR 2027: Computerized Auto Skills', CA, [N('YR 2027: Car Key programming & Duplication Skills', CA + 'car-key-programming-duplication-skills-jan-june-2026/'), N('YR 2027: Car Alarms & GPS Tracker Systems Installation Skills', CA + 'jan-dec-2026-auto-security-safety-systems-installation-maintenance-skills/'), N('YR 2027: Auto Engine Diagnostics Skills Trainings', CA + 'auto-diagnosis-security-courses-2026/'), N('YR 2027: ECU programming & Remapping Skills Training', CA + 'ecu-programming-remapping-skills-training/'), N('YR 2027: Auto Electrical Systems – Diagnosis, Repair & Maintenance Skills Training', CA + 'auto-electrical-systems-diagnosis-repair-maintenance-skills-training/')]),
+N('YR 2027: Alternative Power Maintenance Skills', AP, [N('YR 2027: Basic Electricity Skills for Non-electricians', AP + 'basic-electricity-skills-for-non-electricians/'), N('YR 2027: Emergency Generator Maintenance Skills', AP + 'emergency-generator-installation-repair-maintenance-skills/'), N('YR 2026/7: Generator Synchronization & UPS Management Skills Training', AP + 'yr-2026-generator-synchronization-ups-management-skills-training/')])]),
+N('Products', '/products/', [N('All products', '/products/'), N('2027 Course charges', '/course-galley/shop/')]),
+N('User Downloads', '/user-services/'),
+N('More', '#', [N('Corporate training', '/corporate'), N('Security services', '/services'), N('Blog and articles', '/blog/'), N('Library search', '/library'), N('Verify a certificate', '/verify'), N('Policies and FAQ', '/policies'), N('Contact us', '/contact')])
+];
+// find an item anywhere in the menu and change the list it sits in
+const alter = (xs, id, fn) => { const i = xs.findIndex((x) => x.id === id); return i >= 0 ? fn(xs.slice(), i) : xs.map((x) => x.k.length ? { ...x, k: alter(x.k, id, fn) } : x); };
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { theme: null, screen: null, row: null, tab: null, narrow: false, navOpen: false, q: '', filter: 'All', d: {}, dirty: false, msg: '', open: [], order: null, extra: 0, page: 1, size: 10, pic: '', picErr: '', allTodo: false, shut: [], span: 3, who: 1, read: NOTES.filter((n) => n[8]).map((n) => n[0]), menu: MENU, saved: {}, ch: {}, err: {}, snap: null, over: [], arch: [], gone: [], added: {}, day: null, picks: null, log: [], dlg: null,
+crew: [{ id: 0, name: BOSS, ini: 'KA', role: 'Super admin', acc: [] }, { id: 1, name: O1, ini: 'O1', role: 'Registrar', acc: ROLES.Registrar }, { id: 2, name: O2, ini: 'O2', role: 'Editor', acc: ROLES.Editor }] };
+const demo = this.props.demo, P1 = LIST.payments[5][0], why = 'Not found in our account';
+if (demo === 'reject') Object.assign(this.state, { row: P1, from: 'payments', dlg: { kind: 'reject', d: { why, msg: letter(P1[0], why, P1[3]) }, err: {} } });
+const inFor = (n) => LIST.intakes[5].find((x) => x[0] === n && x[4] !== 'Open');
+if (demo === 'copy') Object.assign(this.state, { row: inFor(FENCE), from: 'intakes', dlg: { kind: 'copy', d: { start: '25 Jan 2027', end: '29 Jan 2027', close: '20 Jan 2027' }, err: {} } });
+if (demo === 'class' || demo === 'certs') Object.assign(this.state, { row: inFor(demo === 'class' ? FENCE_NOW : FENCE), from: 'intakes', tab: 'Class list' });
+if (demo === 'invite') this.state.dlg = { kind: 'invite', d: {}, err: {} };
+if (demo === 'errors') Object.assign(this.state, { from: 'payments', dirty: true, d: { 'payment.who': 'Faith W.', 'payment.amount': 'forty thousand' }, err: { 'payment.intake': NEED['payment.intake'], 'payment.amount': 'Use numbers only, for example 40,000', 'payment.code': 'Copy the code or reference from the payment message' } });
+this.setDlg = (el) => { this.dlgEl = el; if (el && this.byHand) { this.byHand = false; el.focus({ preventScroll: true }); } };
+this.setRoot = (el) => { this.root = el; };
+}
+componentDidMount() {
+const fit = () => { if (!this.root) return; const n = this.root.offsetWidth < 860; if (n !== this.state.narrow) this.setState({ narrow: n }); };
+fit();
+if (window.ResizeObserver && this.root) { this.ro = new ResizeObserver(fit); this.ro.observe(this.root); }
+}
+componentWillUnmount() { if (this.ro) this.ro.disconnect(); }
+renderVals() {
+const s = this.state, screen = s.screen || this.props.screen || 'dashboard', theme = s.theme || this.props.theme || 'light';
+const jump = (k, row, from) => () => { this.setState({ screen: k, row: row || null, from: from || null, tab: null, q: '', filter: 'All', navOpen: false, d: {}, ch: {}, err: {}, snap: null, dlg: null, dirty: false, msg: '', order: null, extra: 0, page: 1, day: null, picks: null }); window.scrollTo(0, 0); };
+const ask = (kind, d, more) => { this.byHand = true; this.back = typeof document === 'undefined' ? null : document.activeElement; this.setState({ dlg: { kind, d: d || {}, err: {}, ...more } }); };
+const shutDlg = () => { this.setState({ dlg: null }); if (this.back && this.back.focus) this.back.focus({ preventScroll: true }); };
+// leaving with unsaved work asks first
+const go = (k, row, from) => () => s.dirty ? ask('leave', {}, { to: jump(k, row, from) }) : jump(k, row, from)();
+const touch = (o) => this.setState((p) => ({ snap: p.snap || { menu: p.menu, crew: p.crew, pic: p.pic }, ...o(p), dirty: true, msg: '' }));
+// a record as it stands now, with any new status. src is the original row.
+const cur = (x) => { const src = x.src || x, o = s.over.find((y) => y[0] === src), n = o ? [...src.slice(0, -1), o[1]] : [...src]; n.src = src; return n; };
+const every = (k) => [...(s.added[k] || []), ...LIST[k][5]], idOf = (f, src) => f + (src.nid || LIST[PARENT[f]][5].indexOf(src)) + '|';
+const live = (k) => every(k).filter((x) => !s.arch.includes(x) && !s.gone.includes(x)).map(cur);
+const isList = !!LIST[screen], isForm = !!FORMS[screen], isSet = screen === 'settings' || screen === 'profile';
+const row0 = s.row || (!s.screen && (screen === 'intake' || screen === 'page') ? LIST[PARENT[screen]][5][0] : []), row = row0.length ? cur(row0) : row0, real = isForm && row.length > 0;
+const rid = real ? idOf(screen, row.src) : '', archived = real && s.arch.includes(row.src);
+const kept = (k) => s.d[k] ?? s.saved[rid + k];
+const F = (key) => ([id, label, val, kind, help, opts]) => {
+const k = key + '.' + id, isTheme = k === 'look.theme';
+const value = isTheme ? (theme === 'dark' ? 'Dark' : 'Light') : (kept(k) ?? val ?? '');
+const put = (x) => isTheme ? this.setState({ theme: x.toLowerCase() }) : touch((p) => { const err = { ...p.err }; delete err[k]; return { d: { ...p.d, [k]: x }, ch: { ...p.ch, [k]: [label, p.ch[k] ? p.ch[k][1] : value, x, kind] }, err }; });
+const bad = s.err[k];
+return { k, err: bad || '', bad: bad ? 'true' : null, errId: bad ? 'err-' + k : null, line: bad ? 'var(--red)' : 'var(--edge)', label: label + (NEED[k] ? ' *' : ''), value, help: help || '', type: kind === 'k' ? 'password' : 'text', isText: !kind || kind === 'w' || kind === 'k', isArea: kind === 'a', isRead: kind === 'r', isPick: kind === 'p', isTick: kind === 't', isUp: kind === 'u', upText: value || 'Nothing chosen', upAct: value ? 'Replace' : 'Choose a file', lines: kind === 'a' ? Math.min(8, Math.max(3, Math.ceil(String(value).split('\n').reduce((a, x) => a + Math.max(1, x.length / 90), 0)) + 1)) : 3,
+span: 'apwtu'.includes(kind || '-') ? '1 / -1' : 'auto', set: (e) => put(e.target.value), flip: () => put(!value),
+opts: (opts || []).map((o) => ({ label: o, on: o === value, edge: o === value ? 'var(--acc)' : 'var(--edge)', bg: o === value ? 'var(--soft)' : 'transparent', pick: () => put(o) })) };
+};
+const G = (key, gs) => gs.map(([title, fields]) => ({ title, fields: fields.map(F(key)) }));
+const val = (k, d) => kept(k) ?? s.saved[k] ?? d ?? '';
+let title = '', intro = '', cta = '', groups = [], tabs = [], tabNote = '', is = {};
+const tabRow = (names, labels, tab, warn) => names.map((k, i) => ({ label: labels[i], on: k === tab, warn: k === warn, line: k === tab ? 'var(--acc)' : 'transparent', color: k === tab ? 'var(--ink)' : 'var(--mute)', pick: () => this.setState({ tab: k }) }));
+if (screen === 'dashboard') { title = 'Dashboard'; intro = 'Start with what needs your attention today.'; }
+if (screen === 'notifications') { title = 'Notifications'; intro = 'Payments, applications and messages that came in.'; cta = NOTES.some((n) => !s.read.includes(n[0])) ? 'Mark all as read' : ''; }
+if (screen === 'media') { title = 'Media'; intro = '1,342 photos, most from the old website. Describe each new one so others can find it.'; cta = 'Upload photos'; }
+if (screen === 'reports') { title = 'Reports'; intro = 'How training and admissions are going. Fees in KES and USD are never added together.'; tabs = tabRow(Object.keys(REPORTS), Object.values(REPORTS), s.tab || 'income'); }
+if (screen === 'staff') { title = 'Staff access'; intro = 'Choose what each person can open. Everything else is hidden from their menu.'; cta = 'Add a staff member'; }
+if (isList) [title, intro, cta] = LIST[screen];
+const parent = s.from || PARENT[screen];
+let sections = false;
+if (isForm) {
+title = row[0] ? (screen === 'payment' ? 'Payment from ' + row[0] : row[0]) : NEW[screen] || '';
+const T = FORMS[screen](row), names = Object.keys(T), listed = screen === 'intake' && real && row[4] !== 'Draft';
+if (listed) names.splice(1, 0, 'Class list');
+const tab = names.includes(s.tab) ? s.tab : names[0];
+groups = G(screen, T[tab] || []); is[tab] = true;
+if (names.length > 1) tabs = tabRow(names, names.map((x) => x === 'Class list' ? 'Class list (' + row[2].split(' of ')[0] + ')' : x), tab);
+if (screen === 'page' && tab === 'Sections') {
+sections = true;
+const ord = s.order || s.saved[rid + 'order'], extra = Math.max(s.extra, s.saved[rid + 'extra'] || 0);
+const base = SECTIONS[row[0]] || [['Top banner', [row[0] || '', '']]], all = base.concat(Array.from({ length: extra }, () => ['New section', ['', '']]));
+const order = (ord || base.map((x, i) => i)).concat(Array.from({ length: all.length }, (x, i) => i).filter((i) => !(ord || base.map((x, n) => n)).includes(i)));
+groups = groups.concat(order.map((id, at) => {
+const [name, [h, t, b1, b2], lt, list, note, photo] = all[id], f = [['s' + id + 'h', 'Heading', h, 'w', note]];
+if (t !== undefined) f.push(['s' + id + 't', 'Text', t, 'a']);
+if (b1) f.push(['s' + id + 'a', 'First button', b1], ['s' + id + 'b', 'Second button', b2]);
+if (lt) f.push(['s' + id + 'l', lt, list, 'a']);
+if (photo) f.push(['s' + id + 'p', 'Photo', photo, 'u']);
+f.push(['s' + id + 'v', 'Show this section', true, 't']);
+const mv = (by) => () => { const a = order.slice(), j = at + by; if (j < 0 || j >= a.length) return; [a[at], a[j]] = [a[j], a[at]]; touch(() => ({ order: a })); };
+return { title: name, fields: f.map(F('page')), mv: true, first: at === 0, last: at === order.length - 1, up: mv(-1), down: mv(1), upLabel: 'Move ' + name + ' up', downLabel: 'Move ' + name + ' down' };
+}));
+}
+}
+if (isSet) {
+const T = screen === 'settings' ? SET : PRO, names = Object.keys(T), tab = s.tab || names[0];
+const payTodo = val('pay.mn', 'TO CONFIRM') === 'TO CONFIRM' || val('pay.ma', 'TO CONFIRM') === 'TO CONFIRM';
+title = screen === 'settings' ? 'Website settings' : 'My profile';
+intro = screen === 'settings' ? 'Changes here apply to the whole Kenvision website.' : 'Your own account. Nothing here changes the website.';
+groups = G(tab, T[tab][1]); is[tab] = true;
+tabs = tabRow(names, names.map((k) => T[k][0]), tab, payTodo ? 'pay' : '');
+if (tab === 'pay' && payTodo) tabNote = 'The M-Pesa number or account name still says TO CONFIRM. Add the real details before the site goes live.';
+if (tab === 'code') tabNote = 'Super admin only. Use the Menu, Footer and Social tabs for everyday changes. A mistake here can break the website menu.';
+}
+const chip = (x) => 'chip' + (x === 'Rejected' ? ' late' : GOOD.includes(x) ? ' good' : WAIT.includes(x) ? ' wait' : '');
+let rows = [], filters = [], cols = [], total = 0, none = false;
+if (isList) {
+const isLog = screen === 'history', L = LIST[screen], by = (x) => x[L[7] ?? x.length - 1], old = every(screen).filter((x) => s.arch.includes(x));
+const here = isLog ? [...s.log, ...LOG].map((e) => { const x = [e.what, e.who, e.when, e.sec]; x.e = e; return x; }) : live(screen); cols = L[4]; none = !isLog && L[5].length === 0; is[screen] = true;
+filters = none ? [] : ['All', ...new Set(here.map(by)), ...(old.length ? ['Archived'] : [])].map((x) => ({ label: x, on: s.filter === x, bg: s.filter === x ? 'var(--soft)' : 'transparent', color: s.filter === x ? 'var(--ink)' : 'var(--mute)', pick: () => this.setState({ filter: x, page: 1 }) }));
+rows = (s.filter === 'Archived' ? old.map(cur) : here.filter((x) => s.filter === 'All' || by(x) === s.filter)).filter((x) => x.join(' ').toLowerCase().includes(s.q.toLowerCase())).map((x) => { const last = s.filter === 'Archived' ? 'Archived' : x[x.length - 1]; return { first: x[0], mid: x.slice(1, -1), status: last, chip: isLog ? 'chip' : chip(last), open: isLog ? (x.e.src && s.gone.includes(x.e.src) ? () => this.setState({ msg: 'That was deleted, so it can’t be opened' }) : go(x.e.form, x.e.src, 'history')) : go(L[3], x, screen) }; });
+// a long real list has more items than the example rows in this design
+total = L[6] && !s.q && L[6][s.filter] ? L[6][s.filter] - s.gone.filter((x) => L[5].includes(x) && (s.filter === 'All' || by(x) === s.filter)).length : rows.length;
+}
+const pages = Math.max(1, Math.ceil(total / s.size)), page = Math.min(s.page, pages), from = (page - 1) * s.size, matched = rows.length;
+rows = rows.slice(from, from + s.size);
+const turn = (n) => () => { this.setState({ page: n }); window.scrollTo(0, 0); };
+const near = [...new Set([1, page - 1, page, page + 1, pages, ...(page < 4 ? [2, 3, 4] : []), ...(page > pages - 3 ? [pages - 1, pages - 2, pages - 3] : [])])].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b);
+const full = near.flatMap((n, i) => i && n - near[i - 1] === 2 ? [n - 1, n] : [n]);
+const pager = full.flatMap((n, i) => [...(i && n - full[i - 1] > 1 ? [{ gap: true }] : []), { num: true, n, label: 'Page ' + n, current: n === page ? 'page' : null, bg: n === page ? 'var(--acc)' : 'transparent', color: n === page ? 'var(--on)' : 'var(--ink)', go: turn(n) }]);
+const count = (k, st) => live(k).filter((r) => r[r.length - 1] === st).length;
+const waiting = { applications: count('applications', 'New'), payments: count('payments', 'To confirm'), enquiries: count('enquiries', 'New') };
+const pays = live('payments'), sum = pays.filter((r) => r[4] === 'Confirmed' && r[3].startsWith('KES')).reduce((a, r) => a + Number(r[3].replace(/\D/g, '')), 0);
+const active = isForm ? parent : screen;
+const has = (k, d) => String(val(k, d)).trim() !== '';
+let checks = [], side = null;
+if (screen === 'payment') {
+const cash = val('payment.method', row[2] || 'M-Pesa') === 'Cash';
+checks = [['Student chosen', has('payment.who', row[0])], ['Intake chosen', has('payment.intake', row[1])], ['Amount entered', num(val('payment.amount', money(row[3])[1])) > 0], cash ? ['You are a super admin', true] : ['Code or reference entered', has('payment.code', '')]];
+const amt = row[3] || '', no = (reason) => ask('reject', { why: '', msg: '' });
+side = { t: 'Before you confirm', n: 'Your name and the time are saved with the payment.', a: 'Confirm payment', m: 'Payment confirmed', st: 'Confirmed', w: 'Confirmed ' + row[0] + '’s payment of ' + amt, ...(real ? { b: 'Reject payment', bgo: no } : {}) };
+if (row[4] === 'Confirmed') { checks = []; side = { t: 'This payment is confirmed', n: 'If that was a mistake, reject it and say why.', b: 'Reject payment', bgo: no }; }
+if (row[4] === 'Rejected') { checks = []; side = { t: 'This payment was rejected', n: 'Did they send a new code, or was it a mistake? Put it back in the list to check.', a: 'Check it again', m: 'Back in Payments to confirm', st: 'To confirm', w: 'Put ' + row[0] + '’s payment back to check' }; }
+}
+if (screen === 'application') {
+checks = [['Intake chosen', has('application.intake', row[1])], ['Policies agreed', !!val('application.ok', !!row[0])], ['Payment received', val('application.ps', row[3] === 'Confirmed' ? 'Paid' : '') === 'Paid']];
+side = { t: 'Before you confirm the place', n: 'Confirming emails the student a link to set their portal password.', a: 'Confirm place', m: 'Place confirmed', st: 'Confirmed', w: 'Confirmed ' + row[0] + '’s place in the class' };
+if (row[3] === 'Confirmed') { checks = []; side = { t: 'Place confirmed', n: 'The student has been sent a link to set their portal password.' }; }
+}
+if (screen === 'intake') {
+checks = [['Course chosen', has('intake.course', row[0])], ['Start date set', has('intake.start', row[1])], ['Fee set', has('intake.fee', money(row[3])[1])], ['Number of places set', has('intake.seats', row[2])]];
+side = { t: 'Open for applications', n: 'It closes by itself after the last day to apply, or when it is full.', a: row[4] === 'Open' ? 'Close applications' : 'Open intake', m: row[4] === 'Open' ? 'Applications closed' : 'Intake is open', st: row[4] === 'Open' ? 'Closed' : 'Open', w: (row[4] === 'Open' ? 'Closed applications for ' : 'Opened applications for ') + row[0] };
+}
+if (screen === 'intake' && ['Running', 'Ended'].includes(row[4])) { checks = []; side = { t: row[4] === 'Running' ? 'This class is running' : 'This class has ended', n: 'Applications are closed. Use the Class list tab for attendance and certificates.' }; }
+if (screen === 'enquiry') side = { t: 'Reply', n: 'Opens your email with their address filled in.', a: 'Reply by email', m: 'Email opened' };
+if (screen === 'student' && row[0]) side = { t: 'Student account', n: 'Suspending stops them opening the portal straight away.', a: 'Resend password email', m: 'Email sent', b: 'Suspend portal access', bm: 'Portal access suspended', bw: 'Suspended ' + row[0] + '’s portal access' };
+if (screen === 'certificate') { checks = [['Student chosen', has('certificate.name', row[0])], ['Course chosen', has('certificate.course', row[1])]]; side = { t: 'Issue it', n: 'Anyone can check the code at /verify on the website.', a: row[0] ? 'Email it to the student' : 'Issue certificate', m: row[0] ? 'Email sent' : 'Certificate issued', w: row[0] ? '' : 'Issued a certificate to ' + val('certificate.name', '') }; }
+if (archived) { side = null; checks = []; }
+const T0 = isForm ? FORMS[screen](row) : isSet ? (screen === 'settings' ? SET : PRO) : {}, inputs = Object.keys(T0).flatMap((t) => (isForm ? T0[t] : T0[t][1]).flatMap(([, fs]) => fs.map(([id, label, def]) => ({ k: (isForm ? screen : t) + '.' + id, label, def, tab: t }))));
+const check = () => {
+const e = {}, get = (k) => { const x = inputs.find((y) => y.k === k); return x ? String(kept(k) ?? x.def ?? '').trim() : ''; };
+inputs.forEach(({ k }) => {
+const x = get(k);
+if (!x) { if (NEED[k]) e[k] = NEED[k]; return; }
+if (MAILS.includes(k) && !isMail(x)) e[k] = 'Use a full email address, for example name@example.com';
+if (NUMS.includes(k) && !(num(x) > 0)) e[k] = 'Use numbers only, for example ' + (/seats/.test(k) ? '12' : /\.(mh|ah|eh)$/.test(k) ? '24' : '40,000');
+if (DAYS.includes(k) && isNaN(day(x))) e[k] = 'Write the date like 4 Jan 2027';
+if (LINKS.includes(k) && !/^https:\/\//.test(x)) e[k] = 'Start the link with https://';
+});
+if (screen === 'payment' && get('payment.method') !== 'Cash' && !real && !get('payment.code')) e['payment.code'] = 'Copy the code or reference from the payment message';
+if (screen === 'intake') { const a = day(get('intake.start')), b = day(get('intake.end')), c = day(get('intake.close')); if (b < a) e['intake.end'] = 'The last day must be after the first day'; if (c > a) e['intake.close'] = 'This must be before the class starts'; }
+if (screen === 'profile' && (get('pass.o') || get('pass.w'))) { if (!get('pass.o')) e['pass.o'] = 'Enter your current password'; if (get('pass.w').length < 12) e['pass.w'] = 'Use at least 12 characters'; }
+return e;
+};
+const reach = (k) => { const x = inputs.find((y) => y.k === k); if (!x) return; if (Object.keys(T0).length > 1) this.setState({ tab: x.tab }); setTimeout(() => { const el = this.root && this.root.querySelector('[data-k="' + k + '"] :is(input, textarea, button)'); if (el) el.focus(); }, 60); };
+const SEC = isForm ? LIST[PARENT[screen]][0] : title, me = { who: BOSS, when: 'Today, 1:00 PM' };
+const note = (what, detail, more) => ({ what, detail: detail || [], ...me, sec: SEC, form: screen, src: real ? row.src : null, ...more });
+const brief = (x, kind) => kind === 'k' ? '' : typeof x === 'boolean' ? (x ? 'on' : 'off') : String(x).trim() === '' ? 'empty' : String(x).length > 40 || kind === 'a' ? '' : String(x);
+// what changed, in words, for the change history. Passwords are never written down.
+const edits = () => Object.entries(s.ch).filter(([, c]) => c[1] !== c[2]).map(([, [label, was, now, kind]]) => { const a = brief(was, kind), b = brief(now, kind); return label + (a && b ? ': ' + a + ' to ' + b : ' changed'); });
+const set1 = (over, src, st) => [...over.filter((y) => y[0] !== src), [src, st]];
+// save what is on the screen. Returns false when something needs fixing.
+const commit = (msg, st, what) => {
+const e = check(), ks = inputs.map((x) => x.k).filter((k) => e[k]);
+if (ks.length && s.dirty) { this.setState({ err: e, msg: '', dlg: null }); reach(ks[0]); return false; }
+const list = edits(), picked = real && s.d[screen + '.st'], extra = [];
+if (screen === 'staff') s.crew.forEach((c) => { const b = s.snap && s.snap.crew.find((x) => x.id === c.id); if (b && b !== c) extra.push(note('Changed what ' + c.name + ' can use', [b.role === c.role ? 'Sections changed' : 'Role: ' + b.role + ' to ' + c.role])); });
+else if (s.dirty) extra.push(note(isForm ? (real ? 'Changed ' + (screen === 'payment' ? row[0] + '’s payment' : row[0]) : 'Added ' + (screen === 'payment' ? 'a payment from ' : '') + (kept(inputs[0].k) || 'a new record')) : screen === 'profile' ? 'Changed their own profile' : 'Changed ' + title.toLowerCase(), list.length ? list : [screen === 'settings' ? 'Menu changed' : screen === 'page' ? 'Sections changed' : 'Details changed']));
+if (what) extra.unshift(note(what));
+this.setState((p) => {
+const saved = { ...p.saved };
+if (real || isSet) { for (const k in p.d) if (!/^pass\./.test(k)) saved[rid + k] = p.d[k]; if (p.order) saved[rid + 'order'] = p.order; if (p.extra) saved[rid + 'extra'] = p.extra; }
+return { saved, d: real || isSet ? {} : p.d, ch: {}, err: {}, snap: null, dirty: false, msg, dlg: null, log: [...extra, ...p.log], over: st || picked ? set1(p.over, row.src, st || picked) : p.over };
+});
+return true;
+};
+let cls = null;
+if (is['Class list']) {
+const A = day(val('intake.start', row[1])), Z = day(val('intake.end', (ENDS[row[0] + '|' + row[1]] || [])[0])), now = day(TODAY), DAYS1 = teachDays(A, Z), base = CLASS[row[0] + '|' + row[1]] || {}, who = Object.keys(base), over = row[4] === 'Ended', ready = A <= now;
+const lastOpen = DAYS1.reduce((n, t, i) => t <= now ? i : n, 0), at = s.day ?? lastOpen, week = Math.floor(at / 5), weeks = Math.ceil(DAYS1.length / 5);
+const att = kept('intake.att') || Object.fromEntries(who.flatMap((n) => base[n].map((x, i) => [i + '|' + n, !!x])));
+const put = (o) => touch((p) => ({ d: { ...p.d, 'intake.att': { ...(p.d['intake.att'] || att), ...o } }, ch: { ...p.ch, ['att' + at]: ['Attendance for ' + say(DAYS1[at]), 0, 1, 'k'] } }));
+const seen = (n) => DAYS1.map((t, i) => att[i + '|' + n]).filter((x) => x !== undefined), came = (n) => seen(n).filter(Boolean).length;
+const got = (n) => live('certificates').some((c) => c[0] === n && c[1] === row[0] && c[3] === 'Valid'), pick = s.picks || who.filter((n) => !got(n) && came(n) === DAYS1.length), chosen = pick.filter((n) => !got(n)), owed = who.filter((n) => !got(n));
+const paint = (on, bg, ink) => ({ bg: on ? 'var(--' + bg + ')' : 'transparent', ink: on ? 'var(--' + ink + ')' : 'var(--ink)', edge: on ? 'var(--' + ink + ')' : 'var(--edge)' });
+cls = { nobody: !who.length, some: who.length > 0, nobodyText: ready ? 'The CMS has no students for this class.' : 'Students appear here once you confirm their place.', over, owed: owed.length > 0,
+when: row[1] + ' to ' + say(Z) + (over ? ' · Finished' : ready ? ' · Day ' + (lastOpen + 1) + ' of ' + DAYS1.length : ' · Not started'),
+weeks: weeks > 1, firstWeek: week === 0, lastWeek: (week + 1) * 5 > lastOpen, prevWeek: () => this.setState({ day: (week - 1) * 5 }), nextWeek: () => this.setState({ day: (week + 1) * 5 }),
+days: DAYS1.slice(week * 5, week * 5 + 5).map((t, n) => { const i = week * 5 + n, on = i === at; return { name: DN[new Date(t).getDay()].slice(0, 3), date: say(t).slice(0, -5), on, off: t > now, edge: on ? 'var(--acc)' : 'var(--edge)', bg: t > now ? 'var(--off)' : on ? 'var(--soft)' : 'transparent', color: t > now ? 'var(--offt)' : 'var(--ink)', pick: () => this.setState({ day: i }) }; }),
+dayText: DAYS1.length ? (DAYS1[at] === now ? 'Today, ' : '') + DN[new Date(DAYS1[at]).getDay()] + ' ' + say(DAYS1[at]).slice(0, -5) : '', allHere: () => put(Object.fromEntries(who.map((n) => [at + '|' + n, true]))),
+certText: over ? (owed.length ? 'People who came every day are ticked for you. Check the others before you tick them.' : 'Everyone in this class has theirs.') : 'You can issue certificates once the class ends on ' + say(Z) + '.',
+noPick: !chosen.length, issueText: chosen.length === 1 ? 'Issue 1 certificate' : 'Issue ' + chosen.length + ' certificates', issue: () => ask('issue', {}, { who: chosen }),
+people: who.map((n) => { const x = att[at + '|' + n], h = paint(x === true, 'good', 'goodt'), a = paint(x === false, 'late', 'latet'); return { name: n, total: seen(n).length ? 'Came ' + came(n) + ' of ' + seen(n).length + (seen(n).length === 1 ? ' day' : ' days') : 'Not marked yet', here: x === true, away: x === false, setHere: () => put({ [at + '|' + n]: true }), setAway: () => put({ [at + '|' + n]: false }), hereBg: h.bg, hereInk: h.ink, hereEdge: h.edge, awayBg: a.bg, awayInk: a.ink, awayEdge: a.edge, issued: got(n), ticked: got(n) || chosen.includes(n), tick: () => this.setState({ picks: chosen.includes(n) ? chosen.filter((y) => y !== n) : [...chosen, n] }) }; }) };
+}
+const startCopy = () => ask('copy', { start: '', end: '', close: '', code: '' });
+const copyGo = () => s.dirty ? ask('leave', {}, { copy: true, to: () => { this.setState({ d: {}, ch: {}, err: {}, dirty: false, snap: null }); startCopy(); } }) : startCopy();
+const canArch = !!KEEP[screen] && !(screen === 'page' && row[1] === '/'), canLose = !!LOSE[screen];
+const file = (key, m, what) => { jump(parent)(); this.setState((p) => ({ [key]: [...p[key], row.src], msg: m, log: [note(what), ...p.log] })); };
+const crewDo = (fn, more) => this.setState((p) => ({ crew: fn(p.crew), snap: p.snap && { ...p.snap, crew: fn(p.snap.crew) }, dlg: null, ...more(p) }));
+const whoIs = s.crew.find((c) => c.id === s.who) || s.crew[0], first = (row[0] || '').split(' ')[0];
+let dlg = null;
+if (s.dlg) {
+const g = s.dlg, d = g.d, setD = (o) => this.setState((p) => ({ dlg: { ...p.dlg, d: { ...p.dlg.d, ...o }, err: Object.fromEntries(Object.entries(p.dlg.err).filter(([k]) => !(k in o))) } })), fail = (err) => { this.setState((p) => ({ dlg: { ...p.dlg, err } })); setTimeout(() => { const el = this.dlgEl && this.dlgEl.querySelector('[data-k="dlg.' + Object.keys(err)[0] + '"] :is(input, textarea, button)'); if (el) el.focus(); }, 60); };
+const field = (id, label, kind, opts, help, after) => { const v = d[id] ?? '', b = g.err[id], put = (x) => setD({ [id]: x, ...(after ? after(x) : {}) }); return { k: 'dlg.' + id, label, value: v, help: help || '', type: 'text', span: 'auto', isText: !kind, isArea: kind === 'a', isPick: kind === 'p', lines: 9, err: b || '', bad: b ? 'true' : null, errId: b ? 'err-dlg-' + id : null, line: b ? 'var(--red)' : 'var(--edge)', set: (e) => put(e.target.value), opts: (opts || []).map((o) => ({ label: o, on: o === v, edge: o === v ? 'var(--acc)' : 'var(--edge)', bg: o === v ? 'var(--soft)' : 'transparent', pick: () => put(o) })) }; };
+if (g.kind === 'reject') dlg = { title: 'Reject ' + row[0] + '’s payment of ' + row[3] + '?', text: 'Their place stays unconfirmed, and they get the message below by email.', danger: true, act: 'Reject and send', no: 'Keep the payment', fields: [field('why', 'Why are you rejecting it?', 'p', Object.keys(WHY), '', (x) => ({ msg: letter(row[0], x, row[3]) })), ...(d.why ? [field('msg', 'Message to ' + first, 'a', null, 'You can change this before it goes.')] : [])],
+go: () => {
+if (!d.why) return fail({ why: 'Choose a reason' });
+if (d.why === 'Something else' && d.msg === letter(row[0], d.why, row[3])) return fail({ msg: 'Add the reason to the message' });
+if (!d.msg.trim()) return fail({ msg: 'Write a short message' });
+const app = LIST.applications[5].find((x) => x[0] === row[0] && x[1] === row[1]);
+this.setState((p) => { const over = set1(p.over, row.src, 'Rejected'); return { over: app ? set1(over, app, 'Waiting for payment') : over, dlg: null, d: {}, ch: {}, err: {}, dirty: false, msg: 'Payment rejected. ' + first + ' has been told.', log: [note('Rejected ' + row[0] + '’s payment of ' + row[3], ['Reason: ' + d.why, 'Email sent to ' + first]), ...p.log] }; });
+} };
+if (g.kind === 'copy') {
+const at = (k) => day(String(kept(k) ?? (inputs.find((x) => x.k === k) || {}).def ?? '')), a0 = at('intake.start'), len = gap(a0, at('intake.end')), lead = gap(at('intake.close'), a0), code0 = String(val('intake.code', (inputs.find((x) => x.k === 'intake.code') || {}).def));
+dlg = { title: 'Copy ' + row[0], text: 'The fee, places, course details and daily plan come across. Students and payments do not.', act: 'Make the copy', no: 'Cancel', fields: [
+field('start', 'First day', '', null, 'For example, 25 Jan 2027. We work out the other dates from the last class.', (x) => { const t = day(x); return isNaN(t) ? {} : { end: isNaN(len) ? '' : say(addDays(t, len)), close: isNaN(lead) ? '' : say(addDays(t, -lead)) }; }),
+field('end', 'Last day'), field('close', 'Last day to apply'), field('code', 'Class code', '', null, code0 ? 'Optional. The last one was ' + code0 + '.' : 'Optional')],
+go: () => {
+const e = {}, S = day(d.start), E = day(d.end), C = day(d.close), how = 'Write the date like 25 Jan 2027';
+if (isNaN(S)) e.start = how; else if (S <= day(TODAY)) e.start = 'Choose a day that has not passed'; if (isNaN(E)) e.end = how; else if (E < S) e.end = 'The last day must be after the first day'; if (isNaN(C)) e.close = how; else if (C > S) e.close = 'This must be before the class starts';
+if (Object.keys(e).length) return fail(e);
+const all = Object.fromEntries(inputs.map((x) => [x.k, kept(x.k) ?? x.def ?? ''])), fresh1 = [row[0], say(S), '0 of ' + (all['intake.seats'] || '0'), all['intake.fee'] ? all['intake.cur'] + ' ' + all['intake.fee'] : 'Not set', 'Draft'];
+fresh1.nid = 'n' + (every('intakes').length);
+const id = idOf('intake', fresh1), over = { 'intake.start': say(S), 'intake.end': say(E), 'intake.close': say(C), 'intake.code': (d.code || '').trim(), 'intake.taken': fresh1[2] };
+jump('intake', fresh1, 'intakes')();
+this.setState((p) => ({ added: { ...p.added, intakes: [fresh1, ...(p.added.intakes || [])] }, saved: { ...p.saved, ...Object.fromEntries(Object.entries({ ...all, ...over }).map(([k, x]) => [id + k, x])) }, msg: 'Copied as a draft. Check it, then open it.', log: [{ ...note('Copied an intake: ' + row[0], ['Starts ' + say(S), 'Copied from the class on ' + row[1]]), src: fresh1 }, ...p.log] }));
+} };
+}
+if (g.kind === 'issue') dlg = { title: g.who.length === 1 ? 'Issue a certificate to ' + g.who[0] + '?' : 'Issue ' + g.who.length + ' certificates?', text: (g.who.length === 1 ? '' : g.who.slice(0, -1).join(', ') + ' and ' + g.who[g.who.length - 1].replace(/\.$/, '') + '. ') + 'Each person gets theirs by email. Anyone can check the code at /verify on the website.', act: 'Issue and send', no: 'Not yet', go: () => {
+const made = g.who.map((n) => { const x = [n, row[0], TODAY, 'Valid']; x.nid = 'c' + n; return x; });
+this.setState((p) => ({ added: { ...p.added, certificates: [...made, ...(p.added.certificates || [])] }, picks: null, dlg: null, msg: made.length === 1 ? 'Certificate sent' : made.length + ' certificates sent', log: [...made.map((x) => ({ ...note('Issued a certificate to ' + x[0]), sec: 'Certificates', form: 'certificate', src: x })), { ...note('Issued certificates to ' + g.who.join(', ')) }, ...p.log] }));
+} };
+if (g.kind === 'archive') dlg = { title: 'Archive ' + row[0] + '?', text: KEEP[screen] + ' You can bring it back any time from the Archived filter.', act: 'Archive', no: 'Cancel', go: () => file('arch', 'Archived. Find it under Archived.', 'Archived ' + row[0]) };
+if (g.kind === 'delete') dlg = { title: 'Delete “' + row[0] + '” for good?', text: LOSE[screen] + ' This can’t be undone.', danger: true, act: 'Delete for good', no: 'Keep it', go: () => file('gone', 'Deleted', 'Deleted “' + row[0] + '”') };
+if (g.kind === 'leave') dlg = { title: 'Save your changes first?', text: 'You have changed something on this page and not saved it.', act: g.copy ? 'Save and copy' : 'Save and leave', no: g.copy ? 'Cancel' : 'Stay here', alt: g.copy ? 'Copy without saving' : 'Leave without saving', go: () => { if (commit('Saved')) g.to(); }, altGo: () => { this.setState({ ...(s.snap || {}) }); g.to(); } };
+if (g.kind === 'invite') dlg = { title: 'Add a staff member', text: 'We email them a link to set their own password. It works for 7 days.', act: 'Send invitation', no: 'Cancel', fields: [field('name', 'Full name'), field('mail', 'Work email'), field('role', 'What they do', 'p', Object.keys(ROLES), d.role ? 'Can use: ' + ROLES[d.role].map((i) => MODS[i]).join(', ') + '. You can change this later.' : '')],
+go: () => {
+const e = {}, name = (d.name || '').trim(), mail = (d.mail || '').trim();
+if (!name) e.name = 'Add their name'; if (!mail) e.mail = 'Add their email'; else if (!isMail(mail)) e.mail = 'Use a full email address, for example name@example.com'; else if (s.crew.some((c) => c.email && c.email.toLowerCase() === mail.toLowerCase())) e.mail = 'Someone with this email is already on the list'; if (!d.role) e.role = 'Choose what they do';
+if (Object.keys(e).length) return fail(e);
+const id = Math.max(...s.crew.map((c) => c.id)) + 1, ini = name.split(/\s+/).map((x) => x[0]).join('').slice(0, 2).toUpperCase();
+crewDo((c) => [...c, { id, name, ini, email: mail, role: d.role, acc: ROLES[d.role], invited: true }], (p) => ({ who: id, msg: 'Invitation sent to ' + mail, log: [note('Invited ' + name + ' as ' + d.role), ...p.log] }));
+} };
+if (g.kind === 'remove') dlg = { title: whoIs.invited ? 'Cancel ' + whoIs.name + '’s invitation?' : 'Remove ' + whoIs.name + ' from the CMS?', text: whoIs.invited ? 'The link in their email stops working.' : 'They are signed out straight away and can’t sign in again. Everything they did stays in the change history.', danger: true, act: whoIs.invited ? 'Cancel invitation' : 'Remove', no: 'Keep them', go: () => crewDo((c) => c.filter((x) => x.id !== whoIs.id), (p) => ({ who: 0, msg: whoIs.invited ? 'Invitation cancelled' : whoIs.name + ' was removed', log: [note((whoIs.invited ? 'Cancelled the invitation for ' : 'Removed ') + whoIs.name), ...p.log] })) };
+dlg = { fields: [], alt: '', altGo: () => {}, ...dlg, close: shutDlg, bg: dlg.danger ? 'var(--red)' : 'var(--acc)', ink: dlg.danger ? 'var(--card)' : 'var(--on)', keys: (e) => {
+if (e.key === 'Escape') { e.stopPropagation(); return shutDlg(); }
+if (e.key !== 'Tab' || !this.dlgEl) return;
+const all = [...this.dlgEl.querySelectorAll('button, input, textarea')], a = all[0], z = all[all.length - 1], at = document.activeElement;
+if (e.shiftKey && (at === a || at === this.dlgEl)) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && at === z) { e.preventDefault(); a.focus(); }
+} };
+}
+const hist = real ? [...s.log, ...LOG].filter((e) => e.src === row.src) : [];
+if (real && WAITED[row[0]] && ['payment', 'application', 'enquiry'].includes(screen) && !(screen === 'application' && row[0] === 'Faith W.')) hist.push({ what: { payment: 'Payment sent in', application: 'Applied for the class', enquiry: 'Sent the enquiry' }[screen], who: row[0], when: WAITED[row[0]][0], detail: [] });
+const bin = !real ? null : archived ? ['This is archived.', 'Bring it back', () => this.setState((p) => ({ arch: p.arch.filter((x) => x !== row.src), msg: 'It’s back in the list', log: [note('Brought back ' + row[0]), ...p.log] }))]
+: canArch ? ['Finished with it? Archiving hides it and keeps the record.', 'Archive this ' + NOUN[screen], () => ask('archive')] : canLose ? ['Deleting is for good.', 'Delete this ' + NOUN[screen], () => ask('delete')]
+: screen === 'payment' ? ['Payments can’t be deleted, so the accounts always add up.', ''] : screen === 'certificate' ? ['Certificates can’t be deleted. To withdraw one, set its status to Cancelled.', ''] : screen === 'page' ? ['The Home page can’t be archived.', ''] : null;
+const errKeys = inputs.filter((x) => s.err[x.k]);
+const fresh = (n) => !s.read.includes(n[0]), unread = NOTES.filter(fresh).length;
+const mark = (ids) => this.setState((p) => ({ read: [...new Set([...p.read, ...ids])] }));
+const shown = NOTES.filter((n) => s.filter !== 'Unread' || fresh(n));
+let rep = { stats: [], cols: [], bars: [], heads: [], rows: [] };
+if (screen === 'reports') {
+const t = s.tab || 'income', n = s.span, last = (a) => a.slice(6 - n), add = (a) => a.reduce((x, y) => x + y, 0), all = (o) => MONTHS.map((m, i) => add(Object.values(o).map((a) => a[i]))), fmt = (x) => x.toLocaleString('en-GB'), short = (x) => x >= 1000 ? Math.round(x / 1000) + 'k' : String(x);
+const trend = (a, f, unit) => { const top = Math.max(...a, 1); return a.map((x, i) => ({ label: MONTHS[i], text: f(x), tip: MONTHS[i] + ' 2026: ' + unit(x), h: Math.max(x ? 3 : 0, Math.round(x / top * 150)) + 'px', fill: i >= 6 - n ? 'var(--acc)' : 'var(--rest)', weight: i >= 6 - n ? 600 : 400 })); };
+const split = (pairs, unit) => { const top = Math.max(...pairs.map((x) => x[1]), 1), sum = add(pairs.map((x) => x[1])) || 1; return pairs.map(([label, x, note]) => ({ label, text: unit(x), note: note ?? Math.round(x / sum * 100) + '%', w: x / top * 100 + '%' })); };
+const by = (o) => Object.entries(o).map(([k, a]) => [k, add(last(a))]).sort((x, y) => y[1] - x[1]);
+const kes = (x) => 'KES ' + fmt(x), usd = (x) => 'USD ' + fmt(x), ppl = (x) => fmt(x), when = n === 1 ? 'this month' : 'in the last ' + n + ' months';
+const months = (...as) => last(MONTHS).map((m, i) => ({ first: m + ' 2026', cells: as.map(([a, f]) => f(last(a)[i])) })).reverse();
+if (t === 'income') {
+const paid = (m, c) => add(pays.filter((x) => x[4] === 'Confirmed' && (!m || x[2] === m) && x[3].startsWith(c)).map((x) => Number(x[3].replace(/\D/g, '')))), METH = Object.fromEntries(Object.entries(FIG.method).map(([k, a]) => [k, [...a.slice(0, 5), paid(k, 'KES')]])), USD = [...FIG.usd.slice(0, 5), paid('', 'USD')];
+const m = all(METH), wait = pays.filter((x) => x[4] === 'To confirm'), sumOf = (c) => add(wait.filter((x) => x[3].startsWith(c)).map((x) => Number(x[3].replace(/\D/g, ''))));
+rep = { example: true, period: true, stats: [['Confirmed in KES', kes(add(last(m))), when], ['Confirmed in USD', usd(add(last(USD))), when], ['Waiting to confirm', wait.length + ' payments', kes(sumOf('KES')) + ' and ' + usd(sumOf('USD'))]], colTitle: 'Confirmed income in KES, by month', cols: trend(m, short, kes), barTitle: 'How people paid, in KES', bars: split(by(METH), kes), tableTitle: 'Month by month', heads: ['Month', 'KES', 'USD'], rows: months([m, kes], [USD, usd]) };
+}
+if (t === 'apps') {
+const a = all(FIG.heard), A1 = add(last(a)), B1 = add(last(FIG.paid)), C1 = add(last(FIG.placed)), pc = (x) => Math.round(x / A1 * 100) + '% of applicants';
+rep = { example: true, period: true, stats: [['Applied', ppl(A1), when], ['Got a place', ppl(C1), pc(C1)], ['Not paid yet', ppl(A1 - B1), 'Worth a follow-up call']], colTitle: 'Applications, by month', cols: trend(a, String, (x) => x + ' applications'), barTitle: 'How far applicants got', bars: split([['Applied', A1, ''], ['Sent payment', B1, pc(B1)], ['Got a place', C1, pc(C1)]], ppl), bar2Title: 'How they heard about Kenvision', bars2: split(by(FIG.heard), ppl), tableTitle: 'Month by month', heads: ['Month', 'Applied', 'Sent payment', 'Got a place'], rows: months([a, ppl], [FIG.paid, ppl], [FIG.placed, ppl]) };
+}
+if (t === 'learners') {
+const CERT = [...FIG.certs.slice(0, 5), live('certificates').filter((x) => x[3] === 'Valid').length], f = all(FIG.country), gap = add(last(f)) - add(last(CERT));
+rep = { example: true, period: true, stats: [['Finished a class', ppl(add(last(f))), when], ['Certificates issued', ppl(add(last(CERT))), when], ['Still owed a certificate', ppl(gap), gap ? 'Issue these first' : 'Everyone has theirs']], colTitle: 'Students who finished, by month', cols: trend(f, String, (x) => x + ' students'), barTitle: 'Where students came from', bars: split(by(FIG.country), ppl), tableTitle: 'Month by month', heads: ['Month', 'Finished', 'Certificates issued'], rows: months([f, ppl], [CERT, ppl]) };
+}
+if (t === 'asks') {
+const e = all(FIG.type), fresh1 = waiting.enquiries;
+rep = { example: true, period: true, stats: [['Enquiries', ppl(add(last(e))), when], ['Not answered yet', ppl(fresh1), 'Open them from the dashboard'], ['Asked about team training', ppl(add(last(FIG.type['Team training']))), Math.round(add(last(FIG.type['Team training'])) / add(last(e)) * 100) + '% of enquiries']], colTitle: 'Enquiries, by month', cols: trend(e, String, (x) => x + ' enquiries'), barTitle: 'What people asked about', bars: split(by(FIG.type), ppl), tableTitle: 'Month by month', heads: ['Month', 'General', 'Team training', 'Site survey'], rows: months(...Object.values(FIG.type).map((a) => [a, ppl])) };
+}
+if (t === 'places') {
+const up = live('intakes').filter((x) => x[4] === 'Open').map((x) => ({ r: x, taken: Number(x[2].split(' of ')[0]), seats: Number(x[2].split(' of ')[1]), m: x[1].split(' ')[1], close: s.saved[idOf('intake', x.src) + 'intake.close'] || (ENDS[x[0] + '|' + x[1]] || [])[1] || x[1] })).sort((x, y) => day(x.r[1]) - day(y.r[1])), ms = [...new Set(up.map((x) => x.m))], seats = add(up.map((x) => x.seats)), taken = add(up.map((x) => x.taken)), shut1 = say(Math.min(...up.map((x) => day(x.close)))), soon = up.filter((x) => x.close === shut1);
+const per = ms.map((m) => add(up.filter((x) => x.m === m).map((x) => x.seats))), top = Math.max(...per), cat = {};
+up.forEach((x) => { const c = (LIST.courses[5].find((y) => y[0] === x.r[0]) || [])[1] || (/CCTV|Biometric|Fence|Intruder|Burglar|Security/.test(x.r[0]) ? 'Security Systems' : /^Car |Auto|ECU/.test(x.r[0]) ? 'Automotive' : /Generator/.test(x.r[0]) ? 'Electrical & Power' : /Fibre|Phone/.test(x.r[0]) ? 'ICT & Technical' : 'Professional & Management'); cat[c] = (cat[c] || 0) + x.seats; });
+rep = { stats: [['Places taken', taken + ' of ' + seats, up.length + ' open classes'], ['Closing next', soon.length + ' classes', 'Last day to apply is ' + shut1], ['Classes with nobody yet', ppl(up.filter((x) => !x.taken).length), 'Promote the ones closing first']], colTitle: 'Places on sale, by start month in 2027', cols: ms.map((m, i) => ({ label: m, text: String(per[i]), tip: m + ' 2027: ' + per[i] + ' places', h: Math.round(per[i] / top * 150) + 'px', fill: 'var(--acc)', weight: 600 })), barTitle: 'Places on sale, by category', bars: split(Object.entries(cat).sort((x, y) => y[1] - x[1]), ppl), tableTitle: 'Closing next', heads: ['Class', 'Starts', 'Last day to apply', 'Places left'], rows: soon.map((x) => ({ first: x.r[0], cells: [x.r[1], x.close, (x.seats - x.taken) + ' of ' + x.seats] })) };
+}
+rep.stats = rep.stats.map(([label, value, note]) => ({ label, value, note }));
+rep.two = !!rep.bars2;
+rep.spans = [[1, 'This month'], [3, 'Last 3 months'], [6, 'Last 6 months']].map(([k, label]) => ({ label, on: k === n, bg: k === n ? 'var(--soft)' : 'transparent', color: k === n ? 'var(--ink)' : 'var(--mute)', pick: () => this.setState({ span: k }) }));
+rep.download = () => this.setState({ msg: 'Spreadsheet downloaded' });
+}
+// every open task: payments first, then the longest wait
+const LIMIT = { payments: Number(val('pay.mh', 24)) || 24, applications: Number(val('limits.ah', 24)) || 24, enquiries: Number(val('limits.eh', 48)) || 48 };
+const span = (h) => h < 1 ? 'less than 1 hour' : h < 2 ? '1 hour' : h < 48 ? Math.floor(h) + ' hours' : Math.floor(h / 24) + ' days';
+const open1 = (k, st, form, act, line) => live(k).filter((r) => r[r.length - 1] === st).map((r) => { const wait = WAITED[r[0]] || ['Today, 1:00 PM', 0], left = LIMIT[k] - wait[1], level = left <= 0 ? 0 : left < 4 ? 1 : 2; return { icon: I[k], act, title: line(r), sub: r[1] + ' · ' + wait[0], left, level, pay: k === 'payments' ? 0 : 1, tint: level ? 'var(--acc)' : 'var(--red)', chip: level ? 'chip wait' : 'chip late', due: level === 0 ? 'Late by ' + span(-left) : level === 1 ? 'Due in ' + span(left) : '', go: go(form, r, k) }; });
+const todoAll = [...open1('payments', 'To confirm', 'payment', 'Check payment', (r) => r[0] + ' paid ' + r[3] + ' by ' + (r[2] === 'Bank transfer' ? 'bank transfer' : r[2])), ...open1('applications', 'New', 'application', 'Review', (r) => r[0] + ' applied for a class'), ...open1('enquiries', 'New', 'enquiry', 'Reply', (r) => r[0] + ' sent an enquiry')].sort((x, y) => x.level - y.level || (x.level === 2 ? x.pay - y.pay : 0) || x.left - y.left);
+const change = (id, fn) => touch((p) => ({ menu: alter(p.menu, id, fn) }));
+const setItem = (id, o) => change(id, (a, i) => { a[i] = { ...a[i], ...o }; return a; });
+const flat = (xs, depth) => xs.flatMap((m, i) => {
+const open = s.open.includes(m.id), mv = (by) => () => change(m.id, (a, n) => { const j = n + by; if (j >= 0 && j < a.length) [a[n], a[j]] = [a[j], a[n]]; return a; });
+const pad = depth * (s.narrow ? 14 : 32) + 'px';
+return [{ item: true, pad, wide: depth ? '1 1 100%' : '3 1 200px', label: m.l, href: m.h, open, nest: depth < 2, subLabel: m.k.length === 1 ? '1 sub-item' : m.k.length + ' sub-items', first: i === 0, last: i === xs.length - 1, upLabel: 'Move ' + m.l + ' up', downLabel: 'Move ' + m.l + ' down', rmLabel: 'Remove ' + m.l, setLabel: (e) => setItem(m.id, { l: e.target.value }), setHref: (e) => setItem(m.id, { h: e.target.value }), up: mv(-1), down: mv(1), remove: () => change(m.id, (a, n) => { a.splice(n, 1); return a; }), toggle: () => this.setState({ open: open ? s.open.filter((x) => x !== m.id) : [...s.open, m.id] }) },
+...(open && depth < 2 ? [...flat(m.k, depth + 1), { add: true, pad: (depth + 1) * (s.narrow ? 14 : 32) + 'px', addLabel: 'Add under ' + m.l, go: () => setItem(m.id, { k: [...m.k, N('New sub-item', '/')] }) }] : [])];
+});
+const tree = (xs) => xs.map((m) => ({ label: m.l, href: m.h, children: tree(m.k) }));
+return {
+dlg, setDlg: this.setDlg, hist, noHist: !hist.length, binNote: bin && bin[0], binAct: bin && bin[1], binGo: bin && bin[2], binColor: archived ? 'var(--acc)' : 'var(--red)',
+errCount: errKeys.length ? (errKeys.length === 1 ? 'Fix 1 thing before saving' : 'Fix ' + errKeys.length + ' things before saving') : '', errList: errKeys.map((x) => ({ label: x.label, msg: s.err[x.k], go: () => reach(x.k) })), starred: isForm && !cls && inputs.some((x) => NEED[x.k]), cls, copyGo,
+pic: s.pic, noPic: !s.pic, picErr: s.picErr, picAct: s.pic ? 'Change photo' : 'Add a photo', dropPic: () => touch(() => ({ pic: '', picErr: '' })),
+setPic: (e) => {
+const f = e.target.files && e.target.files[0]; if (!f) return;
+if (!/^image\/(png|jpeg)$/.test(f.type)) return this.setState({ picErr: 'That file is not a JPG or PNG photo. Choose another one.' });
+if (f.size > 5e6) return this.setState({ picErr: 'That photo is over 5 MB. Choose a smaller one.' });
+const rd = new FileReader(); rd.onload = () => touch(() => ({ pic: rd.result, picErr: '' })); rd.readAsDataURL(f); e.target.value = '';
+},
+rep, setRoot: this.setRoot, rootClass: theme === 'dark' ? 'kv dark' : 'kv', light: theme !== 'dark', dark: theme === 'dark', narrow: s.narrow, navOpen: s.navOpen, showNav: !s.narrow || s.navOpen,
+toggleNav: () => this.setState({ navOpen: !s.navOpen }), shellDir: s.narrow ? 'column' : 'row', sideW: s.narrow ? '100%' : '256px', gutter: s.narrow ? '20px' : '36px',
+v: { login: screen === 'login', shell: screen !== 'login', dash: screen === 'dashboard', list: isList, table: isList && !none, media: screen === 'media', staff: screen === 'staff', rep: screen === 'reports', notes: screen === 'notifications', tabs: tabs.length > 0, back: isForm, save: isSet || isForm || screen === 'staff', side: !!side, aside: !!side || real, hist: real, cls: !!cls, copy: screen === 'intake' && real && !archived, bin: !!bin, sections },
+is, title, intro, cta, groups, tabs, tabNote, rows, cols, filters, none: isList && none, noneTitle: 'No ' + title.toLowerCase() + ' yet', q: s.q, setQ: (e) => this.setState({ q: e.target.value, page: 1 }), searchHint: 'Search ' + title.toLowerCase(), empty: isList && !none && matched === 0, beyond: isList && matched > 0 && rows.length === 0,
+countText: total ? (from + 1).toLocaleString('en-GB') + '–' + Math.min(from + s.size, total).toLocaleString('en-GB') + ' of ' + total.toLocaleString('en-GB') : '0 results',
+pager, many: pages > 1, atStart: page === 1, atEnd: page === pages, prev: turn(page - 1), nextPage: turn(page + 1), sizable: total > 10,
+sizes: [10, 25, 50].map((n) => ({ label: n, on: n === s.size, bg: n === s.size ? 'var(--soft)' : 'transparent', color: n === s.size ? 'var(--ink)' : 'var(--mute)', aria: n + ' rows per page', pick: () => this.setState({ size: n, page: 1 }) })),
+ctaGo: screen === 'staff' ? () => ask('invite') : screen === 'notifications' ? () => mark(NOTES.map((n) => n[0])) : isList && LIST[screen][2] ? go(LIST[screen][3], [], screen) : () => {},
+goHome: go('dashboard'), logOut: go('login'), goProfile: go('profile'), goIntakes: go('intakes'), goBack: go(parent), backTo: parent ? LIST[parent][0].toLowerCase() : '',
+goNotes: go('notifications'), unread: unread || '', bellLabel: unread ? 'Notifications, ' + unread + ' unread' : 'Notifications', bellCurrent: screen === 'notifications' ? 'page' : null, bellBg: screen === 'notifications' ? 'var(--soft)' : 'transparent',
+goNoteSet: () => { go('profile')(); this.setState({ tab: 'note' }); }, noNotes: shown.length === 0,
+noteTabs: ['All', 'Unread'].map((x) => ({ label: x === 'Unread' && unread ? 'Unread (' + unread + ')' : x, on: s.filter === x, bg: s.filter === x ? 'var(--soft)' : 'transparent', color: s.filter === x ? 'var(--ink)' : 'var(--mute)', pick: () => this.setState({ filter: x }) })),
+noteDays: ['Today', 'Yesterday', 'Earlier'].map((day) => ({ day, items: shown.filter((n) => n[1] === day).map((n) => ({ icon: I[n[2]], title: n[3], sub: n[4], act: n[5], fresh: fresh(n), weight: fresh(n) ? 600 : 400, tone: fresh(n) ? 'var(--acc)' : 'var(--mute)', markLabel: 'Mark as read: ' + n[3], mark: () => mark([n[0]]), open: () => { mark([n[0]]); go(n[6], n[7], PARENT[n[6]])(); } })) })).filter((d) => d.items.length),
+flipTheme: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }), themeIcon: theme === 'dark' ? I.sun : I.moon, themeLabel: theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode',
+nav: NAV.map(([t, items]) => { const shut = s.shut.includes(t), here = shut && items.some(([k]) => k === active); return { title: t, isOpen: !shut, flip: () => this.setState({ shut: shut ? s.shut.filter((x) => x !== t) : [...s.shut, t] }), turn: shut ? 'rotate(-90deg)' : 'none', color: here ? 'var(--acc)' : 'var(--mute)', weight: here ? 600 : 400, count: shut ? items.reduce((n, [k]) => n + Number(waiting[k] || 0), 0) || '' : '', items: (shut ? [] : items).map(([k, label]) => ({ label, icon: I[k], count: waiting[k] || '', go: go(k), current: active === k ? 'page' : null, weight: active === k ? 600 : 400, color: active === k ? 'var(--acc)' : 'var(--ink)', bg: active === k ? 'var(--soft)' : '' })) }; }),
+stats: [['Payments to confirm', waiting.payments, 'payments', 'To confirm'], ['New applications', waiting.applications, 'applications', 'New'], ['New enquiries', waiting.enquiries, 'enquiries', 'New'], ['Confirmed this month', 'KES ' + sum.toLocaleString('en-GB'), 'reports', 'All']].map(([label, value, k, f]) => ({ label, value, go: () => { go(k)(); this.setState({ filter: f }); } })),
+todo: s.allTodo ? todoAll.slice(0, 20) : todoAll.slice(0, 5), todoNone: todoAll.length === 0, todoMore: todoAll.length > 5 ? (s.allTodo ? 'Show fewer' : 'See all ' + todoAll.length) : '', flipTodo: () => this.setState({ allTodo: !s.allTodo }),
+next: live('intakes').filter((r) => r[4] === 'Open').sort((x, y) => day(x[1]) - day(y[1])).slice(0, 5).map((r) => { const [a, b] = r[2].split(' of ').map(Number); return { name: r[0], date: r[1], seats: r[2] + ' places', pct: Math.round(a / b * 100) + '%', go: go('intake', r, 'intakes') }; }),
+quick: [['Record a payment', 'payment', 'payments'], ['Add an intake', 'intake', 'intakes'], ['Issue a certificate', 'certificate', 'certificates'], ['Write an announcement', 'announcement', 'announcements']].map(([label, f, k]) => ({ label, icon: I[k], go: go(f, [], k) })).concat([{ label: 'Edit the homepage', icon: I.pages, go: go('page', LIST.pages[5][0], 'pages') }]),
+status: s.msg || (s.dirty ? 'You have unsaved changes' : ''), clean: !s.dirty, save: () => commit('Saved'),
+checks: checks.map(([label, ok]) => ({ label, icon: ok ? I.yes : I.no, color: ok ? 'var(--acc)' : 'var(--edge)' })), sideTitle: side && side.t, sideNote: side && side.n, sideAct: side && side.a, sideOff: checks.some((c) => !c[1]), sideGo: () => side.st || side.w ? commit(side.m, real ? side.st : '', side.w && !(!real && screen === 'payment') ? side.w : '') : this.setState({ msg: side.m }), sideB: side && side.b || '', sideBGo: side && side.bgo ? side.bgo : () => this.setState((p) => ({ msg: side.bm, log: [note(side.bw), ...p.log] })),
+people: s.crew.map((c) => ({ name: c.name, pic: c.id === 0 ? s.pic : '', noPic: c.id !== 0 || !s.pic, role: c.role, ini: c.ini, invited: !!c.invited, on: c === whoIs, bg: c === whoIs ? 'var(--soft)' : '', pick: () => this.setState({ who: c.id }) })), who: whoIs.name, whoSuper: whoIs.id === 0, whoStaff: whoIs.id !== 0,
+whoMail: whoIs.email || '', whoInvited: !!whoIs.invited, resend: () => this.setState({ msg: 'Invitation sent again to ' + whoIs.email }), removeWho: () => ask('remove'), removeAct: whoIs.invited ? 'Cancel invitation' : 'Remove from the CMS',
+whoNote: whoIs.id === 0 ? 'Super admins can always use everything.' : 'Start from a role, then tick or untick anything.',
+rolePick: Object.keys(ROLES).map((x) => ({ label: x, on: whoIs.role === x, edge: whoIs.role === x ? 'var(--acc)' : 'var(--edge)', bg: whoIs.role === x ? 'var(--soft)' : 'transparent', pick: () => touch((p) => ({ crew: p.crew.map((c) => c.id === whoIs.id ? { ...c, role: x, acc: ROLES[x] } : c) })) })),
+mods: MODS.map((label, i) => ({ label, on: whoIs.id === 0 || whoIs.acc.includes(i), flip: () => touch((p) => ({ crew: p.crew.map((c) => c.id === whoIs.id ? { ...c, role: 'Custom', acc: c.acc.includes(i) ? c.acc.filter((x) => x !== i) : [...c.acc, i] } : c) })) })),
+menu: flat(s.menu, 0), addMenu: () => touch((p) => ({ menu: [...p.menu, N('New item', '/')] })), addSection: () => touch((p) => ({ extra: Math.max(p.extra, s.saved[rid + 'extra'] || 0) + 1 })),
+seoTitle: val('search.st', SET.search[1][0][1][0][2]), seoDesc: val('search.sd', SET.search[1][0][1][1][2]),
+code: is.code ? JSON.stringify({ cta: { href: val('menu.bh', '/course-galley/shop/'), label: val('menu.bl', 'Shop for a Course Now!') }, nav: tree(s.menu) }, null, 2) : ''
+};
+}
+}
+</script>
+</body>
+</html>

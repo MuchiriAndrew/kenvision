@@ -1,8 +1,11 @@
 import { createHmac, timingSafeEqual, randomUUID } from 'node:crypto'
 import { APIError, type Endpoint, type PayloadRequest } from 'payload'
 import { sql } from '@payloadcms/db-postgres'
+import { idOf } from '../access/roles'
 import { requireTrustedForm, validEmail } from './forms'
-import { confirmApplication } from './admissions'
+import { withContext } from './context'
+import { placesTaken, takesApplications } from './intakes'
+import { codeTaken, confirmOnline, paymentNews, submitPayment } from './payments'
 import { emailSettings, sendSafe, staffEmails } from './email/send'
 import { paymentNotice } from './email/templates'
 
@@ -60,7 +63,7 @@ async function booking(req:PayloadRequest,body:any) {
 async function reconcile(req:PayloadRequest,id:string, reference:string) {
   // Fetch an authoritative payment using this app's credential. Never trust a browser/webhook success flag.
   const payment=await api(`/me/customer-payments/${encodeURIComponent(reference)}`)
-  let confirmed:any, notice:{doc:any;amount:number}|undefined
+  let confirmed:any, notice:{doc:any;amount:number}|undefined, toCheck:any
   const state=await locked(req,id,async(doc,tx)=>{
     const attempts=structuredClone(doc.tumizi?.attempts || [])
     const attempt=attempts.find((a:any)=>a.reference===reference)
@@ -73,18 +76,24 @@ async function reconcile(req:PayloadRequest,id:string, reference:string) {
     if(payment.status==='succeeded') {
       const receipt=String(payment.mpesa_receipt_number || '')
       if(Number(payment.amount_received)!==attempt.amount || !receipt || !payment.transaction_id || receipts.length>1 || payment.review_reason) attempt.review='Payment needs staff reconciliation.'
-      else if(doc.status!=='confirmed') confirmed={amount:attempt.amount,currency:'KES',mpesaCode:receipt}
+      else if(doc.status!=='confirmed') confirmed={amount:attempt.amount,code:receipt.toUpperCase()}
     } else if(['review_required','reversed','refunded'].includes(payment.status)) attempt.review='Payment needs staff reconciliation.'
     // Staff hear about each payment once, however often its status is checked.
     if(confirmed || (attempt.review && !reviewedBefore)) notice={doc,amount:attempt.amount}
-    await (req.payload as any).update({collection:'applications',id,req:tx,overrideAccess:true,data:{tumizi:{...doc.tumizi,attempts},...(Number(payment.amount_received)>0 && doc.status!=='confirmed' && !['cancelled','rejected'].includes(doc.status) ? {status:'payment-submitted',...(payment.mpesa_receipt_number ? {mpesaCode:payment.mpesa_receipt_number} : {})} : {})}})
+    // Money that arrived but does not add up waits in Payments for a person to check.
+    if(attempt.review && !reviewedBefore && Number(payment.amount_received)>0 && doc.status!=='confirmed') {
+      const code=payment.mpesa_receipt_number ? String(payment.mpesa_receipt_number).toUpperCase() : null
+      if(!(await codeTaken(tx,code))) toCheck=await submitPayment(tx,{...doc,intake:idOf(doc.intake),student:idOf(doc.student)},{code,amount:Number(payment.amount_received),currency:'KES',notes:'Tumizi could not match this payment by itself. Check the amount and the receipts in Tumizi.'})
+    }
+    await (req.payload as any).update({collection:'applications',id,req:withContext(tx,{settling:true,history:false}),overrideAccess:true,data:{tumizi:{...doc.tumizi,attempts},...(Number(payment.amount_received)>0 && doc.status!=='confirmed' && !['cancelled','rejected'].includes(doc.status) ? {status:'payment-submitted',...(payment.mpesa_receipt_number ? {mpesaCode:payment.mpesa_receipt_number} : {})} : {})}})
     return {applicationStatus:doc.status,payment:publicAttempt(attempt)}
   })
   if(confirmed) {
     try {
-      const result:any=await confirmApplication(req,id,confirmed,{verifiedTumizi:true})
+      const result=await confirmOnline(req,id,confirmed)
       // Tumizi's notification and the customer's own status check can arrive together.
-      if(result.alreadyConfirmed)notice=undefined
+      if(result.repeat)notice=undefined
+      if(!result.placed)throw new Error('The payment is recorded, and staff must give the place')
       state.applicationStatus='confirmed'
     }catch {
       confirmed=undefined
@@ -97,6 +106,7 @@ async function reconcile(req:PayloadRequest,id:string, reference:string) {
       state.payment={...state.payment,status:'review_required',review:'Payment received. The training team must complete your booking.'}
     }
   }
+  if(toCheck)await paymentNews(req,toCheck)
   if(notice) {
     const settings=await emailSettings(req)
     await sendSafe(req,staffEmails(settings),paymentNotice(notice.doc,Boolean(confirmed),notice.amount,settings),undefined,settings)
@@ -114,12 +124,12 @@ export const tumiziEndpoints:Endpoint[]=[
     const phone=String(body.phone||doc.phone).replace(/[\s+()-]/g,'').replace(/^0/,'254')
     if(!/^254[17]\d{8}$/.test(phone))throw new APIError('Enter a valid Kenyan M-Pesa phone number.',400)
     const attempt=await locked(req,String(doc.id),async(current,tx)=>{
-      if(!['new','awaiting-payment','payment-submitted'].includes(current.status))throw new APIError('This booking cannot accept another payment.',409)
+      if(!['new','reviewing','awaiting-payment','payment-submitted'].includes(current.status) || current.paymentStatus==='paid')throw new APIError('This booking cannot accept another payment.',409)
       const attempts=structuredClone(current.tumizi?.attempts||[])
       const last=attempts.at(-1)
       if(last && !terminal.has(last.payment?.status))return last
       if(current.status==='payment-submitted' && !last)throw new APIError('Your earlier payment is under review. Contact training before paying again.',409)
-      if(!current.intake?.published || !['open','filling'].includes(current.intake.status) || new Date(current.intake.startsAt).getTime()<=Date.now() || (current.intake.registrationDeadline && new Date(current.intake.registrationDeadline).getTime()<Date.now()))throw new APIError('Contact training before paying for this intake.',409)
+      if(!current.intake || !takesApplications(current.intake,await placesTaken(tx,current.intake.id),Number(current.traineeCount||1)))throw new APIError('Contact training before paying for this intake.',409)
       const amount=Number(current.intake?.fee)*Number(current.traineeCount||1)
       if(current.intake?.currency!=='KES' || !Number.isSafeInteger(amount)||amount<1||amount>250000)throw new APIError('Contact training to pay this booking. Online payments require a whole KES amount up to 250,000.',409)
       const next={reference:`kv-${current.id}-${randomUUID()}`,amount,method:body.method,phone,createdAt:new Date().toISOString()}

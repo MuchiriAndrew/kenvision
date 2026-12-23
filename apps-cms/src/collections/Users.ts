@@ -1,23 +1,36 @@
+import { APIError, type CollectionConfig } from 'payload'
+import { isRole, isStaff, isSuper, nobody, SECTIONS, superOnly } from '../access/roles'
 import { emailSettings, sendSafe } from '../lib/email/send'
-import { requireTrustedForm, validEmail } from '../lib/forms'
 import { passwordReset } from '../lib/email/templates'
-import type { CollectionConfig } from 'payload'
-import { hasRole, isRole } from '../access/roles'
-const ownOrAdmin = ({ req }: any) =>
-  isRole(req.user, 'super-admin') ? true : req.user ? { id: { equals: req.user.id } } : false
-const adminField = ({ req }: any) => isRole(req.user, 'super-admin')
+import { serverOnly } from '../lib/fields'
+import { requireTrustedForm, validEmail } from '../lib/forms'
+import { keepOneSuperAdmin, passwordProblem, resetContent } from '../lib/staff'
+
+const ownOrSuper = ({ req }: any) =>
+  isSuper(req.user) ? true : req.user ? { id: { equals: req.user.id } } : false
+const superField = ({ req }: any) => isSuper(req.user)
+const alert = (name: string, label: string) => ({
+  name,
+  type: 'checkbox' as const,
+  label,
+  defaultValue: false,
+  access: serverOnly,
+})
+
 export const Users: CollectionConfig = {
   slug: 'users',
-  admin: { useAsTitle: 'fullName', group: 'Settings' },
+  // Staff are looked after in Staff access, and students in Students.
+  admin: { useAsTitle: 'fullName', group: 'Admin', hidden: true },
   access: {
-    admin: ({ req }) =>
-      Boolean(req.user && isRole(req.user, 'super-admin', 'registrar', 'finance', 'editor')),
-    read: ownOrAdmin,
-    update: ownOrAdmin,
+    admin: ({ req }) => isStaff(req.user),
+    read: ownOrSuper,
+    // Everyone changes their own details through My profile, which checks each change.
+    update: superOnly,
     create: async ({ req }) =>
-      isRole(req.user, 'super-admin') ||
+      isSuper(req.user) ||
       (await req.payload.count({ collection: 'users', overrideAccess: true, req })).totalDocs === 0,
-    delete: hasRole('super-admin'),
+    // STAFF-6: old records must keep the name of the person who made them.
+    delete: nobody,
   },
   auth: {
     tokenExpiration: 60 * 60 * 8,
@@ -27,63 +40,151 @@ export const Users: CollectionConfig = {
     forgotPassword: {
       expiration: 86400000,
       generateEmailSubject: () => 'Reset your Kenvision password',
-      generateEmailHTML: async ({ token, req } = {}) => {
-        const settings=req ? await (req.payload as any).findGlobal({slug:'site-settings',depth:1,overrideAccess:true,req}) : {}
-        return passwordReset(token||'',settings).html
+      generateEmailHTML: async ({ token, req, user } = {}) => {
+        const settings = req ? await emailSettings(req) : {}
+        return resetContent(user, token || '', settings, passwordReset).html
       },
-
     },
   },
-  endpoints:[{path:'/request-reset',method:'post',handler:async(req)=>{
-    requireTrustedForm(req)
-    const body=req.json?await req.json():{}
-    const message='If that email exists, a password reset link has been sent.'
-    if(!validEmail(body.email))return Response.json({success:true,message})
-    const cms=req.payload as any
-    const result=await cms.find({collection:'users',where:{email:{equals:body.email.trim().toLowerCase()}},depth:0,limit:1,overrideAccess:true,req})
-    const user=result.docs[0]
-    if(user){
-      try{
-        const token=await cms.forgotPassword({collection:'users',data:{email:user.email},disableEmail:true,req})
-        const settings=await emailSettings(req)
-        await sendSafe(req,user.email,passwordReset(token,settings),{collection:'users',id:user.id},settings)
-      }catch{req.payload.logger.error({msg:'Password reset invitation could not be generated'})}
-    }
-    return Response.json({success:true,message})
-  }}],
+  endpoints: [
+    {
+      path: '/request-reset',
+      method: 'post',
+      handler: async (req) => {
+        requireTrustedForm(req)
+        const body = req.json ? await req.json() : {}
+        const message = 'If that email exists, a password reset link has been sent.'
+        if (!validEmail(body.email)) return Response.json({ success: true, message })
+        const cms = req.payload as any
+        const result = await cms.find({
+          collection: 'users',
+          where: { email: { equals: body.email.trim().toLowerCase() } },
+          depth: 0,
+          limit: 1,
+          overrideAccess: true,
+          req,
+        })
+        const user = result.docs[0]
+        if (user && !user.removedAt) {
+          try {
+            const token = await cms.forgotPassword({
+              collection: 'users',
+              data: { email: user.email },
+              disableEmail: true,
+              req,
+            })
+            const settings = await emailSettings(req)
+            await sendSafe(
+              req,
+              user.email,
+              resetContent(user, token, settings, passwordReset),
+              { collection: 'users', id: user.id, quiet: true },
+              settings,
+            )
+          } catch {
+            req.payload.logger.error({ msg: 'Password reset invitation could not be generated' })
+          }
+        }
+        return Response.json({ success: true, message })
+      },
+    },
+  ],
   hooks: {
+    beforeOperation: [
+      async ({ args, operation, req }) => {
+        if ((operation as string) !== 'resetPassword') return args
+        const { password, token } = (args as any).data || {}
+        const { docs } = await (req.payload as any).find({
+          collection: 'users',
+          where: { resetPasswordToken: { equals: String(token || '') } },
+          limit: 1,
+          depth: 0,
+          overrideAccess: true,
+          req,
+        })
+        const problem = passwordProblem(password, docs[0]?.email, docs[0]?.role !== 'student')
+        if (problem) throw new APIError(problem, 400)
+        return args
+      },
+    ],
     beforeValidate: [
-      ({ data, originalDoc }) => {
-        if (
-          data?.password &&
-          (data.password.length < 10 ||
-            data.password.toLowerCase() === (data.email || originalDoc?.email)?.toLowerCase() ||
-            ['password123', '1234567890', 'qwerty12345'].includes(data.password.toLowerCase()))
-        )
-          throw new Error(
-            'Use a password of at least 10 characters that is not common or your email.',
+      async ({ data, operation, originalDoc, req }) => {
+        if (!data) return data
+        if (data.password) {
+          const role = data.role || originalDoc?.role
+          const problem = passwordProblem(
+            data.password,
+            data.email || originalDoc?.email,
+            role !== 'student',
           )
+          if (problem) throw new APIError(problem, 400)
+        }
+        // The first account has to be able to add the others.
+        if (operation === 'create' && !data.role) {
+          const { totalDocs } = await req.payload.count({
+            collection: 'users',
+            overrideAccess: true,
+            req,
+          })
+          if (!totalDocs) data.role = 'super-admin'
+        }
         return data
+      },
+    ],
+    beforeChange: [
+      async ({ data, operation, originalDoc, req }) => {
+        if (operation === 'update') await keepOneSuperAdmin(req, originalDoc, { ...originalDoc, ...data })
+        return data
+      },
+    ],
+    beforeLogin: [
+      ({ user }) => {
+        if ((user as any).removedAt)
+          throw new APIError('This account can no longer sign in. Ask a super admin.', 403)
+        return user
       },
     ],
   },
   fields: [
-    {name:'emailLog',type:'json',admin:{readOnly:true},access:{read:({req})=>isRole(req.user,'admin'),create:()=>false,update:()=>false}},
-    { name: 'fullName', type: 'text' },
-    { name: 'phone', type: 'text' },
+    { name: 'fullName', type: 'text', label: 'Full name' },
+    { name: 'phone', type: 'text', label: 'Phone' },
     {
       name: 'role',
       type: 'select',
+      label: 'Role',
       required: true,
-      defaultValue: 'super-admin',
-      options: ['super-admin', 'registrar', 'finance', 'editor', 'student', 'admin'],
-      access: { create: adminField, update: adminField },
+      defaultValue: 'student',
+      options: ['super-admin', 'registrar', 'finance', 'editor', 'custom', 'student', 'admin'],
+      access: { create: superField, update: superField },
+    },
+    // STAFF-2. Empty means the role's own list.
+    {
+      name: 'sections',
+      type: 'select',
+      label: 'Can use',
+      hasMany: true,
+      options: [...SECTIONS],
+      access: { create: superField, update: superField },
     },
     {
       name: 'student',
       type: 'relationship',
       relationTo: 'students',
-      access: { create: adminField, update: adminField },
+      access: { create: superField, update: superField },
+    },
+    { name: 'photo', type: 'upload', relationTo: 'staff-photos', access: serverOnly },
+    alert('emailOnPayment', 'A payment is waiting to be confirmed'),
+    alert('emailOnApplication', 'Someone applies for a class'),
+    alert('emailOnEnquiry', 'A new enquiry comes in'),
+    alert('emailOnIntakeFull', 'An intake is full'),
+    { name: 'removedAt', type: 'date', index: true, access: serverOnly },
+    { name: 'newEmail', type: 'email', access: { ...serverOnly, read: nobody } },
+    { name: 'newEmailTokenHash', type: 'text', index: true, access: { ...serverOnly, read: nobody } },
+    { name: 'newEmailExpiresAt', type: 'date', access: { ...serverOnly, read: nobody } },
+    {
+      name: 'emailLog',
+      type: 'json',
+      access: { ...serverOnly, read: ({ req }) => isRole(req.user, 'super-admin') },
     },
   ],
 }

@@ -86,6 +86,11 @@ export interface Config {
     certificates: Certificate;
     enquiries: Enquiry;
     applications: Application;
+    'change-history': ChangeHistory;
+    notifications: Notification;
+    attendance: Attendance;
+    'staff-invitations': StaffInvitation;
+    'staff-photos': StaffPhoto;
     redirects: Redirect;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -113,6 +118,11 @@ export interface Config {
     certificates: CertificatesSelect<false> | CertificatesSelect<true>;
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
     applications: ApplicationsSelect<false> | ApplicationsSelect<true>;
+    'change-history': ChangeHistorySelect<false> | ChangeHistorySelect<true>;
+    notifications: NotificationsSelect<false> | NotificationsSelect<true>;
+    attendance: AttendanceSelect<false> | AttendanceSelect<true>;
+    'staff-invitations': StaffInvitationsSelect<false> | StaffInvitationsSelect<true>;
+    'staff-photos': StaffPhotosSelect<false> | StaffPhotosSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -158,19 +168,21 @@ export interface UserAuthOperations {
   };
 }
 /**
- * Everything brought over from the previous website. Each entry keeps its original address so shared links keep working.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "legacy-content".
  */
 export interface LegacyContent {
   id: number;
   title: string;
+  template?: ('article' | 'course' | 'event' | 'download' | 'page' | 'topic') | null;
   /**
-   * One or two sentences. Shown under the title, on cards and in search results.
+   * Shown under the title, on cards and in search results.
    */
   excerpt?: string | null;
   featuredImage?: (number | null) | Media;
+  /**
+   * Everything visitors see on the page is edited here.
+   */
   body?: {
     root: {
       type: string;
@@ -187,7 +199,7 @@ export interface LegacyContent {
     [k: string]: unknown;
   } | null;
   /**
-   * Scripts and unsafe markup are removed on save.
+   * Everything visitors see on the page is edited here. This page is written in HTML. Scripts are removed when you save.
    */
   bodyHtml?: string | null;
   downloads?:
@@ -197,36 +209,41 @@ export interface LegacyContent {
         id?: string | null;
       }[]
     | null;
-  /**
-   * For example “KES 5K off”. Leave empty when there is no offer.
-   */
-  badge?: string | null;
+  published?: boolean | null;
   details?: {
     startsAt?: string | null;
     endsAt?: string | null;
     /**
-     * As it should appear, for example “KES 15,000”.
+     * As it should appear, for example KES 15,000
      */
     fee?: string | null;
     venue?: string | null;
     address?: string | null;
     /**
-     * When linked, visitors can apply for this intake directly from the page.
+     * Sends the Book button to this class.
      */
     intake?: (number | null) | Intake;
   };
   /**
-   * The part after the domain. Keep it unchanged so links already shared on social media keep working.
+   * For example, New
    */
+  badge?: string | null;
   path: string;
   /**
-   * Only for old addresses. Leave empty for normal pages.
+   * Optional.
    */
   redirectTo?: string | null;
   seo?: {
+    /**
+     * Leave empty to use the page title.
+     */
     title?: string | null;
     description?: string | null;
+    image?: (number | null) | Media;
   };
+  topics?: (number | LegacyContent)[] | null;
+  publishedAt?: string | null;
+  listing?: ('articles' | 'courses' | 'events' | 'downloads') | null;
   contentMode?: ('html' | 'richText') | null;
   originalExcerpt?: string | null;
   reviewNotes?: string | null;
@@ -236,17 +253,6 @@ export interface LegacyContent {
   sourceKey: string;
   sourceModifiedAt?: string | null;
   importHash?: string | null;
-  published?: boolean | null;
-  /**
-   * Decides the page layout.
-   */
-  template?: ('article' | 'course' | 'event' | 'download' | 'page' | 'topic') | null;
-  /**
-   * Adds an automatic list under the page content.
-   */
-  listing?: ('articles' | 'courses' | 'events' | 'downloads') | null;
-  topics?: (number | LegacyContent)[] | null;
-  publishedAt?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -256,9 +262,15 @@ export interface LegacyContent {
  */
 export interface Media {
   id: number;
+  /**
+   * Read out to people who can’t see it, and used to find it here.
+   */
+  alt: string;
+  /**
+   * Optional. Who took it.
+   */
   credit?: string | null;
   sourceUrl?: string | null;
-  alt: string;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -327,21 +339,47 @@ export interface Media {
  */
 export interface Intake {
   id: number;
-  seatsTaken?: number | null;
-  slug?: string | null;
-  name: string;
+  /**
+   * Start typing a course name
+   */
+  courses?: (number | Course)[] | null;
+  code?: string | null;
+  venue?: string | null;
+  /**
+   * Optional. For example, Run with Beam Auto.
+   */
+  partnerLabel?: string | null;
+  /**
+   * Day first, for example 4 Jan 2027
+   */
   startsAt: string;
   endsAt?: string | null;
   registrationDeadline?: string | null;
-  code?: string | null;
-  category?: string | null;
-  venue?: string | null;
-  partnerLabel?: string | null;
   hours?: string | null;
   duration?: string | null;
+  currency?: ('KES' | 'USD') | null;
+  fee?: number | null;
+  seatLimit?: number | null;
+  seatsTaken?: number | null;
+  attendanceMarks?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   overview?: string | null;
   audience?: string | null;
   requirements?: string | null;
+  /**
+   * Leave empty to use the course photo.
+   */
+  heroImage?: (number | null) | Media;
+  /**
+   * For example, Day 1: Site survey and camera types
+   */
   dailyPlan?:
     | {
         day: string;
@@ -357,19 +395,23 @@ export interface Intake {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Leave empty to use the ones on the policies page.
+   */
+  bookingPoliciesText?: string | null;
   bookingPolicies?:
     | {
         policy: string;
         id?: string | null;
       }[]
     | null;
-  heroImage?: (number | null) | Media;
-  fee?: number | null;
-  currency?: ('KES' | 'USD') | null;
-  seatLimit?: number | null;
+  state?: ('draft' | 'open' | 'closed' | 'running' | 'ended') | null;
+  name: string;
+  slug?: string | null;
+  category?: string | null;
   status: 'open' | 'filling' | 'full' | 'closed' | 'draft';
-  courses?: (number | Course)[] | null;
   published?: boolean | null;
+  archivedAt?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -379,16 +421,11 @@ export interface Intake {
  */
 export interface Course {
   id: number;
-  outcomes?:
-    | {
-        outcome: string;
-        id?: string | null;
-      }[]
-    | null;
-  featuredOnHome?: boolean | null;
   title: string;
-  slug: string;
   category: 'Security Systems' | 'Automotive' | 'Electrical & Power' | 'ICT & Technical' | 'Professional & Management';
+  /**
+   * One or two sentences. Shown on course cards.
+   */
   summary: string;
   description?: {
     root: {
@@ -405,17 +442,37 @@ export interface Course {
     };
     [k: string]: unknown;
   } | null;
+  image?: (number | null) | Media;
+  /**
+   * Each intake can set its own fee, in KES or USD.
+   */
   fee?: number | null;
   duration?: string | null;
   deliveryModes?: ('In person' | 'Online' | 'Hybrid')[] | null;
+  /**
+   * Press Enter after each one.
+   */
   tags?: string[] | null;
-  image?: (number | null) | Media;
+  outcomesText?: string | null;
   active?: boolean | null;
-  sortOrder?: number | null;
+  featuredOnHome?: boolean | null;
   seo?: {
+    /**
+     * Leave empty to use the page title.
+     */
     title?: string | null;
     description?: string | null;
+    image?: (number | null) | Media;
   };
+  outcomes?:
+    | {
+        outcome: string;
+        id?: string | null;
+      }[]
+    | null;
+  slug: string;
+  sortOrder?: number | null;
+  archivedAt?: string | null;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -448,6 +505,7 @@ export interface LegacyAsset {
 export interface File {
   id: number;
   title: string;
+  purpose?: ('resource' | 'receipt' | 'certificate') | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -470,8 +528,8 @@ export interface Testimonial {
   person: string;
   organization?: string | null;
   photo?: (number | null) | Media;
-  sortOrder?: number | null;
   published?: boolean | null;
+  sortOrder?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -482,10 +540,10 @@ export interface Testimonial {
 export interface Client {
   id: number;
   name: string;
-  logo?: (number | null) | Media;
   url?: string | null;
-  sortOrder?: number | null;
+  logo?: (number | null) | Media;
   published?: boolean | null;
+  sortOrder?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -499,8 +557,8 @@ export interface TeamMember {
   role?: string | null;
   bio?: string | null;
   photo?: (number | null) | Media;
-  sortOrder?: number | null;
   published?: boolean | null;
+  sortOrder?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -510,6 +568,33 @@ export interface TeamMember {
  */
 export interface User {
   id: number;
+  fullName?: string | null;
+  phone?: string | null;
+  role: 'super-admin' | 'registrar' | 'finance' | 'editor' | 'custom' | 'student' | 'admin';
+  sections?:
+    | (
+        | 'applications'
+        | 'payments'
+        | 'enquiries'
+        | 'courses'
+        | 'students'
+        | 'certificates'
+        | 'announcements'
+        | 'resources'
+        | 'website'
+        | 'reports'
+      )[]
+    | null;
+  student?: (number | null) | Student;
+  photo?: (number | null) | StaffPhoto;
+  emailOnPayment?: boolean | null;
+  emailOnApplication?: boolean | null;
+  emailOnEnquiry?: boolean | null;
+  emailOnIntakeFull?: boolean | null;
+  removedAt?: string | null;
+  newEmail?: string | null;
+  newEmailTokenHash?: string | null;
+  newEmailExpiresAt?: string | null;
   emailLog?:
     | {
         [k: string]: unknown;
@@ -519,10 +604,6 @@ export interface User {
     | number
     | boolean
     | null;
-  fullName?: string | null;
-  phone?: string | null;
-  role: 'super-admin' | 'registrar' | 'finance' | 'editor' | 'student' | 'admin';
-  student?: (number | null) | Student;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -552,23 +633,26 @@ export interface Student {
   fullName: string;
   email: string;
   phone?: string | null;
-  status: 'active' | 'inactive' | 'suspended' | 'alumni';
   studentNumber?: string | null;
   organization?: string | null;
   country?: string | null;
-  user?: (number | null) | User;
-  courses?: (number | Course)[] | null;
+  status: 'active' | 'inactive' | 'suspended' | 'alumni';
+  /**
+   * Only staff see this.
+   */
   notes?: string | null;
   access?: {
     portalAccess?: ('none' | 'active' | 'suspended') | null;
     accessExpiresAt?: string | null;
-    courses?: (number | Course)[] | null;
-    extraResources?: (number | CourseResource)[] | null;
+    balanceDue?: number | null;
     canBookClasses?: boolean | null;
     canDownloadCertificates?: boolean | null;
-    balanceDue?: number | null;
+    courses?: (number | Course)[] | null;
+    extraResources?: (number | CourseResource)[] | null;
     accessNotes?: string | null;
   };
+  user?: (number | null) | User;
+  courses?: (number | Course)[] | null;
   accessLog?:
     | {
         changedBy?: (number | null) | User;
@@ -585,6 +669,7 @@ export interface Student {
         id?: string | null;
       }[]
     | null;
+  archivedAt?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -595,15 +680,43 @@ export interface Student {
 export interface CourseResource {
   id: number;
   title: string;
-  description?: string | null;
   course: number | Course;
+  description?: string | null;
+  resourceType?: ('document' | 'video' | 'link' | 'image') | null;
   file?: (number | null) | File;
   externalUrl?: string | null;
-  resourceType?: ('document' | 'video' | 'link' | 'image') | null;
   published?: boolean | null;
   sortOrder?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "staff-photos".
+ */
+export interface StaffPhoto {
+  id: number;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    small?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -612,84 +725,17 @@ export interface CourseResource {
 export interface ContentPage {
   id: number;
   title: string;
-  slug: string;
-  renderMode: 'prototype' | 'native';
-  prototypeFile?: string | null;
-  copyOverrides?:
-    | {
-        /**
-         * Editor-facing name for this text slot.
-         */
-        label: string;
-        target:
-          'h1' | 'h2' | 'h3' | 'p' | 'a' | 'button' | 'label' | 'th' | 'td' | 'small' | 'strong' | 'li' | 'summary';
-        index: number;
-        content: string;
-        id?: string | null;
-      }[]
-    | null;
+  /**
+   * Leave empty to use the page name.
+   */
   navigationLabel?: string | null;
   summary?: string | null;
-  hero?: {
-    eyebrow?: string | null;
-    heading?: string | null;
-    body?: string | null;
-    image?: (number | null) | Media;
-    primaryLabel?: string | null;
-    primaryUrl?: string | null;
-    secondaryLabel?: string | null;
-    secondaryUrl?: string | null;
-  };
-  homeContent?: {
-    scheduleHeading?: string | null;
-    servicesHeading?: string | null;
-    servicesBody?: string | null;
-    services?:
-      | {
-          label: string;
-          id?: string | null;
-        }[]
-      | null;
-    intakesEyebrow?: string | null;
-    intakesHeading?: string | null;
-    stepsHeading?: string | null;
-    steps?:
-      | {
-          number: string;
-          title: string;
-          body?: string | null;
-          id?: string | null;
-        }[]
-      | null;
-    disciplinesEyebrow?: string | null;
-    disciplinesHeading?: string | null;
-    disciplinesBody?: string | null;
-    disciplines?:
-      | {
-          title: string;
-          body?: string | null;
-          id?: string | null;
-        }[]
-      | null;
-    trustEyebrow?: string | null;
-    trustHeading?: string | null;
-    trustBody?: string | null;
-    countries?:
-      | {
-          name: string;
-          id?: string | null;
-        }[]
-      | null;
-    ctaHeading?: string | null;
-    ctaBody?: string | null;
-  };
   sections?:
     | (
         | {
             eyebrow?: string | null;
             title: string;
             lead?: string | null;
-            image?: (number | null) | Media;
             links?:
               | {
                   label?: string | null;
@@ -697,6 +743,7 @@ export interface ContentPage {
                   id?: string | null;
                 }[]
               | null;
+            image?: (number | null) | Media;
             variant?: ('dark' | 'light' | 'image') | null;
             hidden?: boolean | null;
             id?: string | null;
@@ -750,6 +797,9 @@ export interface ContentPage {
           }
         | {
             heading?: string | null;
+            /**
+             * Shows the next classes from Intakes.
+             */
             limit?: number | null;
             hidden?: boolean | null;
             id?: string | null;
@@ -773,6 +823,9 @@ export interface ContentPage {
             blockType: 'disciplines';
           }
         | {
+            /**
+             * Logos come from Clients.
+             */
             heading?: string | null;
             hidden?: boolean | null;
             id?: string | null;
@@ -780,6 +833,9 @@ export interface ContentPage {
             blockType: 'clientsStrip';
           }
         | {
+            /**
+             * Quotes come from Testimonials.
+             */
             heading?: string | null;
             hidden?: boolean | null;
             id?: string | null;
@@ -827,6 +883,9 @@ export interface ContentPage {
             blockType: 'timeline';
           }
         | {
+            /**
+             * People come from Team.
+             */
             heading?: string | null;
             hidden?: boolean | null;
             id?: string | null;
@@ -983,11 +1042,87 @@ export interface ContentPage {
           }
       )[]
     | null;
+  /**
+   * Changing this also redirects the old address.
+   */
+  slug: string;
   seo?: {
+    /**
+     * Leave empty to use the page title.
+     */
     title?: string | null;
     description?: string | null;
     image?: (number | null) | Media;
   };
+  renderMode: 'prototype' | 'native';
+  prototypeFile?: string | null;
+  copyOverrides?:
+    | {
+        /**
+         * Editor-facing name for this text slot.
+         */
+        label: string;
+        target:
+          'h1' | 'h2' | 'h3' | 'p' | 'a' | 'button' | 'label' | 'th' | 'td' | 'small' | 'strong' | 'li' | 'summary';
+        index: number;
+        content: string;
+        id?: string | null;
+      }[]
+    | null;
+  hero?: {
+    eyebrow?: string | null;
+    heading?: string | null;
+    body?: string | null;
+    image?: (number | null) | Media;
+    primaryLabel?: string | null;
+    primaryUrl?: string | null;
+    secondaryLabel?: string | null;
+    secondaryUrl?: string | null;
+  };
+  homeContent?: {
+    scheduleHeading?: string | null;
+    servicesHeading?: string | null;
+    servicesBody?: string | null;
+    services?:
+      | {
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    intakesEyebrow?: string | null;
+    intakesHeading?: string | null;
+    stepsHeading?: string | null;
+    steps?:
+      | {
+          number: string;
+          title: string;
+          body?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    disciplinesEyebrow?: string | null;
+    disciplinesHeading?: string | null;
+    disciplinesBody?: string | null;
+    disciplines?:
+      | {
+          title: string;
+          body?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    trustEyebrow?: string | null;
+    trustHeading?: string | null;
+    trustBody?: string | null;
+    countries?:
+      | {
+          name: string;
+          id?: string | null;
+        }[]
+      | null;
+    ctaHeading?: string | null;
+    ctaBody?: string | null;
+  };
+  archivedAt?: string | null;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -1006,15 +1141,20 @@ export interface ContentPage {
  */
 export interface Enrollment {
   id: number;
-  source?: ('application' | 'staff' | 'portal-booking') | null;
-  application?: (number | null) | Application;
   student: number | Student;
   intake: number | Intake;
+  source?: ('application' | 'staff' | 'portal-booking') | null;
   status?: ('pending-payment' | 'confirmed' | 'in-progress' | 'completed' | 'cancelled') | null;
   trainer?: string | null;
+  /**
+   * Worked out from the class list once days are marked.
+   */
+  attendance?: number | null;
   joiningInstructions?: string | null;
   whatToBring?: string | null;
-  attendance?: number | null;
+  studentName?: string | null;
+  application?: (number | null) | Application;
+  archivedAt?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1024,9 +1164,52 @@ export interface Enrollment {
  */
 export interface Application {
   id: number;
+  applicantName: string;
+  phone: string;
+  email: string;
+  country?: string | null;
   /**
-   * Tumizi collection attempts and authoritative payment reconciliation. Review split, late or reversed payments before granting access.
+   * If a company is paying
    */
+  organization?: string | null;
+  referralSource?: string | null;
+  traineeCount?: number | null;
+  /**
+   * Name, email and phone. Leave empty if it is only the contact person.
+   */
+  trainees?:
+    | {
+        fullName: string;
+        email: string;
+        phone?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  intake: number | Intake;
+  agreedToPolicies: boolean;
+  paymentMethod?: ('M-Pesa' | 'PayPal or card' | 'Bank transfer' | 'Cash at the office') | null;
+  mpesaCode?: string | null;
+  paymentStatus?: ('pending' | 'paid' | 'failed' | 'refunded') | null;
+  status?:
+    ('new' | 'reviewing' | 'awaiting-payment' | 'payment-submitted' | 'confirmed' | 'rejected' | 'cancelled') | null;
+  /**
+   * Only staff see this.
+   */
+  notes?: string | null;
+  reference?: string | null;
+  student?: (number | null) | Student;
+  mpesaSubmittedAt?: string | null;
+  confirmedBy?: (number | null) | User;
+  confirmedAt?: string | null;
+  emailLog?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   tumizi?:
     | {
         [k: string]: unknown;
@@ -1036,43 +1219,7 @@ export interface Application {
     | number
     | boolean
     | null;
-  reference?: string | null;
-  mpesaCode?: string | null;
-  mpesaSubmittedAt?: string | null;
-  student?: (number | null) | Student;
-  confirmedBy?: (number | null) | User;
-  confirmedAt?: string | null;
-  trainees?:
-    | {
-        fullName: string;
-        email: string;
-        phone?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  emailLog?:
-    | {
-        [k: string]: unknown;
-      }
-    | unknown[]
-    | string
-    | number
-    | boolean
-    | null;
-  applicantName: string;
-  email: string;
-  phone: string;
-  country?: string | null;
-  organization?: string | null;
-  traineeCount?: number | null;
-  referralSource?: string | null;
-  intake: number | Intake;
-  agreedToPolicies: boolean;
-  paymentMethod?: ('M-Pesa' | 'PayPal or card' | 'Bank transfer' | 'Cash at the office') | null;
-  paymentStatus?: ('pending' | 'paid' | 'failed' | 'refunded') | null;
-  status?:
-    ('new' | 'awaiting-payment' | 'payment-submitted' | 'confirmed' | 'rejected' | 'cancelled' | 'reviewing') | null;
-  notes?: string | null;
+  archivedAt?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1082,10 +1229,14 @@ export interface Application {
  */
 export interface Announcement {
   id: number;
-  /**
-   * Email the audience once when this announcement is published.
-   */
+  title: string;
+  message: string;
+  audience?: ('all' | 'intake' | 'course') | null;
+  intake?: (number | null) | Intake;
+  course?: (number | null) | Course;
   notifyByEmail?: boolean | null;
+  postedAt?: string | null;
+  published?: boolean | null;
   emailLog?:
     | {
         [k: string]: unknown;
@@ -1095,13 +1246,6 @@ export interface Announcement {
     | number
     | boolean
     | null;
-  audience?: ('all' | 'intake' | 'course') | null;
-  course?: (number | null) | Course;
-  title: string;
-  message: string;
-  intake?: (number | null) | Intake;
-  postedAt?: string | null;
-  published?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1111,19 +1255,42 @@ export interface Announcement {
  */
 export interface Payment {
   id: number;
-  application?: (number | null) | Application;
-  mpesaCode?: string | null;
-  confirmedBy?: (number | null) | User;
-  reference: string;
-  student: number | Student;
+  /**
+   * Start typing a name
+   */
+  student?: (number | null) | Student;
+  payerName?: string | null;
+  /**
+   * Fills in the fee and currency for you
+   */
   intake?: (number | null) | Intake;
-  amount: number;
-  currency?: string | null;
   method?: ('M-Pesa' | 'Bank transfer' | 'Cash' | 'Card' | 'PayPal') | null;
-  status: 'pending' | 'confirmed' | 'rejected' | 'refunded' | 'paid' | 'failed';
+  currency?: string | null;
+  amount: number;
   paidAt?: string | null;
-  receipt?: (number | null) | Media;
+  /**
+   * Copy it from the payment message. Not needed for cash.
+   */
+  mpesaCode?: string | null;
+  /**
+   * Optional. A photo or screenshot.
+   */
+  receiptFile?: (number | null) | File;
+  /**
+   * Only staff see this.
+   */
   notes?: string | null;
+  status: 'pending' | 'confirmed' | 'paid' | 'rejected' | 'failed' | 'refunded';
+  reference: string;
+  application?: (number | null) | Application;
+  confirmedBy?: (number | null) | User;
+  confirmedAt?: string | null;
+  rejectionReason?: string | null;
+  rejectionMessage?: string | null;
+  rejectedBy?: (number | null) | User;
+  rejectedAt?: string | null;
+  rejectionEmailFailed?: boolean | null;
+  receipt?: (number | null) | Media;
   updatedAt: string;
   createdAt: string;
 }
@@ -1133,6 +1300,24 @@ export interface Payment {
  */
 export interface Certificate {
   id: number;
+  student: number | Student;
+  course: number | Course;
+  issuedAt: string;
+  /**
+   * Printed under the QR code
+   */
+  code: string;
+  /**
+   * Made for you when you save. Choose a file only to use your own.
+   */
+  certificateFile?: (number | null) | File;
+  /**
+   * A cancelled certificate fails the check on the website.
+   */
+  status?: ('valid' | 'revoked') | null;
+  intake?: (number | null) | Intake;
+  studentName?: string | null;
+  verificationUrl?: string | null;
   emailLog?:
     | {
         [k: string]: unknown;
@@ -1142,13 +1327,6 @@ export interface Certificate {
     | number
     | boolean
     | null;
-  verificationUrl?: string | null;
-  code: string;
-  student: number | Student;
-  course: number | Course;
-  issuedAt: string;
-  certificateFile?: (number | null) | File;
-  status?: ('valid' | 'revoked') | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1158,6 +1336,17 @@ export interface Certificate {
  */
 export interface Enquiry {
   id: number;
+  name: string;
+  organization?: string | null;
+  email: string;
+  phone?: string | null;
+  type?: ('general' | 'corporate-training' | 'site-survey') | null;
+  traineeCount?: number | null;
+  topic?: string | null;
+  message: string;
+  status?: ('new' | 'in-progress' | 'closed') | null;
+  siteLocation?: string | null;
+  servicesWanted?: string[] | null;
   emailLog?:
     | {
         [k: string]: unknown;
@@ -1167,17 +1356,93 @@ export interface Enquiry {
     | number
     | boolean
     | null;
-  type?: ('general' | 'corporate-training' | 'site-survey') | null;
-  organization?: string | null;
-  traineeCount?: number | null;
-  siteLocation?: string | null;
-  servicesWanted?: string[] | null;
-  name: string;
+  archivedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "change-history".
+ */
+export interface ChangeHistory {
+  id: number;
+  action: string;
+  kind?: ('create' | 'change' | 'status' | 'email' | 'archive' | 'delete' | 'invitation' | 'access') | null;
+  section: string;
+  who?: (number | null) | User;
+  whoName: string;
+  recordCollection?: string | null;
+  recordId?: string | null;
+  recordTitle?: string | null;
+  changes?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notifications".
+ */
+export interface Notification {
+  id: number;
+  text: string;
+  detail?: string | null;
+  kind: 'payment' | 'application' | 'enquiry' | 'intake-full' | 'announcement';
+  section: string;
+  recordCollection?: string | null;
+  recordId?: string | null;
+  readBy?: (number | User)[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "attendance".
+ */
+export interface Attendance {
+  id: number;
+  intake: number | Intake;
+  student: number | Student;
+  day: string;
+  mark: 'here' | 'away';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "staff-invitations".
+ */
+export interface StaffInvitation {
+  id: number;
+  fullName: string;
   email: string;
-  phone?: string | null;
-  topic?: string | null;
-  message: string;
-  status?: ('new' | 'in-progress' | 'closed') | null;
+  role: 'super-admin' | 'registrar' | 'finance' | 'editor' | 'custom';
+  sections?:
+    | (
+        | 'applications'
+        | 'payments'
+        | 'enquiries'
+        | 'courses'
+        | 'students'
+        | 'certificates'
+        | 'announcements'
+        | 'resources'
+        | 'website'
+        | 'reports'
+      )[]
+    | null;
+  tokenHash?: string | null;
+  expiresAt: string;
+  invitedBy?: (number | null) | User;
+  acceptedAt?: string | null;
+  cancelledAt?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1305,6 +1570,26 @@ export interface PayloadLockedDocument {
         value: number | Application;
       } | null)
     | ({
+        relationTo: 'change-history';
+        value: number | ChangeHistory;
+      } | null)
+    | ({
+        relationTo: 'notifications';
+        value: number | Notification;
+      } | null)
+    | ({
+        relationTo: 'attendance';
+        value: number | Attendance;
+      } | null)
+    | ({
+        relationTo: 'staff-invitations';
+        value: number | StaffInvitation;
+      } | null)
+    | ({
+        relationTo: 'staff-photos';
+        value: number | StaffPhoto;
+      } | null)
+    | ({
         relationTo: 'redirects';
         value: number | Redirect;
       } | null);
@@ -1356,6 +1641,7 @@ export interface PayloadMigration {
  */
 export interface LegacyContentSelect<T extends boolean = true> {
   title?: T;
+  template?: T;
   excerpt?: T;
   featuredImage?: T;
   body?: T;
@@ -1367,7 +1653,7 @@ export interface LegacyContentSelect<T extends boolean = true> {
         file?: T;
         id?: T;
       };
-  badge?: T;
+  published?: T;
   details?:
     | T
     | {
@@ -1378,6 +1664,7 @@ export interface LegacyContentSelect<T extends boolean = true> {
         address?: T;
         intake?: T;
       };
+  badge?: T;
   path?: T;
   redirectTo?: T;
   seo?:
@@ -1385,7 +1672,11 @@ export interface LegacyContentSelect<T extends boolean = true> {
     | {
         title?: T;
         description?: T;
+        image?: T;
       };
+  topics?: T;
+  publishedAt?: T;
+  listing?: T;
   contentMode?: T;
   originalExcerpt?: T;
   reviewNotes?: T;
@@ -1395,11 +1686,6 @@ export interface LegacyContentSelect<T extends boolean = true> {
   sourceKey?: T;
   sourceModifiedAt?: T;
   importHash?: T;
-  published?: T;
-  template?: T;
-  listing?: T;
-  topics?: T;
-  publishedAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1422,6 +1708,7 @@ export interface LegacyAssetsSelect<T extends boolean = true> {
  */
 export interface FilesSelect<T extends boolean = true> {
   title?: T;
+  purpose?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1443,8 +1730,8 @@ export interface TestimonialsSelect<T extends boolean = true> {
   person?: T;
   organization?: T;
   photo?: T;
-  sortOrder?: T;
   published?: T;
+  sortOrder?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1454,10 +1741,10 @@ export interface TestimonialsSelect<T extends boolean = true> {
  */
 export interface ClientsSelect<T extends boolean = true> {
   name?: T;
-  logo?: T;
   url?: T;
-  sortOrder?: T;
+  logo?: T;
   published?: T;
+  sortOrder?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1470,8 +1757,8 @@ export interface TeamMembersSelect<T extends boolean = true> {
   role?: T;
   bio?: T;
   photo?: T;
-  sortOrder?: T;
   published?: T;
+  sortOrder?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1480,11 +1767,21 @@ export interface TeamMembersSelect<T extends boolean = true> {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
-  emailLog?: T;
   fullName?: T;
   phone?: T;
   role?: T;
+  sections?: T;
   student?: T;
+  photo?: T;
+  emailOnPayment?: T;
+  emailOnApplication?: T;
+  emailOnEnquiry?: T;
+  emailOnIntakeFull?: T;
+  removedAt?: T;
+  newEmail?: T;
+  newEmailTokenHash?: T;
+  newEmailExpiresAt?: T;
+  emailLog?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -1508,9 +1805,9 @@ export interface UsersSelect<T extends boolean = true> {
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
   credit?: T;
   sourceUrl?: T;
-  alt?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -1593,77 +1890,8 @@ export interface MediaSelect<T extends boolean = true> {
  */
 export interface ContentPagesSelect<T extends boolean = true> {
   title?: T;
-  slug?: T;
-  renderMode?: T;
-  prototypeFile?: T;
-  copyOverrides?:
-    | T
-    | {
-        label?: T;
-        target?: T;
-        index?: T;
-        content?: T;
-        id?: T;
-      };
   navigationLabel?: T;
   summary?: T;
-  hero?:
-    | T
-    | {
-        eyebrow?: T;
-        heading?: T;
-        body?: T;
-        image?: T;
-        primaryLabel?: T;
-        primaryUrl?: T;
-        secondaryLabel?: T;
-        secondaryUrl?: T;
-      };
-  homeContent?:
-    | T
-    | {
-        scheduleHeading?: T;
-        servicesHeading?: T;
-        servicesBody?: T;
-        services?:
-          | T
-          | {
-              label?: T;
-              id?: T;
-            };
-        intakesEyebrow?: T;
-        intakesHeading?: T;
-        stepsHeading?: T;
-        steps?:
-          | T
-          | {
-              number?: T;
-              title?: T;
-              body?: T;
-              id?: T;
-            };
-        disciplinesEyebrow?: T;
-        disciplinesHeading?: T;
-        disciplinesBody?: T;
-        disciplines?:
-          | T
-          | {
-              title?: T;
-              body?: T;
-              id?: T;
-            };
-        trustEyebrow?: T;
-        trustHeading?: T;
-        trustBody?: T;
-        countries?:
-          | T
-          | {
-              name?: T;
-              id?: T;
-            };
-        ctaHeading?: T;
-        ctaBody?: T;
-      };
   sections?:
     | T
     | {
@@ -1673,7 +1901,6 @@ export interface ContentPagesSelect<T extends boolean = true> {
               eyebrow?: T;
               title?: T;
               lead?: T;
-              image?: T;
               links?:
                 | T
                 | {
@@ -1681,6 +1908,7 @@ export interface ContentPagesSelect<T extends boolean = true> {
                     url?: T;
                     id?: T;
                   };
+              image?: T;
               variant?: T;
               hidden?: T;
               id?: T;
@@ -1913,6 +2141,7 @@ export interface ContentPagesSelect<T extends boolean = true> {
               blockName?: T;
             };
       };
+  slug?: T;
   seo?:
     | T
     | {
@@ -1920,6 +2149,75 @@ export interface ContentPagesSelect<T extends boolean = true> {
         description?: T;
         image?: T;
       };
+  renderMode?: T;
+  prototypeFile?: T;
+  copyOverrides?:
+    | T
+    | {
+        label?: T;
+        target?: T;
+        index?: T;
+        content?: T;
+        id?: T;
+      };
+  hero?:
+    | T
+    | {
+        eyebrow?: T;
+        heading?: T;
+        body?: T;
+        image?: T;
+        primaryLabel?: T;
+        primaryUrl?: T;
+        secondaryLabel?: T;
+        secondaryUrl?: T;
+      };
+  homeContent?:
+    | T
+    | {
+        scheduleHeading?: T;
+        servicesHeading?: T;
+        servicesBody?: T;
+        services?:
+          | T
+          | {
+              label?: T;
+              id?: T;
+            };
+        intakesEyebrow?: T;
+        intakesHeading?: T;
+        stepsHeading?: T;
+        steps?:
+          | T
+          | {
+              number?: T;
+              title?: T;
+              body?: T;
+              id?: T;
+            };
+        disciplinesEyebrow?: T;
+        disciplinesHeading?: T;
+        disciplinesBody?: T;
+        disciplines?:
+          | T
+          | {
+              title?: T;
+              body?: T;
+              id?: T;
+            };
+        trustEyebrow?: T;
+        trustHeading?: T;
+        trustBody?: T;
+        countries?:
+          | T
+          | {
+              name?: T;
+              id?: T;
+            };
+        ctaHeading?: T;
+        ctaBody?: T;
+      };
+  archivedAt?: T;
   meta?:
     | T
     | {
@@ -1936,31 +2234,34 @@ export interface ContentPagesSelect<T extends boolean = true> {
  * via the `definition` "courses_select".
  */
 export interface CoursesSelect<T extends boolean = true> {
+  title?: T;
+  category?: T;
+  summary?: T;
+  description?: T;
+  image?: T;
+  fee?: T;
+  duration?: T;
+  deliveryModes?: T;
+  tags?: T;
+  outcomesText?: T;
+  active?: T;
+  featuredOnHome?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
   outcomes?:
     | T
     | {
         outcome?: T;
         id?: T;
       };
-  featuredOnHome?: T;
-  title?: T;
   slug?: T;
-  category?: T;
-  summary?: T;
-  description?: T;
-  fee?: T;
-  duration?: T;
-  deliveryModes?: T;
-  tags?: T;
-  image?: T;
-  active?: T;
   sortOrder?: T;
-  seo?:
-    | T
-    | {
-        title?: T;
-        description?: T;
-      };
+  archivedAt?: T;
   meta?:
     | T
     | {
@@ -1976,21 +2277,24 @@ export interface CoursesSelect<T extends boolean = true> {
  * via the `definition` "intakes_select".
  */
 export interface IntakesSelect<T extends boolean = true> {
-  seatsTaken?: T;
-  slug?: T;
-  name?: T;
+  courses?: T;
+  code?: T;
+  venue?: T;
+  partnerLabel?: T;
   startsAt?: T;
   endsAt?: T;
   registrationDeadline?: T;
-  code?: T;
-  category?: T;
-  venue?: T;
-  partnerLabel?: T;
   hours?: T;
   duration?: T;
+  currency?: T;
+  fee?: T;
+  seatLimit?: T;
+  seatsTaken?: T;
+  attendanceMarks?: T;
   overview?: T;
   audience?: T;
   requirements?: T;
+  heroImage?: T;
   dailyPlan?:
     | T
     | {
@@ -2006,19 +2310,20 @@ export interface IntakesSelect<T extends boolean = true> {
         description?: T;
         id?: T;
       };
+  bookingPoliciesText?: T;
   bookingPolicies?:
     | T
     | {
         policy?: T;
         id?: T;
       };
-  heroImage?: T;
-  fee?: T;
-  currency?: T;
-  seatLimit?: T;
+  state?: T;
+  name?: T;
+  slug?: T;
+  category?: T;
   status?: T;
-  courses?: T;
   published?: T;
+  archivedAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2030,25 +2335,25 @@ export interface StudentsSelect<T extends boolean = true> {
   fullName?: T;
   email?: T;
   phone?: T;
-  status?: T;
   studentNumber?: T;
   organization?: T;
   country?: T;
-  user?: T;
-  courses?: T;
+  status?: T;
   notes?: T;
   access?:
     | T
     | {
         portalAccess?: T;
         accessExpiresAt?: T;
-        courses?: T;
-        extraResources?: T;
+        balanceDue?: T;
         canBookClasses?: T;
         canDownloadCertificates?: T;
-        balanceDue?: T;
+        courses?: T;
+        extraResources?: T;
         accessNotes?: T;
       };
+  user?: T;
+  courses?: T;
   accessLog?:
     | T
     | {
@@ -2057,6 +2362,7 @@ export interface StudentsSelect<T extends boolean = true> {
         changes?: T;
         id?: T;
       };
+  archivedAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2065,15 +2371,17 @@ export interface StudentsSelect<T extends boolean = true> {
  * via the `definition` "enrollments_select".
  */
 export interface EnrollmentsSelect<T extends boolean = true> {
-  source?: T;
-  application?: T;
   student?: T;
   intake?: T;
+  source?: T;
   status?: T;
   trainer?: T;
+  attendance?: T;
   joiningInstructions?: T;
   whatToBring?: T;
-  attendance?: T;
+  studentName?: T;
+  application?: T;
+  archivedAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2083,11 +2391,11 @@ export interface EnrollmentsSelect<T extends boolean = true> {
  */
 export interface CourseResourcesSelect<T extends boolean = true> {
   title?: T;
-  description?: T;
   course?: T;
+  description?: T;
+  resourceType?: T;
   file?: T;
   externalUrl?: T;
-  resourceType?: T;
   published?: T;
   sortOrder?: T;
   updatedAt?: T;
@@ -2098,15 +2406,15 @@ export interface CourseResourcesSelect<T extends boolean = true> {
  * via the `definition` "announcements_select".
  */
 export interface AnnouncementsSelect<T extends boolean = true> {
-  notifyByEmail?: T;
-  emailLog?: T;
-  audience?: T;
-  course?: T;
   title?: T;
   message?: T;
+  audience?: T;
   intake?: T;
+  course?: T;
+  notifyByEmail?: T;
   postedAt?: T;
   published?: T;
+  emailLog?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2115,19 +2423,27 @@ export interface AnnouncementsSelect<T extends boolean = true> {
  * via the `definition` "payments_select".
  */
 export interface PaymentsSelect<T extends boolean = true> {
-  application?: T;
-  mpesaCode?: T;
-  confirmedBy?: T;
-  reference?: T;
   student?: T;
+  payerName?: T;
   intake?: T;
-  amount?: T;
-  currency?: T;
   method?: T;
-  status?: T;
+  currency?: T;
+  amount?: T;
   paidAt?: T;
-  receipt?: T;
+  mpesaCode?: T;
+  receiptFile?: T;
   notes?: T;
+  status?: T;
+  reference?: T;
+  application?: T;
+  confirmedBy?: T;
+  confirmedAt?: T;
+  rejectionReason?: T;
+  rejectionMessage?: T;
+  rejectedBy?: T;
+  rejectedAt?: T;
+  rejectionEmailFailed?: T;
+  receipt?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2136,14 +2452,16 @@ export interface PaymentsSelect<T extends boolean = true> {
  * via the `definition` "certificates_select".
  */
 export interface CertificatesSelect<T extends boolean = true> {
-  emailLog?: T;
-  verificationUrl?: T;
-  code?: T;
   student?: T;
   course?: T;
   issuedAt?: T;
+  code?: T;
   certificateFile?: T;
   status?: T;
+  intake?: T;
+  studentName?: T;
+  verificationUrl?: T;
+  emailLog?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2152,18 +2470,19 @@ export interface CertificatesSelect<T extends boolean = true> {
  * via the `definition` "enquiries_select".
  */
 export interface EnquiriesSelect<T extends boolean = true> {
-  emailLog?: T;
-  type?: T;
-  organization?: T;
-  traineeCount?: T;
-  siteLocation?: T;
-  servicesWanted?: T;
   name?: T;
+  organization?: T;
   email?: T;
   phone?: T;
+  type?: T;
+  traineeCount?: T;
   topic?: T;
   message?: T;
   status?: T;
+  siteLocation?: T;
+  servicesWanted?: T;
+  emailLog?: T;
+  archivedAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2172,13 +2491,13 @@ export interface EnquiriesSelect<T extends boolean = true> {
  * via the `definition` "applications_select".
  */
 export interface ApplicationsSelect<T extends boolean = true> {
-  tumizi?: T;
-  reference?: T;
-  mpesaCode?: T;
-  mpesaSubmittedAt?: T;
-  student?: T;
-  confirmedBy?: T;
-  confirmedAt?: T;
+  applicantName?: T;
+  phone?: T;
+  email?: T;
+  country?: T;
+  organization?: T;
+  referralSource?: T;
+  traineeCount?: T;
   trainees?:
     | T
     | {
@@ -2187,22 +2506,115 @@ export interface ApplicationsSelect<T extends boolean = true> {
         phone?: T;
         id?: T;
       };
-  emailLog?: T;
-  applicantName?: T;
-  email?: T;
-  phone?: T;
-  country?: T;
-  organization?: T;
-  traineeCount?: T;
-  referralSource?: T;
   intake?: T;
   agreedToPolicies?: T;
   paymentMethod?: T;
+  mpesaCode?: T;
   paymentStatus?: T;
   status?: T;
   notes?: T;
+  reference?: T;
+  student?: T;
+  mpesaSubmittedAt?: T;
+  confirmedBy?: T;
+  confirmedAt?: T;
+  emailLog?: T;
+  tumizi?: T;
+  archivedAt?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "change-history_select".
+ */
+export interface ChangeHistorySelect<T extends boolean = true> {
+  action?: T;
+  kind?: T;
+  section?: T;
+  who?: T;
+  whoName?: T;
+  recordCollection?: T;
+  recordId?: T;
+  recordTitle?: T;
+  changes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notifications_select".
+ */
+export interface NotificationsSelect<T extends boolean = true> {
+  text?: T;
+  detail?: T;
+  kind?: T;
+  section?: T;
+  recordCollection?: T;
+  recordId?: T;
+  readBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "attendance_select".
+ */
+export interface AttendanceSelect<T extends boolean = true> {
+  intake?: T;
+  student?: T;
+  day?: T;
+  mark?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "staff-invitations_select".
+ */
+export interface StaffInvitationsSelect<T extends boolean = true> {
+  fullName?: T;
+  email?: T;
+  role?: T;
+  sections?: T;
+  tokenHash?: T;
+  expiresAt?: T;
+  invitedBy?: T;
+  acceptedAt?: T;
+  cancelledAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "staff-photos_select".
+ */
+export interface StaffPhotosSelect<T extends boolean = true> {
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        small?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2266,6 +2678,15 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface SiteSetting {
   id: number;
+  menuConfiguration?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   onlineCollectionsEnabled?: boolean | null;
   paymentInstructions?: {
     mpesaType?: ('till' | 'paybill' | 'phone') | null;
@@ -2288,6 +2709,10 @@ export interface SiteSetting {
       [k: string]: unknown;
     } | null;
     confirmationWindowHours?: number | null;
+  };
+  timeLimits?: {
+    applicationHours?: number | null;
+    enquiryHours?: number | null;
   };
   emailSettings?: {
     fromName?: string | null;
@@ -2363,6 +2788,7 @@ export interface SiteSetting {
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
+  menuConfiguration?: T;
   onlineCollectionsEnabled?: T;
   paymentInstructions?:
     | T
@@ -2373,6 +2799,12 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         accountReferenceHint?: T;
         instructionsRichText?: T;
         confirmationWindowHours?: T;
+      };
+  timeLimits?:
+    | T
+    | {
+        applicationHours?: T;
+        enquiryHours?: T;
       };
   emailSettings?:
     | T

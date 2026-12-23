@@ -49,7 +49,7 @@ export function sameSubject<T extends { title: string; path: string }>(title: st
 export async function findLegacy(event: H3Event, field: 'path' | 'sourceId', value: string, preview = false) {
   const params = new URLSearchParams({ [`where[${field}][equals]`]: value, limit: '1', depth: '2', 'select[body]': 'false', 'select[originalExcerpt]': 'false', 'select[importHash]': 'false' })
   for (const name of ['title', 'path', 'template', 'published']) params.set(`populate[legacy-content][${name}]`, 'true')
-  for (const name of ['slug', 'status', 'startsAt', 'registrationDeadline']) params.set(`populate[intakes][${name}]`, 'true')
+  for (const name of ['slug', 'status', 'state', 'published', 'startsAt', 'endsAt', 'registrationDeadline', 'seatLimit', 'archivedAt']) params.set(`populate[intakes][${name}]`, 'true')
   if (!preview) params.set('where[published][equals]', 'true')
   return (await publicCms(event, `/api/legacy-content?${params}`, preview)).docs?.[0] || null
 }

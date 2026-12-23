@@ -1,331 +1,161 @@
-import Link from 'next/link'
-import type { AdminViewServerProps, Where } from 'payload'
-import { StatusCell } from './StatusCell'
-
-const number = (value: number) => new Intl.NumberFormat('en-KE').format(value)
-const date = (value?: string) =>
-  value ? new Date(value).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '—'
-const href = (collection: string, id?: string | number) =>
-  `/admin/collections/${collection}${id ? `/${id}` : ''}`
+import { Link } from '@payloadcms/ui'
+import type { AdminViewServerProps } from 'payload'
+import React from 'react'
+import { can, isStaff } from '../../access/roles'
+import { NO_ACCESS } from '../../lib/admissions'
+import { live } from '../../lib/archive'
+import { withContext } from '../../lib/context'
+import { dayOf, dayStart, formatDate, monthStart } from '../../lib/dates'
+import { placesByIntake } from '../../lib/intakes'
+import { CONFIRMED } from '../../lib/payments'
+import { money } from '../../lib/text'
+import { waitingFor } from '../../lib/waiting'
+import { Icon, type IconName } from './frame/Icon'
+import { TaskList } from './TaskList'
+import { Heading } from './ui/Screen'
 
 export const KenvisionDashboard = async ({ initPageResult }: AdminViewServerProps) => {
-  const { req, visibleEntities, permissions } = initPageResult
-  const visible = new Set<string>(visibleEntities.collections)
-  const role = (req.user as { role?: string } | null)?.role
-  const canConfirm = ['super-admin', 'admin', 'registrar', 'finance'].includes(role || '')
-  const month = new Date()
-  month.setDate(1)
-  month.setHours(0, 0, 0, 0)
-  const since = month.toISOString()
-  const count = async (collection: string, where?: Where) =>
-    visible.has(collection)
-      ? req.payload.count({
-          collection: collection as 'applications',
-          where,
-          req,
-          overrideAccess: false,
-        })
-      : { totalDocs: 0 }
-  const find = async (collection: string, where?: Where, limit = 5, sort = '-createdAt') =>
-    visible.has(collection)
-      ? req.payload.find({
-          collection: collection as 'applications',
-          where,
-          limit,
-          sort,
+  const { req } = initPageResult
+  const { user } = req
+  const { admin } = req.payload.config.routes
+  if (!isStaff(user)) return <Heading intro={NO_ACCESS} title="No access" />
+  const cms = req.payload as any
+  const now = Date.now()
+  const mine = { overrideAccess: false, user, req }
+  const list = (collection: string, query = '') => `${admin}/collections/${collection}${query}`
+
+  const { counts, tasks, total } = await waitingFor(req, now)
+  // One currency at a time: money in USD is in Reports.
+  const paid = can(user, 'payments')
+    ? (
+        await cms.find({
+          ...mine,
+          collection: 'payments',
+          where: { and: [{ status: { in: CONFIRMED } }, { currency: { equals: 'KES' } }] },
+          select: { amount: true, paidAt: true, createdAt: true },
+          pagination: false,
           depth: 0,
-          req,
-          overrideAccess: false,
         })
-      : { docs: [] }
-  const [
-    pending,
-    newApplications,
-    enquiries,
-    enrollments,
-    certificates,
-    applications,
-    intakes,
-    payments,
-  ] = await Promise.all([
-    count('applications', { status: { equals: 'payment-submitted' } }),
-    count('applications', { status: { equals: 'new' } }),
-    count('enquiries', { status: { equals: 'new' } }),
-    count('enrollments', {
-      and: [
-        { status: { in: ['confirmed', 'in-progress', 'completed'] } },
-        { createdAt: { greater_than_equal: since } },
-      ],
-    }),
-    count('certificates', { issuedAt: { greater_than_equal: since } }),
-    find('applications', { status: { equals: 'payment-submitted' } }),
-    find(
-      'intakes',
-      {
-        and: [
-          { startsAt: { greater_than_equal: new Date().toISOString() } },
-          { status: { in: ['open', 'filling', 'full'] } },
-        ],
-      },
-      5,
-      'startsAt',
-    ),
-    find(
-      'payments',
-      {
-        and: [
-          { status: { equals: 'confirmed' } },
-          { currency: { equals: 'KES' } },
-          { paidAt: { greater_than_equal: since } },
-        ],
-      },
-      0,
-    ),
-  ])
-  // Payload limit:0 returns all matching records, so monthly revenue includes every confirmation.
-  const revenue = payments.docs.reduce(
-    (sum, payment) => sum + Number((payment as unknown as { amount?: number }).amount || 0),
-    0,
-  )
-  const intakeRows = await Promise.all(
-    intakes.docs.map(async (raw) => {
-      const intake = raw as unknown as {
-        id: string | number
-        name: string
-        startsAt: string
-        seatLimit?: number
-        status: string
-      }
-      const seats = await count('enrollments', {
-        and: [
-          { intake: { equals: intake.id } },
-          { status: { in: ['confirmed', 'in-progress', 'completed'] } },
-        ],
-      })
-      return { ...intake, seats: seats.totalDocs }
-    }),
-  )
-  const user = req.user as { fullName?: string; email?: string } | null
-  const firstName = user?.fullName?.split(' ')[0] || 'there'
-  const metrics = [
-    ...(canConfirm && visible.has('applications')
-      ? [
-          {
-            label: 'Payments to confirm',
-            value: number(pending.totalDocs),
-            collection: 'applications',
-            attention: pending.totalDocs > 0,
+      ).docs.filter((p: any) => new Date(p.paidAt || p.createdAt).getTime() >= monthStart(now).getTime())
+    : []
+  const totals = [
+    'payments' in counts && { label: 'Payments to confirm', value: String(counts.payments), href: list('payments', '?show=pending') },
+    'applications' in counts && { label: 'New applications', value: String(counts.applications), href: list('applications', '?show=new') },
+    'enquiries' in counts && { label: 'New enquiries', value: String(counts.enquiries), href: list('enquiries', '?show=new') },
+    can(user, 'payments') && {
+      label: 'Confirmed this month',
+      value: money('KES', paid.reduce((sum: number, p: any) => sum + Number(p.amount || 0), 0)),
+      href: list('payments', '?show=confirmed'),
+    },
+  ].filter(Boolean) as { label: string; value: string; href: string }[]
+
+  const next = can(user, 'courses')
+    ? (
+        await cms.find({
+          ...mine,
+          req: withContext(req, { places: await placesByIntake(req) }),
+          collection: 'intakes',
+          where: {
+            and: [live, { startsAt: { greater_than_equal: dayStart(dayOf(now)).toISOString() } }, { status: { not_equals: 'draft' } }],
           },
-        ]
-      : []),
-    ...(visible.has('applications')
-      ? [
-          {
-            label: 'New applications',
-            value: number(newApplications.totalDocs),
-            collection: 'applications',
-          },
-        ]
-      : []),
-    ...(visible.has('enquiries')
-      ? [{ label: 'New enquiries', value: number(enquiries.totalDocs), collection: 'enquiries' }]
-      : []),
-    ...(visible.has('enrollments')
-      ? [
-          {
-            label: 'Enrollments this month',
-            value: number(enrollments.totalDocs),
-            collection: 'enrollments',
-          },
-        ]
-      : []),
-    ...(visible.has('payments')
-      ? [
-          {
-            label: 'Confirmed revenue this month',
-            value: `KES ${number(revenue)}`,
-            collection: 'payments',
-          },
-        ]
-      : []),
-    ...(visible.has('certificates')
-      ? [
-          {
-            label: 'Certificates this month',
-            value: number(certificates.totalDocs),
-            collection: 'certificates',
-          },
-        ]
-      : []),
-  ]
+          sort: 'startsAt',
+          limit: 5,
+          depth: 0,
+        })
+      ).docs
+    : []
+  const home = can(user, 'website')
+    ? (
+        await cms.find({ ...mine, collection: 'content-pages', where: { slug: { equals: 'home' } }, limit: 1, depth: 0, select: { title: true } })
+      ).docs[0]
+    : null
   const actions = [
-    { collection: 'intakes', title: 'New intake', body: 'Add dates, venue and places' },
-    {
-      collection: 'announcements',
-      title: 'Post announcement',
-      body: 'Share an update with students',
-    },
-    { collection: 'payments', title: 'Record cash payment', body: 'Record an offline payment' },
-    {
-      collection: 'certificates',
-      title: 'Issue certificate',
-      body: 'Recognise a completed course',
-    },
-    {
-      collection: 'content-pages',
-      title: 'Edit homepage',
-      body: 'Update public website content',
-      url: '/admin/collections/content-pages?where[slug][equals]=home',
-    },
-  ].filter(
-    (action) =>
-      visible.has(action.collection) &&
-      Boolean(
-        action.collection === 'content-pages'
-          ? permissions.collections?.[action.collection]?.update
-          : permissions.collections?.[action.collection]?.create,
-      ),
-  )
+    can(user, 'payments') && { icon: 'payments', label: 'Record a payment', href: list('payments', '/create') },
+    can(user, 'courses') && { icon: 'intakes', label: 'Add an intake', href: list('intakes', '/create') },
+    can(user, 'certificates') && { icon: 'certificates', label: 'Issue a certificate', href: list('certificates', '/create') },
+    can(user, 'announcements') && { icon: 'announcements', label: 'Write an announcement', href: list('announcements', '/create') },
+    home && { icon: 'pages', label: 'Edit the homepage', href: list('content-pages', `/${home.id}`) },
+  ].filter(Boolean) as { icon: IconName; label: string; href: string }[]
+
   return (
-    <main className="kv-dashboard">
-      <header className="kv-dashboard__header">
-        <div>
-          <p className="kv-dashboard__eyebrow">
-            <span /> KENVISION TECHNIKS
-          </p>
-          <h1>Welcome back, {firstName}</h1>
-          <p className="kv-dashboard__intro">
-            Admissions, training and website content in one place.
-          </p>
-        </div>
-        <a
-          className="kv-dashboard__site-link"
-          href={process.env.SITE_URL || 'http://localhost:3000'}
-        >
-          Visit website <span aria-hidden="true">↗</span>
-        </a>
-      </header>
-      <section className="kv-dashboard__metrics" aria-label="Needs action and this month">
-        {metrics.map((metric) => (
-          <Link
-            key={metric.label}
-            href={href(metric.collection)}
-            className={`kv-dashboard__metric${metric.attention ? ' kv-dashboard__metric--attention' : ''}`}
-          >
-            <span>{metric.label}</span>
-            <strong>{metric.value}</strong>
-            <span className="kv-dashboard__metric-action">View →</span>
-          </Link>
-        ))}
-      </section>
-      <div className="kv-dashboard__content">
-        <div className="kv-dashboard__stack">
-          {canConfirm && visible.has('applications') && (
-            <section className="kv-dashboard__section">
-              <div className="kv-dashboard__section-heading">
-                <div>
-                  <h2>Needs action</h2>
-                  <p>Submitted payments waiting for confirmation.</p>
-                </div>
-                <Link href={href('applications')}>View applications →</Link>
-              </div>
-              {applications.docs.length ? (
-                applications.docs.map((raw) => {
-                  const item = raw as unknown as {
-                    id: number
-                    applicantName: string
-                    reference?: string
-                    mpesaCode?: string
-                  }
-                  return (
-                    <div className="kv-dashboard__queue" key={item.id}>
-                      <div>
-                        <strong>{item.applicantName}</strong>
-                        <small>
-                          {item.reference} · {item.mpesaCode || 'No M-Pesa code'}
-                        </small>
-                      </div>
-                      <Link href={href('applications', item.id)}>Review & confirm →</Link>
-                    </div>
-                  )
-                })
-              ) : (
-                <p className="kv-dashboard__empty">No payments waiting for confirmation.</p>
-              )}
-            </section>
-          )}
-          {visible.has('intakes') && (
-            <section className="kv-dashboard__section">
-              <div className="kv-dashboard__section-heading">
-                <div>
-                  <h2>Next intakes</h2>
-                  <p>Upcoming classes and confirmed places.</p>
-                </div>
-                <Link href={href('intakes')}>View all →</Link>
-              </div>
-              {intakeRows.length ? (
-                <div className="kv-dashboard__table-wrap">
-                  <table className="kv-dashboard__table">
-                    <thead>
-                      <tr>
-                        <th>Intake</th>
-                        <th>Starts</th>
-                        <th>Places</th>
-                        <th>Status</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {intakeRows.map((intake) => (
-                        <tr key={intake.id}>
-                          <td>
-                            <Link href={href('intakes', intake.id)}>
-                              <strong>{intake.name}</strong>
-                            </Link>
-                          </td>
-                          <td>{date(intake.startsAt)}</td>
-                          <td>
-                            {visible.has('enrollments') ? intake.seats : '—'} /{' '}
-                            {intake.seatLimit || '—'}
-                          </td>
-                          <td>
-                            <StatusCell cellData={intake.status} />
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              ) : (
-                <p className="kv-dashboard__empty">
-                  No upcoming intakes. Add an intake to open registration.
-                </p>
-              )}
-            </section>
-          )}
-        </div>
-        <section className="kv-dashboard__section kv-dashboard__actions">
-          <div className="kv-dashboard__section-heading">
-            <div>
-              <h2>Quick actions</h2>
-              <p>Common tasks for your role.</p>
-            </div>
-          </div>
-          {actions.map((action) => (
-            <Link key={action.title} href={action.url || `${href(action.collection)}/create`}>
-              <span className="kv-dashboard__plus" aria-hidden="true">
-                ＋
-              </span>
-              <span>
-                <strong>{action.title}</strong>
-                <small>{action.body}</small>
-              </span>
-              <span className="kv-dashboard__arrow" aria-hidden="true">
-                →
-              </span>
+    <div className="kv-page">
+      <Heading intro="Start with what needs your attention today." title="Dashboard" />
+      {totals.length > 0 && (
+        <div className="kv-stats">
+          {totals.map((item) => (
+            <Link href={item.href} key={item.label} prefetch={false}>
+              <span>{item.label}</span>
+              <strong>{item.value}</strong>
             </Link>
           ))}
-        </section>
+        </div>
+      )}
+      <div className="kv-home">
+        <div className="kv-home__main">
+          {Object.keys(counts).length > 0 && (
+            <section className="kv-list">
+              <h2>Needs your attention</h2>
+              <p className="kv-mute">Most urgent first. Each one stays until someone deals with it.</p>
+              <TaskList
+                tasks={tasks.map((task) => ({
+                  key: `${task.collection}-${task.id}`,
+                  icon: task.collection as IconName,
+                  text: task.text,
+                  detail: task.detail,
+                  urgency: task.urgency,
+                  label: task.label,
+                  button: task.button,
+                  href: list(task.collection, `/${task.id}`),
+                }))}
+                total={total}
+              />
+            </section>
+          )}
+          {can(user, 'courses') && (
+            <section className="kv-list">
+              <div className="kv-list__head">
+                <h2>Next intakes</h2>
+                <Link className="kv-link" href={list('intakes')} prefetch={false}>
+                  See all
+                </Link>
+              </div>
+              {next.length ? (
+                <ul>
+                  {next.map((intake: any) => (
+                    <li className="kv-next" key={intake.id}>
+                      <Link href={list('intakes', `/${intake.id}`)} prefetch={false}>
+                        {intake.name}
+                      </Link>
+                      <span className="kv-mute">{formatDate(intake.startsAt)}</span>
+                      <span className="kv-next__places">
+                        {`${intake.seatsTaken} of ${intake.seatLimit ?? 0} places`}
+                        <span aria-hidden="true" className="kv-bar kv-bar--thin">
+                          <span
+                            style={{ width: `${intake.seatLimit ? Math.min(100, (intake.seatsTaken / intake.seatLimit) * 100) : 0}%` }}
+                          />
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="kv-list__empty">No classes coming up. Add an intake so people can apply.</p>
+              )}
+            </section>
+          )}
+        </div>
+        {actions.length > 0 && (
+          <section className="kv-card kv-quick">
+            <h2>Quick actions</h2>
+            {actions.map((action) => (
+              <Link href={action.href} key={action.label} prefetch={false}>
+                <Icon name={action.icon} size={22} />
+                {action.label}
+              </Link>
+            ))}
+          </section>
+        )}
       </div>
-    </main>
+    </div>
   )
 }

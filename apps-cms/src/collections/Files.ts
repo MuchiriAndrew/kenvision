@@ -1,18 +1,45 @@
-import type { CollectionConfig } from 'payload'
 import path from 'node:path'
 import { readFile } from 'node:fs/promises'
-import { activeStudent, hasRole, idOf, isRole } from '../access/roles'
+import type { CollectionConfig, PayloadRequest } from 'payload'
+import { activeStudent, can, isStaff, type Section } from '../access/roles'
+import { needed } from '../lib/fields'
+
+/** Private files. Which staff may open one depends on what it is for. */
+const PURPOSES: Record<string, Section> = {
+  resource: 'resources',
+  receipt: 'payments',
+  certificate: 'certificates',
+}
+const purposes = (req: PayloadRequest) =>
+  Object.keys(PURPOSES).filter((purpose) => can(req.user, PURPOSES[purpose]))
+const mine = ({ req }: { req: PayloadRequest }) => {
+  const list = purposes(req)
+  return list.length > 0 && { purpose: { in: list } }
+}
+
 export const Files: CollectionConfig = {
   slug: 'files',
+  labels: { singular: 'File', plural: 'Files' },
   admin: { group: 'Training', useAsTitle: 'title' },
   access: {
-    read: hasRole('admin', 'registrar', 'editor'),
-    create: hasRole('admin', 'registrar', 'editor'),
-    update: hasRole('admin', 'registrar', 'editor'),
-    delete: hasRole('admin'),
+    read: mine,
+    create: ({ req }) => purposes(req).length > 0,
+    update: mine,
+    delete: ({ req }) => can(req.user, 'resources') && { purpose: { equals: 'resource' } },
   },
   upload: { staticDir: path.resolve(process.cwd(), 'private-files') },
-  fields: [{ name: 'title', type: 'text', required: true }],
+  fields: [
+    { name: 'title', type: 'text', label: 'Title', required: true, ...needed('Add a title') },
+    {
+      name: 'purpose',
+      type: 'select',
+      index: true,
+      options: Object.keys(PURPOSES),
+      defaultValue: ({ req }: any) => (req && purposes(req)[0]) || 'resource',
+      access: { update: () => false },
+      admin: { hidden: true },
+    },
+  ],
   endpoints: [
     {
       path: '/:id/download',
@@ -25,7 +52,10 @@ export const Files: CollectionConfig = {
           overrideAccess: true,
           req,
         })
-        if (!isRole(req.user, 'admin', 'registrar', 'editor')) {
+        if (isStaff(req.user)) {
+          if (!can(req.user, PURPOSES[file.purpose || 'resource']))
+            return Response.json({ error: 'File not available to your account' }, { status: 403 })
+        } else {
           const student = await activeStudent(req)
           if (!student) return Response.json({ error: 'Portal access denied' }, { status: 403 })
           const resources: any = await req.payload.find({

@@ -6,7 +6,7 @@ const item=computed(()=>data.value?.docs?.[0])
 if(!item.value)throw createError({statusCode:404,statusMessage:'Intake not found'})
 const summary=computed(()=>item.value.overview||item.value.courses?.[0]?.summary)
 const {data:outline}=await useFetch<any>('/api/outline',{query:{intake:item.value.id}})
-const closed=computed(()=>!['open','filling'].includes(item.value.status)||new Date(item.value.startsAt).getTime()<=Date.now()||(item.value.registrationDeadline&&new Date(item.value.registrationDeadline).getTime()<Date.now())||(item.value.seatLimit&&item.value.seatsTaken>=item.value.seatLimit))
+const closed=computed(()=>item.value.state!=='open')
 usePageSeo(computed(()=>({title:`${item.value.name} — Kenvision Techniks`,summary:summary.value,hero:{image:item.value.courses?.[0]?.image}})))
 useHead(()=>({script:[{type:'application/ld+json',innerHTML:JSON.stringify({'@context':'https://schema.org','@type':'Course',name:item.value.name,description:summary.value,provider:{'@type':'Organization',name:'Kenvision Techniks'},hasCourseInstance:{'@type':'CourseInstance',courseMode:'onsite',startDate:item.value.startsAt,endDate:item.value.endsAt,location:{'@type':'Place',name:item.value.venue},offers:{'@type':'Offer',price:item.value.fee,priceCurrency:item.value.currency||'KES',availability:closed.value?'https://schema.org/SoldOut':'https://schema.org/InStock'}}}).replace(/</g,'\\u003c')}]}))
 </script>

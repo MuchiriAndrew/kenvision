@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenvision menu plan</title>
+<meta name="claude:search" content="Mock-ups of the Kenvision Techniks website menus rebuilt from the old WordPress site: the desktop header with a training-schedule mega menu, the mobile slide-out menu, and the footer. Every old menu link is checked against the new site, with fixes listed. Similar to a site navigation spec or sitemap review.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F6FA,#0C0F24);--panel:light-dark(#FFFFFF,#151a3a);--ink:light-dark(#12163A,#E9EBF7);--muted:light-dark(#5F6582,#A3A8C8);--line:light-dark(#E3E5EF,#2a3060);
+--blue:#2F3C9A;--blue-d:#222C78;--navy:#12163A;--red:#E3262E;--ground:#F5F6FA;--field:#CDD1E0;
+--ok:light-dark(#17734A,#5FD39A);--okbg:light-dark(#E2F3EA,#123527);--warn:light-dark(#8A5300,#F2B65E);--warnbg:light-dark(#FBEEDB,#3a2b12);--bad:light-dark(#B4232A,#FF8A8F);--badbg:light-dark(#FBE4E5,#431a22);
+--accent:light-dark(#2F3C9A,#9DA6F3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+a{color:var(--accent)}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left))}
+section{padding-block:44px;border-top:1px solid var(--line)}
+section>.wrap>p.lede{max-width:70ch;color:var(--muted);margin:10px 0 24px}
+h2{font-size:clamp(26px,3.4vw,34px)}
+.top{background:var(--navy);color:#fff;padding-block:40px 28px}
+.top h1{font-size:clamp(32px,5vw,50px);max-width:20ch}
+.top p{color:#C3C8E8;max-width:66ch;margin:14px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px}
+.facts b{display:block;font:800 28px/1 "Inter Tight",sans-serif;color:#fff}
+.facts span{color:#C3C8E8;font-size:14px}
+.facts .f-bad b{color:#FF8A8F}
+.jump{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.jump .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px}
+.jump a{flex:none;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);text-decoration:none;color:var(--ink);font-size:14px}
+@media(max-width:900px){.jump{position:static}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 14px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label.tog{display:inline-flex;gap:8px;align-items:center;font-size:15px;cursor:pointer}
+label.tog input{width:18px;height:18px}
+.tag{display:inline-block;font:600 11px/1.6 Inter,sans-serif;padding:0 7px;border-radius:999px;background:#FDE3E4;color:#B4232A;margin-left:6px;vertical-align:1px;white-space:nowrap}
+
+/* ---------- Site mock (always the site's light brand look) ---------- */
+.frame{background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 12px 40px rgba(18,22,58,.12)}
+.frame a{color:inherit;text-decoration:none}
+.chrome{display:flex;gap:6px;align-items:center;padding:9px 12px;background:#EEF0F6;border-bottom:1px solid #E3E5EF;font-size:12px;color:#5F6582}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#CDD1E0;display:inline-block}
+.chrome span{margin-left:10px;background:#fff;border-radius:6px;padding:2px 10px}
+.desk{min-width:1000px}
+.tb{background:var(--navy);color:#DDE0F3;font-size:13px}
+.tb .in{display:flex;gap:18px;align-items:center;padding:7px 24px}
+.tb .soc{display:flex;gap:6px}
+.tb .soc a{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font:700 10px/1 Inter,sans-serif}
+.tb .sp{flex:1}
+.tb .dl{background:var(--red);color:#fff;padding:3px 10px;border-radius:4px;font-weight:600}
+.hd{display:flex;align-items:center;gap:22px;padding:14px 24px;border-bottom:1px solid #E3E5EF;position:relative}
+.logo{display:flex;flex-direction:column;font:800 24px/1 "Inter Tight",sans-serif;letter-spacing:-1px;color:var(--navy)}
+.logo small{font:700 9px/1 Inter,sans-serif;letter-spacing:3px;color:var(--blue);margin-top:3px}
+.nv{display:flex;gap:2px;flex:1}
+.nv>button,.nv>a{background:none;border:0;color:var(--navy);padding:10px 11px;border-radius:6px;font:600 14px/1.2 Inter,sans-serif;cursor:pointer;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.nv>button:hover,.nv>a:hover{background:#F0F1F8}
+.nv>button[aria-expanded=true]{background:#E7E9F7;color:var(--blue)}
+.nv .car{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor}
+.nv .new{border:1px dashed #E3262E}
+.act{display:flex;gap:8px;align-items:center}
+.btn{border-radius:6px;padding:10px 14px;font:600 14px/1 Inter,sans-serif;white-space:nowrap}
+.btn.o{border:1.5px solid var(--blue);color:var(--blue)}
+.btn.p{background:var(--red);color:#fff}
+.srch{width:36px;height:36px;border-radius:50%;border:1px solid #E3E5EF;display:grid;place-items:center}
+.srch svg{width:16px;height:16px}
+.drop{position:absolute;top:100%;z-index:5;background:#fff;border:1px solid #E3E5EF;border-top:3px solid var(--blue);box-shadow:0 18px 40px rgba(18,22,58,.16);border-radius:0 0 10px 10px}
+.drop.list{min-width:290px;padding:8px}
+.drop.list a{display:block;padding:9px 12px;border-radius:6px;font-size:14px}
+.drop.list a:hover{background:#F0F1F8;color:var(--blue)}
+.drop.list .sub{margin:2px 0 6px 12px;padding-left:10px;border-left:2px solid #E3E5EF}
+.drop.list .sub a{font-size:13.5px;color:#5F6582;padding:6px 10px}
+.drop.mega{left:24px;right:24px;padding:22px 24px 0}
+.mg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.mg h4{margin:0 0 10px;font:700 13.5px/1.3 "Inter Tight",sans-serif;color:var(--blue);padding-bottom:8px;border-bottom:2px solid #E7E9F7}
+.mg h4 a:hover{text-decoration:underline}
+.mg a.it{display:block;font-size:13px;line-height:1.35;padding:6px 0;color:#30365A;border-bottom:1px dotted #E3E5EF}
+.mg a.it:hover{color:var(--red)}
+.mgf{display:flex;gap:18px;flex-wrap:wrap;margin:20px -24px 0;padding:12px 24px;background:#F5F6FA;border-top:1px solid #E3E5EF;font-size:13.5px;font-weight:600}
+.mgf a{color:var(--blue)!important}
+.stage{height:430px;background:linear-gradient(180deg,#F5F6FA,#fff);padding:28px 24px;color:#9aa0bd;font-size:13px}
+
+/* phone */
+.phones{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.phone{width:340px;max-width:100%;border:10px solid #10132b;border-radius:38px;overflow:hidden;background:#fff;color:var(--navy);box-shadow:0 18px 50px rgba(18,22,58,.25);flex:none}
+.phone a{color:inherit;text-decoration:none}
+.screen{height:680px;position:relative;overflow:hidden}
+.mhd{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #E3E5EF}
+.burger{display:flex;align-items:center;gap:8px;background:none;border:0;font:700 12px/1 Inter,sans-serif;letter-spacing:.04em;color:var(--navy);cursor:pointer;padding:8px}
+.burger b{display:grid;gap:4px}.burger b i{display:block;width:20px;height:2px;background:var(--navy)}
+.mbody{padding:20px 16px;color:#9aa0bd;font-size:13px}
+.scrim{position:absolute;inset:0;background:rgba(12,15,36,.45);opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer{position:absolute;top:0;bottom:0;left:0;width:88%;background:#fff;transform:translateX(-102%);transition:transform .3s ease;display:flex;flex-direction:column;box-shadow:8px 0 30px rgba(0,0,0,.2)}
+.screen.open .drawer{transform:none}.screen.open .scrim{opacity:1;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.drawer,.scrim{transition:none}}
+.dhd{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 12px 16px;background:var(--navy);color:#fff}
+.dhd button{background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;width:40px;height:40px}
+.dsc{overflow-y:auto;flex:1}
+.acc{border-bottom:1px solid #E3E5EF}
+.acc>.row{display:flex;align-items:center}
+.acc>.row a{flex:1;padding:13px 16px;font:600 15px/1.3 Inter,sans-serif}
+.acc>.row button{width:46px;height:46px;border:0;border-left:1px solid #E3E5EF;background:#F5F6FA;cursor:pointer;color:var(--navy);font-size:18px}
+.acc .kids{display:none;background:#F7F8FC;padding:4px 0 8px}
+.acc.on>.kids{display:block}
+.acc .kids .acc{border:0}
+.acc .kids .acc>.row a{font:500 14px/1.35 Inter,sans-serif;padding:9px 16px 9px 26px;color:#30365A}
+.acc .kids .acc>.row button{background:transparent;border-left:0;height:38px}
+.acc .kids .kids{background:#fff;margin:0 12px 6px 26px;border-left:2px solid #E7E9F7;padding:2px 0}
+.acc .kids .kids a{display:block;font-size:13px;padding:7px 12px;color:#5F6582}
+.dft{padding:14px 16px;border-top:1px solid #E3E5EF;display:grid;gap:8px;font-size:13px}
+.dft .btn{text-align:center;display:block}
+.dft .ct{color:#5F6582;display:grid;gap:2px}
+.dft .soc{display:flex;gap:6px}.dft .soc a{width:28px;height:28px;border-radius:50%;background:#E7E9F7;display:grid;place-items:center;font:700 10px/1 Inter,sans-serif;color:var(--blue)}
+.pnote{max-width:380px;flex:1 1 280px}
+.pnote ul{padding-left:18px;margin:8px 0 0}
+.pnote li{margin:6px 0}
+
+/* footer mock */
+.ft{background:var(--navy);color:#C8CCE6;padding:40px 28px 0;font-size:14px}
+.ft a{color:#fff}
+.fg{display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:28px}
+.fg h4{margin:0 0 12px;font:700 13px/1.2 "Inter Tight",sans-serif;color:#fff;letter-spacing:.02em}
+.fg nav{display:grid;gap:9px}
+.fg nav a{color:#C8CCE6;font-size:13.5px;line-height:1.35}
+.fg nav a:hover{color:#fff}
+.fb .logo{color:#fff}.fb .logo small{color:#9DA6F3}
+.fb p{margin:12px 0}
+.fsoc{display:flex;gap:6px;margin-top:10px}.fsoc a{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font:700 10px/1 Inter,sans-serif}
+.fbt{display:flex;flex-wrap:wrap;gap:8px 22px;margin:34px -28px 0;padding:16px 28px;border-top:1px solid #2C3366;font-size:13px}
+.fbt span{flex:1}
+@media(max-width:820px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.fb{grid-column:1/-1}}
+@media(max-width:480px){.fg{grid-template-columns:minmax(0,1fr)}}
+
+/* tables & lists */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:13px;padding:10px 12px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--panel) 85%,var(--line))}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td code{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+td.lv1{padding-left:28px}td.lv2{padding-left:46px}
+.st{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.st.ok{background:var(--okbg);color:var(--ok)}.st.moved{background:var(--warnbg);color:var(--warn)}.st.fix{background:var(--badbg);color:var(--bad)}
+.note{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.box{padding:18px 20px}
+.box h3{font-size:18px;margin-bottom:8px}
+.box ul{margin:0;padding-left:18px}.box li{margin:7px 0}
+.kv{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:8px 16px;margin:0}
+.kv dt{font-weight:600}.kv dd{margin:0;color:var(--muted)}
+ol.steps{margin:0;padding-left:20px}ol.steps li{margin:10px 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font-size:12px}.stack td:empty{display:none}.kv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Bringing the old Kenvision menus to the new site</h1>
+    <p>Every menu link from the live WordPress site at kenvisiontechniks.com, read on 22 December 2026, laid out in the new site's style. Click the menus to open them. Links open the staging copy of the page.</p>
+    <div class="facts">
+      <div><b>43</b><span>links in the old main menu</span></div>
+      <div><b>33</b><span>open the same page on staging</span></div>
+      <div><b>8</b><span>redirect to the right page</span></div>
+      <div class="f-bad"><b>2</b><span>need fixing</span></div>
+      <div><b>5</b><span>new-site pages added under "More"</span></div>
+    </div>
+  </div>
+</header>
+<nav class="jump" aria-label="Sections"><div class="wrap">
+  <a href="#desktop">Desktop header</a><a href="#mobile">Mobile menu</a><a href="#footer">Footer</a><a href="#links">Every link checked</a><a href="#dropped">What we leave out</a><a href="#cms">How staff edit it</a>
+</div></nav>
+
+<section id="desktop"><div class="wrap">
+  <h2>Desktop header</h2>
+  <p class="lede">The old top bar and main menu, kept in the same order with the same labels. "2027 Training Schedules" becomes a five-column mega menu, one column per programme, with the dated sessions under each. Items with a red dashed outline or a <span class="tag">new</span> tag are pages the old menu didn't have.</p>
+  <div class="chips">
+    <span style="color:var(--muted);font-size:14px">Open:</span>
+    <button class="chip" type="button" data-open="home">Home</button>
+    <button class="chip" type="button" data-open="training" aria-pressed="true">2027 Training Schedules</button>
+    <button class="chip" type="button" data-open="products">Products</button>
+    <button class="chip" type="button" data-open="more">More</button>
+    <label class="tog" style="margin-left:auto"><input type="checkbox" id="tidy"> Shorter labels (drop "YR 2027:")</label>
+  </div>
+  <div class="scroll"><div class="frame desk">
+    <div class="chrome"><i></i><i></i><i></i><span>kenvisiontechniks.com</span></div>
+    <div class="tb"><div class="in" id="tb"></div></div>
+    <div class="hd" id="hd"></div>
+    <div class="stage">Page content</div>
+  </div></div>
+</div></section>
+
+<section id="mobile"><div class="wrap">
+  <h2>Mobile slide-out menu</h2>
+  <p class="lede">On the old site, phones get the same main menu as a slide-in panel with everything collapsed. The new version keeps that, uses the same menu data as the desktop header, and adds the login, shop button and contact details at the bottom so they're one tap away.</p>
+  <div class="phones">
+    <div class="phone"><div class="screen open" id="screen">
+      <div class="mhd"><div class="logo">Kenvision<small>TECHNIKS</small></div><button class="burger" type="button" id="burger" aria-expanded="true" aria-controls="drawer"><b><i></i><i></i><i></i></b>MENU</button></div>
+      <div class="mbody">Page content</div>
+      <div class="scrim" id="scrim"></div>
+      <div class="drawer" id="drawer" role="dialog" aria-label="Menu">
+        <div class="dhd"><div class="logo" style="color:#fff">Kenvision<small style="color:#9DA6F3">TECHNIKS</small></div><button type="button" id="close" aria-label="Close menu">×</button></div>
+        <div class="dsc" id="macc"></div>
+        <div class="dft" id="mft"></div>
+      </div>
+    </div></div>
+    <div class="pnote">
+      <h3 style="font-size:20px">How it behaves</h3>
+      <ul>
+        <li>Tap <b>MENU</b> to slide the panel in from the left. Tap outside it or × to close.</li>
+        <li>Each item with a <b>+</b> opens in place. "2027 Training Schedules" opens to the five programmes, and each programme opens to its dated sessions.</li>
+        <li>Tapping a label always goes to that page. Only the <b>+</b> opens the sub-list, so category pages stay reachable, as on the old site.</li>
+        <li>The bottom of the panel keeps <b>Student login</b>, <b>Shop for a Course Now!</b>, phone, email and social links.</li>
+      </ul>
+      <p style="color:var(--muted)">Try it: the panel on the left is live.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="footer"><div class="wrap">
+  <h2>Footer</h2>
+  <p class="lede">The old footer had only a four-link menu, social icons and a copyright line. The useful sidebar items from the old site go here too: the address, the YouTube training videos and the featured products. The "Powered by WordPress" credit is dropped.</p>
+  <div class="frame"><div class="ft" id="ft"></div></div>
+</div></section>
+
+<section id="links"><div class="wrap">
+  <h2>Every old menu link, checked on staging</h2>
+  <p class="lede">Each link from the live main menu, opened on staging.kenvisiontechniks.com on 22 December 2026. "Redirects" means the old address still works and lands on the right page.</p>
+  <div class="chips" id="filt">
+    <button class="chip" type="button" data-f="all" aria-pressed="true">All 43</button>
+    <button class="chip" type="button" data-f="fix" aria-pressed="false">Needs a fix</button>
+    <button class="chip" type="button" data-f="moved" aria-pressed="false">Redirects</button>
+    <button class="chip" type="button" data-f="ok" aria-pressed="false">Same page</button>
+  </div>
+  <div class="card scroll"><table class="stack"><thead><tr><th>Menu item</th><th>Old address</th><th>On the new site</th><th>Result</th></tr></thead><tbody id="tb2"></tbody></table></div>
+</div></section>
+
+<section id="dropped"><div class="wrap">
+  <h2>What we leave out, and what needs fixing first</h2>
+  <div class="grid2" style="margin-top:20px">
+    <div class="card box"><h3>Fix before switching on the new menu</h3><ul>
+      <li><b>The client renamed pages after our import.</b> The live site now says "YR 2027" and uses <code>yr-2027-…</code> addresses for the Property Physical Security pages. Staging still has the 2026 titles. Re-import these pages so titles and addresses match.</li>
+      <li><b>Property Physical Security category page</b> returns 404 on staging at its new 2027 address.</li>
+      <li><b>Fire Detection & Suppression</b> lands on a single event page instead of its schedule page.</li>
+      <li><b>Top-bar phone and email links on the old site are broken.</b> The phone link points to a junk web address, and the email link goes to a misspelled domain (envisiontechniks.com). The new top bar uses proper phone and email links.</li>
+    </ul></div>
+    <div class="card box"><h3>Old menu parts we don't carry over</h3><ul>
+      <li><b>Shopping basket panel and basket calendar widget.</b> Bookings now go through Apply and M-Pesa, so there's no cart.</li>
+      <li><b>"Into the future… Read More"</b> in the sidebar linked to an unpublished WordPress preview.</li>
+      <li><b>The duplicate "Neo-times" menu.</b> It repeats the four top-level items, which the new footer already lists.</li>
+      <li><b>"Powered by WordPress & Designed by Bizberg Themes".</b></li>
+      <li>The old header search icon becomes a search button that opens the Library search.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="cms"><div class="wrap">
+  <h2>How staff will edit the menus</h2>
+  <p class="lede">Today the CMS has a single flat list for the header, so it can't hold dropdowns. The change below lets staff manage all three menus in one place, with no developer needed for later edits.</p>
+  <div class="grid2">
+    <div class="card box"><h3>In the CMS: Site Settings</h3>
+      <dl class="kv">
+        <dt>Top bar</dt><dd>Social links, File downloads link, phone, email, map link.</dd>
+        <dt>Main menu</dt><dd>Items with up to two levels of sub-items. A "Show as mega menu" switch turns an item's sub-items into columns.</dd>
+        <dt>Header buttons</dt><dd>Student login and "Shop for a Course Now!" label and link.</dd>
+        <dt>Footer columns</dt><dd>Already exists. Gains the Menu, Training videos, Featured products and More columns.</dd>
+        <dt>Mobile menu</dt><dd>Nothing separate to edit. It reads the main menu, so the two never drift apart.</dd>
+      </dl>
+    </div>
+    <div class="card box"><h3>Steps to build it</h3><ol class="steps">
+      <li>Re-import the renamed 2027 pages from the live site, and fix the two broken links.</li>
+      <li>Add nested menu items and the mega-menu switch to Site Settings.</li>
+      <li>Rebuild the header, mobile panel and footer to match these mock-ups.</li>
+      <li>Load the menus shown here into the staging CMS, then click through every link on desktop and phone.</li>
+      <li>Client signs off on staging before go-live.</li>
+    </ol></div>
+  </div>
+</div></section>
+
+<script>
+{
+const D=/*__DATA__*/null;
+const BASE='https://staging.kenvisiontechniks.com';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=h=>!h||h==='#'?'#':/^https?:/.test(h)?h:BASE+h;
+const A=(h,t,cls='')=>`<a ${cls?`class="${cls}" `:''}href="${esc(url(h))}" target="_blank" rel="noopener">${t}</a>`;
+let tidy=false;
+const lab=s=>tidy?s.replace(/^YR\s*20\d\d(\/\d)?:\s*/i,'').replace(/\s*&\s*$/,''):s;
+const ini=n=>({Facebook:'f',Twitter:'X',Instagram:'IG',YouTube:'▶',TikTok:'♪'}[n]||n[0]);
+const newTag=n=>n.new?'<span class="tag">new</span>':'';
+let open='training';
+
+function topbar(){
+  const t=D.top;
+  document.getElementById('tb').innerHTML=
+    `<div class="soc">${t.social.map(([n,h])=>`<a href="${esc(h)}" target="_blank" rel="noopener" aria-label="${esc(n)}">${ini(n)}</a>`).join('')}</div>`+
+    `${A('/user-services/','File downloads','dl')}<span class="sp"></span>`+
+    `<span>${esc(t.phone)}</span><span>${esc(t.email)}</span><a href="${esc(t.map)}" target="_blank" rel="noopener">Find us on the map</a>`;
+}
+function header(){
+  const items=D.nav.map(n=>n.kind==='link'
+    ? A(n.href,esc(n.label))
+    : `<button type="button" data-k="${n.id}" aria-expanded="${open===n.id}" class="${n.src==='new'?'new':''}">${esc(n.label)}<span class="car"></span></button>`).join('');
+  let drop='';
+  const cur=D.nav.find(n=>n.id===open);
+  if(cur&&cur.kind==='mega'){
+    drop=`<div class="drop mega"><div class="mg">${cur.children.map(c=>`<div><h4>${A(c.href,esc(lab(c.label)))}</h4>${c.children.map(k=>A(k.href,esc(lab(k.label)),'it')).join('')}</div>`).join('')}</div>
+      <div class="mgf">${cur.foot.map(f=>A(f.href,esc(f.label)+' →')+newTag(f)).join('')}</div></div>`;
+  }else if(cur){
+    const btns=[...document.querySelectorAll('#hd .nv>*')];
+    drop=`<div class="drop list" style="left:var(--dl,200px)">${cur.children.map(c=>A(c.href,esc(lab(c.label))+newTag(c))+(c.children?.length?`<div class="sub">${c.children.map(k=>A(k.href,esc(lab(k.label)))).join('')}</div>`:'')).join('')}</div>`;
+  }
+  const hd=document.getElementById('hd');
+  hd.innerHTML=`<div class="logo">Kenvision<small>TECHNIKS</small></div><nav class="nv" aria-label="Main menu mock-up">${items}</nav>
+    <div class="act"><a class="srch" href="${BASE}/library" target="_blank" rel="noopener" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="#12163A" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>${A('/login','Student login','btn o')}${A(D.cta.href,esc(D.cta.label),'btn p')}</div>${drop}`;
+  const b=hd.querySelector(`[data-k="${open}"]`), l=hd.querySelector('.drop.list');
+  if(b&&l){l.style.left=(b.offsetLeft)+'px'}
+  hd.querySelectorAll('[data-k]').forEach(x=>x.addEventListener('click',()=>{open=open===x.dataset.k?'':x.dataset.k;sync()}));
+}
+function sync(){
+  document.querySelectorAll('[data-open]').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.open===open)));
+  header();
+}
+function acc(nodes,depth){
+  return nodes.map((n,i)=>{
+    const kids=n.children||[];
+    const on=depth===0?n.id==='training':(depth===1&&i===0);
+    if(depth>=2||!kids.length) return depth>=2?A(n.href,esc(lab(n.label))):`<div class="acc"><div class="row">${A(n.href,esc(lab(n.label))+newTag(n))}</div></div>`;
+    return `<div class="acc${on?' on':''}"><div class="row">${A(n.href==='#'?'/contact':n.href,esc(lab(n.label)))}<button type="button" aria-expanded="${on}" aria-label="Show ${esc(n.label)} items">${on?'−':'+'}</button></div><div class="kids">${acc(kids,depth+1)}</div></div>`;
+  }).join('');
+}
+function mobile(){
+  const m=document.getElementById('macc');
+  m.innerHTML=acc(D.nav,0);
+  m.querySelectorAll('.acc>.row>button').forEach(b=>b.addEventListener('click',()=>{const a=b.closest('.acc');const on=a.classList.toggle('on');b.textContent=on?'−':'+';b.setAttribute('aria-expanded',on)}));
+  const t=D.top;
+  document.getElementById('mft').innerHTML=`${A('/login','Student login','btn o')}${A(D.cta.href,esc(D.cta.label),'btn p')}<div class="ct"><span>${esc(t.phone)}</span><span>${esc(t.email)}</span></div><div class="soc">${t.social.map(([n,h])=>`<a href="${esc(h)}" target="_blank" rel="noopener" aria-label="${esc(n)}">${ini(n)}</a>`).join('')}</div>`;
+  const s=document.getElementById('screen'),bu=document.getElementById('burger');
+  const set=o=>{s.classList.toggle('open',o);bu.setAttribute('aria-expanded',o)};
+  bu.onclick=()=>set(!s.classList.contains('open'));
+  document.getElementById('close').onclick=()=>set(false);
+  document.getElementById('scrim').onclick=()=>set(false);
+}
+function footer(){
+  const t=D.top;
+  const col=(h,links)=>`<div><h4>${h}</h4><nav>${links.map(([l,u,nw])=>A(u,esc(l))+(nw?'':'')).join('')}</nav></div>`;
+  document.getElementById('ft').innerHTML=`<div class="fg">
+    <div class="fb"><div class="logo">Kenvision<small>TECHNIKS</small></div><p>${esc(D.address)}</p><p>${esc(t.phone)}<br>${esc(t.email)}</p><a href="${esc(t.map)}" target="_blank" rel="noopener">Find us on the map →</a><div class="fsoc">${t.social.map(([n,h])=>`<a href="${esc(h)}" target="_blank" rel="noopener" aria-label="${esc(n)}">${ini(n)}</a>`).join('')}</div></div>
+    ${col('Menu',[['Home','/'],['2027 Training Schedules','/training-programs/'],['Products','/products/'],['User Downloads','/user-services/']])}
+    ${col('Training videos',D.videos)}
+    ${col('Featured products',D.products)}
+    ${col('More',[['Corporate training','/corporate'],['Security services','/services'],['Blog and articles','/blog/'],['Verify a certificate','/verify'],['Policies and FAQ','/policies'],['Student login','/login']])}
+  </div><div class="fbt"><span>Copyright © 2026 Kenvision Techniks. All rights reserved.</span>${A('/home-page/you-are-here/terms-and-conditions/','Terms and conditions')}${A('/home-page/you-are-here/terms-and-conditions/privacy-statement/','Privacy statement')}</div>`;
+}
+let filter='all';
+function table(){
+  const name={ok:'Same page',moved:'Redirects',fix:'Needs a fix'};
+  document.getElementById('tb2').innerHTML=D.rows.filter(r=>filter==='all'||r.state===filter).map(r=>`<tr>
+    <td class="lv${Math.min(r.depth,2)}">${esc(r.label)}</td>
+    <td><code>${esc(r.old)}</code></td>
+    <td>${r.target===r.old?'<span class="note" style="margin:0">Same address</span>':`<a href="${esc(url(r.target))}" target="_blank" rel="noopener"><code>${esc(r.target)}</code></a>`}</td>
+    <td><span class="st ${r.state}">${name[r.state]}</span>${r.note?`<span class="note">${esc(r.note)}</span>`:''}</td></tr>`).join('');
+}
+document.querySelectorAll('[data-open]').forEach(c=>c.addEventListener('click',()=>{open=c.dataset.open;sync()}));
+document.getElementById('tidy').addEventListener('change',e=>{tidy=e.target.checked;header();mobile()});
+document.querySelectorAll('#filt [data-f]').forEach(c=>c.addEventListener('click',()=>{filter=c.dataset.f;document.querySelectorAll('#filt [data-f]').forEach(o=>o.setAttribute('aria-pressed',String(o===c)));table()}));
+topbar();sync();mobile();footer();table();
+addEventListener('claude:export',e=>e.detail.setRows('#tb2',D.rows.map(r=>({'Menu item':r.label,'Old address':r.old,'On the new site':r.target,'Result':r.state,'Note':r.note}))));
+}
+</script>
+</body>
+</html>

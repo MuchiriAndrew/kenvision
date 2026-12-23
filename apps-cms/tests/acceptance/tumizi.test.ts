@@ -32,7 +32,7 @@ test('collection intent persists before sending, uses server fee, and repeated r
   process.env.TUMIZI_API_KEY='test-key';process.env.TUMIZI_WEBHOOK_SECRET='test-secret';process.env.TUMIZI_WALLET_ID='113';process.env.CMS_FORM_SECRET='test-form'
   const doc:any={id:1,reference:'KV-BOOKING',email:'payer@example.test',phone:'0712345678',applicantName:'Test',status:'awaiting-payment',traineeCount:2,intake:{fee:500,currency:'KES',published:true,status:'open',startsAt:'2099-01-01'}}
   const saved:any[]=[];const requests:any[]=[]
-  const cms:any={find:async()=>({docs:[doc]}),findByID:async()=>structuredClone(doc),update:async({data}:any)=>{Object.assign(doc,data);saved.push(data)},db:{beginTransaction:async()=> 'tx',commitTransaction:async()=>{},rollbackTransaction:async()=>{},sessions:{tx:{db:{execute:async()=>{}}}}}}
+  const cms:any={count:async()=>({totalDocs:0}),find:async()=>({docs:[doc]}),findByID:async()=>structuredClone(doc),update:async({data}:any)=>{Object.assign(doc,data);saved.push(data)},db:{beginTransaction:async()=> 'tx',commitTransaction:async()=>{},rollbackTransaction:async()=>{},sessions:{tx:{db:{execute:async()=>{}}}}}}
   const original=globalThis.fetch
   globalThis.fetch=async(url:any,options:any)=>{
     requests.push({url,options})
@@ -71,30 +71,4 @@ test('collection intent persists before sending, uses server fee, and repeated r
     const webhook=tumiziEndpoints.find(e=>e.path==='/tumizi/webhook')!.handler
     assert.equal((await webhook({headers:new Headers(),text:async()=>raw} as any)).status,401)
   }finally{globalThis.fetch=original}
-})
-
-test('verified admission creates one payment/enrolment/account and duplicate confirmation is a no-op',async()=>{
-  const {confirmApplication}=await import('../../src/lib/admissions')
-  const application:any={id:9,reference:'KV-9',status:'awaiting-payment',applicantName:'Learner',email:'learner@example.test',phone:'0712345678',traineeCount:1,intake:{id:7,courses:[],seatLimit:10,currency:'KES'}}
-  const created:any[]=[];let commits=0,rollbacks=0
-  const cms:any={
-    db:{beginTransaction:async()=> 'tx',commitTransaction:async()=>{commits++},rollbackTransaction:async()=>{rollbacks++},sessions:{tx:{db:{execute:async()=>{}}}}},
-    findByID:async()=>application,
-    count:async()=>({totalDocs:0}),find:async()=>({docs:[]}),
-    create:async({collection,data}:any)=>{const doc={id:created.length+20,...data};created.push({collection,doc});return doc},
-    update:async({collection,id,data}:any)=>{if(collection==='applications'){Object.assign(application,data);return application}return {id,...data}},
-    forgotPassword:async()=> 'test-invitation-token',findGlobal:async()=>({emailSettings:{}}),sendEmail:async()=>({messageId:'test-only'}),logger:{error:()=>{},warn:()=>{},info:()=>{}}
-  }
-  const req:any={payload:cms,headers:new Headers()}
-  const body={amount:1000,currency:'KES',mpesaCode:'TESTRECEIPT123'}
-  await assert.rejects(()=>confirmApplication(req,'9',body),/Not authorised/)
-  await confirmApplication(req,'9',body,{verifiedTumizi:true})
-  assert.equal(application.status,'confirmed')
-  for(const collection of ['payments','enrollments','users','students'])assert.equal(created.filter(r=>r.collection===collection).length,1)
-  assert.equal(created.find(r=>r.collection==='payments').doc.amount,1000)
-  assert.match(created.find(r=>r.collection==='payments').doc.notes,/Tumizi/)
-  await confirmApplication(req,'9',body,{verifiedTumizi:true})
-  assert.equal(created.filter(r=>r.collection==='payments').length,1)
-  assert.equal(created.filter(r=>r.collection==='enrollments').length,1)
-  assert.equal(commits,2);assert.equal(rollbacks,0)
 })

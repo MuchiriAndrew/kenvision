@@ -26,16 +26,12 @@ const categories = computed(() => [
 const shown = computed(() =>
   (intakes.value?.docs || []).filter(
     (x: any) =>
-      ["open", "filling", "full"].includes(x.status) &&
       (category.value === "All disciplines" || x.category === category.value) &&
       x.name.toLowerCase().includes(search.value.toLowerCase()),
   ),
 );
-const closed = (item: any) =>
-  ["full", "closed"].includes(item.status) ||
-  (item.startsAt && new Date(item.startsAt).getTime() <= Date.now()) ||
-  (item.registrationDeadline &&
-    new Date(item.registrationDeadline).getTime() < Date.now());
+const closed = (item: any) => item.state !== "open";
+const full = (item: any) => item.seatLimit && item.seatsTaken >= item.seatLimit;
 const book = async () => {
   busy.value = true;
   failure.value = "";
@@ -186,7 +182,7 @@ useSeoMeta({ title: "Book a class — Kenvision Techniks" });
           >
             Book</button
           ><span v-else class="portal-status portal-status--closed">{{
-            item.status === "full" ? "Class full" : "Registration closed"
+            full(item) ? "Class full" : "Registration closed"
           }}</span>
         </div>
         <PortalEmptyState

@@ -29,15 +29,7 @@ const step = ref(1);
 const busy = ref(false);
 const failure = ref("");
 const reset = ref(0);
-const blocked = computed(
-  () =>
-    !intake.value ||
-    !["open", "filling"].includes(intake.value.status) ||
-    new Date(intake.value.startsAt).getTime() <= Date.now() ||
-    (intake.value.seatLimit && intake.value.seatsTaken >= intake.value.seatLimit) ||
-    (intake.value.registrationDeadline &&
-      new Date(intake.value.registrationDeadline).getTime() < Date.now()),
-);
+const blocked = computed(() => intake.value?.state !== "open");
 const submit = async () => {
   busy.value = true;
   failure.value = "";

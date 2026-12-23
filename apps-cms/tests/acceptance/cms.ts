@@ -7,7 +7,7 @@ if (!process.env.TEST_DATABASE_URL || !process.env.TEST_DATABASE_URL.includes('a
   )
 process.env.DATABASE_URL = process.env.TEST_DATABASE_URL
 const { default: config } = await import('../../src/payload.config')
-import { confirmApplication } from '../../src/lib/admissions'
+import { confirmPayment, submitPayment } from '../../src/lib/payments'
 const cms: any = await getPayload({ config })
 if ((await cms.count({ collection: 'users' })).totalDocs)
   throw new Error('Acceptance database must be empty')
@@ -49,9 +49,12 @@ const intake = await cms.create({
   data: {
     name: 'Acceptance intake',
     code: 'TEST/01',
-    startsAt: '2027-01-01',
+    startsAt: '2099-01-05',
+    endsAt: '2099-01-09',
+    registrationDeadline: '2099-01-01',
     courses: [course.id],
     fee: 100,
+    seatLimit: 5,
     status: 'open',
   },
 })
@@ -66,17 +69,14 @@ const application = await cms.create({
     status: 'payment-submitted',
   },
 })
-const [result, concurrent] = await Promise.all([
-  confirmApplication(req, String(application.id), { amount: 100, mpesaCode: 'ACCEPTANCE01' }),
-  confirmApplication(req, String(application.id), { amount: 100, mpesaCode: 'ACCEPTANCE01' }),
+const payment = await submitPayment(req, application, { code: 'ACCEPTANCE01' })
+// PAY-10: two people pressing Confirm at once. One does it and the other is told so.
+const both = await Promise.allSettled([
+  confirmPayment(req, String(payment.id)),
+  confirmPayment(req, String(payment.id)),
 ])
-assert.equal(concurrent.success, true)
-assert.equal(result.success, true)
-const repeated = await confirmApplication(req, String(application.id), {
-  amount: 100,
-  mpesaCode: 'ACCEPTANCE01',
-})
-assert.equal(repeated.alreadyConfirmed, true)
+assert.deepEqual(both.map((one) => one.status).sort(), ['fulfilled', 'rejected'])
+await assert.rejects(() => confirmPayment(req, String(payment.id)), /already confirmed/)
 assert.equal((await cms.count({ collection: 'payments' })).totalDocs, 1)
 assert.equal((await cms.count({ collection: 'enrollments' })).totalDocs, 1)
 const students = await cms.find({ collection: 'students' })
@@ -203,21 +203,24 @@ const duplicateApp = await cms.create({
   },
 })
 await assert.rejects(
-  () =>
-    confirmApplication(req, String(duplicateApp.id), { amount: 100, mpesaCode: 'ACCEPTANCE01' }),
-  /already recorded/,
+  () => submitPayment(req, duplicateApp, { code: 'ACCEPTANCE01' }),
+  /already|invalid/,
 )
 const registrar = await cms.create({
   collection: 'users',
   data: { email: 'registrar@example.invalid', password: 'UniqueRegistrar123', role: 'registrar' },
 })
-await cms.update({
-  collection: 'users',
-  id: registrar.id,
-  data: { role: 'super-admin' },
-  req: await createLocalReq({ user: registrar }, cms),
-  overrideAccess: false,
-})
+await assert.rejects(
+  async () =>
+    cms.update({
+      collection: 'users',
+      id: registrar.id,
+      data: { role: 'super-admin' },
+      req: await createLocalReq({ user: registrar }, cms),
+      overrideAccess: false,
+    }),
+  /not allowed/,
+)
 assert.equal((await cms.findByID({ collection: 'users', id: registrar.id })).role, 'registrar')
 await cms.update({
   collection: 'students',

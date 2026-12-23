@@ -1,9 +1,12 @@
 <script setup lang="ts">
 definePageMeta({ middleware: "auth", layout: "portal" });
 const { data, pending, error, refresh } = await usePortal();
-const { data: intakes } = await useFetch<any>("/api/cms/intakes", {
-  query: { status: "open", limit: 3 },
+const { data: upcoming } = await useFetch<any>("/api/cms/intakes", {
+  query: { limit: 100, upcoming: true },
 });
+const intakes = computed(() =>
+  (upcoming.value?.docs || []).filter((x: any) => x.state === "open").slice(0, 3),
+);
 const active = computed(() =>
   (data.value?.enrollments || [])
     .filter((e: any) => ["confirmed", "in-progress"].includes(e.status))
@@ -129,9 +132,9 @@ useSeoMeta({ title: "Student overview — Kenvision Techniks" });
       class="portal-card portal-section"
     >
       <h2>Book your next course</h2>
-      <div v-if="intakes?.docs?.length" class="portal-list">
+      <div v-if="intakes.length" class="portal-list">
         <div
-          v-for="intake in intakes.docs"
+          v-for="intake in intakes"
           :key="intake.id"
           class="portal-list-item"
         >

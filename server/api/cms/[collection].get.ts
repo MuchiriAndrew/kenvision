@@ -5,6 +5,8 @@ export default defineEventHandler(async(event):Promise<any>=>{
  const query=getQuery(event),config=useRuntimeConfig(event),params=new URLSearchParams({depth:'2',limit:String(Math.min(Math.max(Number(query.limit)||100,1),100))})
  for(const key of ['slug','id','category','status'])if(typeof query[key]==='string'&&query[key])params.set(`where[${key}][equals]`,String(query[key]))
  if(collection==='courses')params.set('where[active][equals]','true')
+ // Archived records keep their data but are off the website.
+ if(['courses','intakes','content-pages'].includes(collection))params.set('where[archivedAt][exists]','false')
  if(['intakes','clients','testimonials','team-members'].includes(collection))params.set('where[published][equals]','true')
  if(collection==='intakes'){
   params.set('sort','startsAt')
