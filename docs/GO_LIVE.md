@@ -1,6 +1,20 @@
 # Going live
 
-The site at staging.kenvisiontechniks.com **is** the site going live. Its content, bookings and CMS accounts stay where they are; only the addresses change. Edits made in its CMS now are real edits.
+## Live from 29 December 2026
+
+The approved staging site now serves https://kenvisiontechniks.com, and its CMS is at https://cms.kenvisiontechniks.com/admin. The staging addresses redirect to these live addresses. Accounts, content, bookings and uploads remain in the same database and folders; no older database was restored over them. Email uses the existing authenticated SMTP account, and the website allows search indexing.
+
+Both images are tagged `20261229-live`. The running project remains `/var/www/kenvision-staging`, with its existing `kenvision_staging` database. Use its `release.env` and `deploy/staging-compose.yml` for future releases. The older `/var/www/kenvision` application containers are retained for rollback; they do not serve the live website or CMS.
+
+DNS: apex A → `77.216.226.65`; `www` remains an apex CNAME. MX now points to `mail.kenvisiontechniks.com`, whose A record stays on `169.255.59.76`. All other zone records were preserved. Temporary fixed-destination TCP forwarding on the new server keeps cached old mail addresses reaching the existing mail host during propagation. `kenvision-mail-transition-cleanup.timer` removes it automatically on 30 December at 07:18:04 UTC. No mailbox data was moved.
+
+Backups, verification and rollback are recorded in [CLIENT_SERVER.md](../deploy/CLIENT_SERVER.md). A real customer enquiry, delivered notification email and live M-Pesa payment were not performed during this release; those acceptance checks remain outstanding. Submit the live sitemap in Google Search Console when its property is available.
+
+## Original launch procedure (completed)
+
+The procedure below describes the initial promotion. Do not run `switch` again on the promoted stack. Future releases update its images while preserving the live database, uploads and runtime configuration.
+
+The site at staging.kenvisiontechniks.com was the site selected to go live. Its content, bookings and CMS accounts stayed where they were; only the addresses changed.
 
 `/usr/local/sbin/kenvision-go-live` on the server (source: `deploy/client/go-live.sh`) has three commands:
 

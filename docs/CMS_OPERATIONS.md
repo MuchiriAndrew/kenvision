@@ -2,7 +2,9 @@
 
 For developers. Staff should use the [CMS guide](handover/CMS_GUIDE.md).
 
-Updated 23 December 2026, for the redesigned CMS.
+Updated 29 December 2026, for the redesigned CMS.
+
+The approved staging stack is now production. Its public addresses are `https://kenvisiontechniks.com` and `https://cms.kenvisiontechniks.com/admin`; the old staging addresses redirect there. The active server directory is still `/var/www/kenvision-staging`, with database `kenvision_staging` and the same Compose service names. Both images use tag `20261229-live`. SMTP is enabled and public search indexing is allowed. The older `/var/www/kenvision` app containers are retained but do not serve these live addresses. See [deployment notes](../deploy/CLIENT_SERVER.md) before changing a release.
 
 ## What it is
 

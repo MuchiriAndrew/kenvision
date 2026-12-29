@@ -4,7 +4,7 @@ This is the staff guide to the Kenvision CMS, the private area where you run the
 
 You do not need to read it from start to finish. Find your task in [I want to…](#i-want-to) and follow the link.
 
-Written for the redesigned CMS, 23 December 2026.
+Written for the redesigned CMS, 23 December 2026. Live addresses updated 29 December 2026.
 
 ## Contents
 
@@ -33,13 +33,13 @@ Written for the redesigned CMS, 23 December 2026.
 
 ## 1. Signing in
 
-| | Until launch | After launch |
-| --- | --- | --- |
-| **CMS (staff)** | https://staging-cms.kenvisiontechniks.com/admin | https://cms.kenvisiontechniks.com/admin |
-| **Website** | https://staging.kenvisiontechniks.com | https://kenvisiontechniks.com |
-| **Student sign-in** | https://staging.kenvisiontechniks.com/login | https://kenvisiontechniks.com/login |
+| | Live address |
+| --- | --- |
+| **CMS (staff)** | https://cms.kenvisiontechniks.com/admin |
+| **Website** | https://kenvisiontechniks.com |
+| **Student sign-in** | https://kenvisiontechniks.com/login |
 
-> **Before launch, use only the staging address.** The site on staging is the one that will go live, and its content moves with it. Work done at the `cms.` address before then will not appear on the new website.
+> **The website is live from 29 December 2026.** Use the addresses above. Your account, content and bookings from the approved staging CMS are preserved. Sign in with the same email and password. The staging addresses now forward to the live ones. Changes you publish affect the public website.
 
 1. Enter your email and password. You stay signed in for up to 8 hours.
 2. To sign out, choose **Log out** at the bottom of the menu.

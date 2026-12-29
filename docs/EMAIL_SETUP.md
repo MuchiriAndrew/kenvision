@@ -1,6 +1,10 @@
 # Kenvision shared-hosting mailer
 
-Updated 17 December 2026. The dedicated `no-reply@kenvisiontechniks.com` mailbox is created, authenticated SMTP is active in the production CMS, and a test message was received in the mailbox. The production CMS image is `kenvision-client-cms:20261217-smtp`. Staging continues to use console-only email. The public apex/www still serve the old WordPress site, so this CMS mailer does not change the old site's WordPress mail configuration.
+Updated 29 December 2026. The live CMS now runs `kenvision-stage-cms:20261229-live` in `/var/www/kenvision-staging`, with authenticated SMTP settings copied privately from the original production configuration. The dedicated `no-reply@kenvisiontechniks.com` mailbox remains on the shared hosting server. SMTP authentication passed during launch; no email was sent during this release. A test message was received during the original setup on 17 December.
+
+Incoming mail is now independent of the website: MX targets `mail.kenvisiontechniks.com`, and `mail` is an A record pointing to `169.255.59.76`. Apex/www now serve the new website at `77.216.226.65`. SPF, DKIM, DMARC and other zone records were preserved. Temporary fixed-destination forwarding protects cached old mail addresses until its automatic cleanup on 30 December, 07:18:04 UTC. See [GO_LIVE.md](GO_LIVE.md).
+
+The sections below document the original mailer setup and launch procedure. Current live SMTP credentials are in `/var/www/kenvision-staging/shared/cms.env`; do not edit the retained older stack expecting to change the live CMS.
 
 ## Hosting evidence
 

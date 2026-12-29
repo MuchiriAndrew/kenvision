@@ -1,6 +1,30 @@
-# Kenvision client deployment — 14 December 2026
+# Kenvision client deployment
 
 Host: `ssh root@77.216.226.65`; project `/var/www/kenvision`.
+
+## Live release — 29 December 2026
+
+The client-approved staging website and redesigned CMS are now live at `https://kenvisiontechniks.com` and `https://cms.kenvisiontechniks.com/admin`. Both images use tag `20261229-live`: `kenvision-stage-site:20261229-live` and `kenvision-stage-cms:20261229-live`. The active Compose project is still `/var/www/kenvision-staging`, using `docker compose --env-file release.env -f deploy/staging-compose.yml ...`. Nginx sends the live website to loopback 3012 and live CMS to 3013. The old staging hostnames redirect to the live ones, preserving paths and queries. `www` redirects to the apex.
+
+The existing `kenvision_staging` database and upload folders were promoted in place. Database/authentication secrets and staff passwords were preserved. No migrations or data restore ran. Only 1,082 media records had their stored rendition URLs changed from the staging CMS origin to the live origin; row counts did not change. The public content cache was cleared afterwards. SMTP is enabled using the previously verified shared-hosting settings, and public search indexing is enabled.
+
+Backups before launch:
+
+- `/var/backups/kenvision/20261229-071332.site.database.dump`: restored to a temporary database and every table's row count matched (125 tables); the temporary database was removed.
+- `/var/backups/kenvision/20261229-072739.site.database.dump`: second database backup taken by `kenvision-go-live switch` immediately before promotion, also restored and checked against all 125 table counts, with matching `.site.config.tar.gz`, old-stack backup and configuration archives.
+- `/var/backups/kenvision/go-live-preflight-20261229/`: dated `site-uploads.tar`, `source.tar.gz`, original UFW rules, original Nginx main configuration and `SHA256SUMS`.
+- `/var/backups/kenvision/go-live/`: previous staging `release.env`, `cms.env`, `site.env`, and both Nginx virtual-host configurations, used by the rollback command.
+- Restricted off-server database/config copies and before/after DNS inventories: `~/.local/share/kenvision-backups/20261229-go-live/` on Andrew's Mac. Never commit this directory.
+
+DNS was changed through Andrew's existing Chrome cPanel Zone Editor tab. Exactly three records changed: apex A `169.255.59.76` → `77.216.226.65`; apex MX now targets `mail.kenvisiontechniks.com`; `mail` changed from an apex CNAME to an A record pinned to `169.255.59.76`. These three records use TTL 300. A before/after comparison confirmed every other record unchanged, including `www`, SPF, DKIM and DMARC. Both authoritative nameservers confirmed the new website address; recursive resolvers may retain the old website address for the remaining five-minute TTL.
+
+Older mail records had TTL 14,400. To protect mail while those caches expire, temporary socket-activated forwarding sends ports 25, 465, 587, 110, 143, 993 and 995 on the new IPv4 address to the same ports on the existing mail host `169.255.59.76`. It stores no mail and terminates no TLS. An external check verified the forwarded SMTP TLS certificate, and an inbound SMTP envelope accepted the local recipient (250); no message DATA was sent. Units are `kenvision-mail-transition@.socket` / `kenvision-mail-transition@.service`. `kenvision-mail-transition-cleanup.timer` automatically stops forwarding and removes its UFW rules on **30 December 2026, 07:18:04 UTC (10:18:04 Nairobi)**. Manual removal: `/usr/local/sbin/kenvision-mail-transition-cleanup`. The existing mailbox configuration stays on shared hosting.
+
+Verification: both promoted containers healthy; Nginx config valid; 74 direct-to-origin route, image, redirect, indexing and security checks passed. The sitemap API contains 4,194 entries. Anonymous student/payment access is denied, unsigned payment webhooks are denied, missing Turnstile tokens are refused, and foreign-origin payment requests are refused. See `docs/qa/go-live-2026-12-29.json`. Chrome loaded the new live Nuxt homepage with its live canonical URL and all homepage images. Footer navigation between Home and Products landed at the top, with no horizontal overflow. Both authoritative nameservers and resolvers 1.1.1.1/8.8.8.8 subsequently returned the new address. A real customer enquiry, inbox delivery and a live M-Pesa payment were not exercised during this launch.
+
+Rollback: first point the apex A record back to `169.255.59.76` if the former WordPress website must be restored; retain the new independent mail records. This does not remove new bookings from the promoted CMS. To revert the app/config promotion itself, run `/usr/local/sbin/kenvision-go-live rollback`; it restores the previous images/settings/Nginx without restoring the database. Media rendition URLs were rewritten after the switch, so a full return to the former staging configuration also needs those four `media.sizes_*_url` origins changed back from `https://cms.kenvisiontechniks.com/` to `https://staging-cms.kenvisiontechniks.com/`, then the public content cache cleared. Do not restore an old database over new customer activity. The older `/var/www/kenvision` application containers remain available, but no longer serve the public website or main CMS.
+
+## Original deployment — 14–17 December 2026 (historical)
 
 Final origins: `https://kenvisiontechniks.com` and `https://cms.kenvisiontechniks.com`. `www` redirects to the apex. Host Nginx proxies the public site to loopback 3002 and CMS to loopback 3003. PostgreSQL is internal to Docker network `kenvision-client_internal`.
 
@@ -88,3 +112,7 @@ To go back, copy `release.env` from that folder to `/var/www/kenvision-staging/`
 ### Test records cleared, 23 December 2026
 
 At the owner's request, payment 3 (KES 10,000,000, reference `Payment1000`) was deleted and intake 62 (`PAYTEST`, KES 1) was archived on `kenvision_staging`. The backup from just before is `/var/backups/kenvision/staging/before-test-records-20261223/`. To use the KES 1 class again for a payment test, bring it back from **Intakes → Archived** and set a new last day to apply.
+
+### Scroll fix, 23 December 2026
+
+Staging now runs `kenvision-stage-site:20261223-scroll`. The CMS and database did not change. Links to pages from the old website now open at the top (`app/router.options.ts`). To go back, copy `release.env` from `/var/backups/kenvision/staging/before-scroll-fix-20261223/` to `/var/www/kenvision-staging/` and run `up -d --wait`.

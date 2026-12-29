@@ -1,0 +1,688 @@
+{
+  "verified_origin_ip": "77.216.226.65",
+  "checks": [
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/",
+      "status": 200,
+      "title": "Kenvision Techniks \u2014 Train. Equip. Perfect.",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/about",
+      "status": 200,
+      "title": "About Kenvision",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/about"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/services",
+      "status": 200,
+      "title": "Security and smart infrastructure services",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/services"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/corporate",
+      "status": 200,
+      "title": "Corporate training",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/corporate"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/contact",
+      "status": 200,
+      "title": "Contact Kenvision",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/contact"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/schedule",
+      "status": 200,
+      "title": "Training schedule 2026/27 \u2014 Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/schedule"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/library",
+      "status": 200,
+      "title": "Training, articles and downloads | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": []
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/login",
+      "status": 200,
+      "title": "Student sign in \u2014 Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": []
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/verify",
+      "status": 200,
+      "title": "Verify a certificate \u2014 Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": []
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/policies",
+      "status": 200,
+      "title": "Booking policies and FAQ",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/policies"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/api/health",
+      "status": 200
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/robots.txt",
+      "status": 200
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/sitemap.xml",
+      "status": 200
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/api/sitemap",
+      "status": 200,
+      "entries": 4194
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/user-services/",
+      "status": 200,
+      "title": "User Downloads | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/user-services/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/home-page/you-are-here/welcome/",
+      "status": 200,
+      "title": "Welcome | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/home-page/you-are-here/welcome/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/home-page/you-are-here/",
+      "status": 200,
+      "title": "Vision for Kenya. Vision for our Globe | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/home-page/you-are-here/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/home-page/you-are-here/about-us/",
+      "status": 200,
+      "title": "About us | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/home-page/you-are-here/about-us/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/home-page/you-are-here/about-us/our-business-profile/",
+      "status": 200,
+      "title": "Our Business Profile | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/home-page/you-are-here/about-us/our-business-profile/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/login?next=/portal",
+      "status": 200,
+      "title": "Student sign in \u2014 Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": []
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/training-programs/",
+      "status": 200,
+      "title": "2026 Training Schedules | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/training-programs/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/training-programs/yr-2026-property-physical-security-courses/",
+      "status": 200,
+      "title": "Property Physical Security Courses \u2013 2026 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/training-programs/yr-2026-property-physical-security-courses/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/training-programs/yr-2026-property-physical-security-courses/electric-fencing-skills-training-schedule-2025/",
+      "status": 200,
+      "title": "Electric Fence Construction & Installation Skills Schedule \u2013 2026 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/training-programs/yr-2026-property-physical-security-courses/electric-fencing-skills-training-schedule-2025/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/training-programs/yr-2026-property-physical-security-courses/fire-detection-suppression-system-installation-management/",
+      "status": 200,
+      "title": "Fire Detection & Suppression System Skills \u2013 2026 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/training-programs/yr-2026-property-physical-security-courses/fire-detection-suppression-system-installation-management/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/training-programs/yr-2026-property-physical-security-courses/access-control-time-attendance/",
+      "status": 200,
+      "title": "Access Control & Time Attendance \u2013 2026 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/training-programs/yr-2026-property-physical-security-courses/access-control-time-attendance/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/training-programs/yr-2026-property-physical-security-courses/2026-cctv-installation-over-ip-basic-networking/",
+      "status": 200,
+      "title": "CCTV Installation Over IP & Basic Networking \u2013 2026 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/training-programs/yr-2026-property-physical-security-courses/2026-cctv-installation-over-ip-basic-networking/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/training-programs/yr-2026-property-physical-security-courses/cctv-control-room-operation-management/",
+      "status": 200,
+      "title": "CCTV Control Room Operation & Management Skills Training \u2013 2026 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/training-programs/yr-2026-property-physical-security-courses/cctv-control-room-operation-management/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/training-programs/intruder-burglar-alarm-installation-management-skills/",
+      "status": 200,
+      "title": "Intruder/Burglar Alarm Installation & Management Skills \u2013 2026 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/training-programs/intruder-burglar-alarm-installation-management-skills/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/training-programs/yr-2026-property-physical-security-courses/yr-2026-3-integrated-facilities-security-systems-installation-management/",
+      "status": 200,
+      "title": "Integrated Facilities Security Systems Installation & Management \u2013 2026 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/training-programs/yr-2026-property-physical-security-courses/yr-2026-3-integrated-facilities-security-systems-installation-management/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/training-programs/yr-2026-mobile-phone-repair-skills-training/",
+      "status": 200,
+      "title": "Mobile Phone Repair Skills Training \u2013 2026 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/training-programs/yr-2026-mobile-phone-repair-skills-training/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/event/mobile-phone-repair-skills-training/",
+      "status": 200,
+      "title": "Mobile Phone Hardware & Software Repair Skills Training, January 2027 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/event/mobile-phone-repair-skills-training/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/event/mobile-phone-repair-maintenance-skills-training-mar-27/",
+      "status": 200,
+      "title": "Mobile Phone Repair & Maintenance Skills Training, March 2027 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/event/mobile-phone-repair-maintenance-skills-training-mar-27/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/event/mobile-phone-repair-maintenance-skills-training/",
+      "status": 200,
+      "title": "Mobile Phone Repair & Maintenance Skills Training, February 2027 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/event/mobile-phone-repair-maintenance-skills-training/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/product/mobile-phone-repair-maintenance-skills-training/",
+      "status": 200,
+      "title": "Mobile Phone Repair & Maintenance Skills Training | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/product/mobile-phone-repair-maintenance-skills-training/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/yr-2026-fibre-optic-installation-repair-maintenance-skills/",
+      "status": 200,
+      "title": "Fibre Optic Installation, Repair & Maintenance Skills \u2013 2027 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/yr-2026-fibre-optic-installation-repair-maintenance-skills/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/event/fibre-optic-installation-maintenance-repair-skills-training/",
+      "status": 200,
+      "title": "Fibre Optic Installation, Maintenance & Repair Skills Training, January 2027 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/event/fibre-optic-installation-maintenance-repair-skills-training/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/event/fibre-optic-installation-maintenance-repair-skills-training-oct-2026/",
+      "status": 200,
+      "title": "Fibre Optic Installation, Maintenance & Repair Skills Training, March 2027 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/event/fibre-optic-installation-maintenance-repair-skills-training-oct-2026/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/event/fibre-optic-installation-maintenance-repair-skills/",
+      "status": 200,
+      "title": "Fibre Optic Installation, Maintenance & Repair Skills Training, April 2027 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/event/fibre-optic-installation-maintenance-repair-skills/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/event/fibre-optic-installation-maintenance-repair-skills-training-2/",
+      "status": 200,
+      "title": "Fibre Optic Installation, Maintenance & Repair Skills Training, February 2027 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/event/fibre-optic-installation-maintenance-repair-skills-training-2/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/event/fibre-optic-skills/",
+      "status": 200,
+      "title": "Fibre Optic Installation, Maintenance & Repair Skills Training, May 2027 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/event/fibre-optic-skills/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/training-programs/computerized-auto-attention-skills/",
+      "status": 200,
+      "title": "Computerized Auto Skills \u2013 2026 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/training-programs/computerized-auto-attention-skills/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/training-programs/computerized-auto-attention-skills/car-key-programming-duplication-skills-jan-june-2026/",
+      "status": 200,
+      "title": "Car Key programming & Duplication Skills \u2013 2026 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/training-programs/computerized-auto-attention-skills/car-key-programming-duplication-skills-jan-june-2026/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/training-programs/computerized-auto-attention-skills/jan-dec-2026-auto-security-safety-systems-installation-maintenance-skills/",
+      "status": 200,
+      "title": "Car Alarms & GPS Tracker Systems Installation Skills \u2013 2026 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/training-programs/computerized-auto-attention-skills/jan-dec-2026-auto-security-safety-systems-installation-maintenance-skills/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/training-programs/computerized-auto-attention-skills/auto-diagnosis-security-courses-2026/",
+      "status": 200,
+      "title": "Auto Engine Diagnostics Skills Trainings \u2013 2026 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/training-programs/computerized-auto-attention-skills/auto-diagnosis-security-courses-2026/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/training-programs/computerized-auto-attention-skills/ecu-programming-remapping-skills-training/",
+      "status": 200,
+      "title": "ECU programming & Remapping Skills Training \u2013 2027 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/training-programs/computerized-auto-attention-skills/ecu-programming-remapping-skills-training/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/training-programs/computerized-auto-attention-skills/auto-electrical-systems-diagnosis-repair-maintenance-skills-training/",
+      "status": 200,
+      "title": "Auto Electrical Systems \u2013 Diagnosis, Repair & Maintenance Skills Training \u2013 2027 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/training-programs/computerized-auto-attention-skills/auto-electrical-systems-diagnosis-repair-maintenance-skills-training/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/training-programs/alternative-power-equipment-maintenance-skills/",
+      "status": 200,
+      "title": "Alternative Power Maintenance Skills \u2013 2026 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/training-programs/alternative-power-equipment-maintenance-skills/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/training-programs/alternative-power-equipment-maintenance-skills/basic-electricity-skills-for-non-electricians/",
+      "status": 200,
+      "title": "Basic Electricity Skills for Non-electricians \u2013 2026 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/training-programs/alternative-power-equipment-maintenance-skills/basic-electricity-skills-for-non-electricians/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/training-programs/alternative-power-equipment-maintenance-skills/emergency-generator-installation-repair-maintenance-skills/",
+      "status": 200,
+      "title": "Emergency Generator Maintenance Skills \u2013 2026-7 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/training-programs/alternative-power-equipment-maintenance-skills/emergency-generator-installation-repair-maintenance-skills/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/training-programs/alternative-power-equipment-maintenance-skills/yr-2026-generator-synchronization-ups-management-skills-training/",
+      "status": 200,
+      "title": "Generator Synchronization & UPS Management Skills Training \u2013 2026/7 | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/training-programs/alternative-power-equipment-maintenance-skills/yr-2026-generator-synchronization-ups-management-skills-training/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/course-galley/shop/",
+      "status": 200,
+      "title": "2026 Course charges | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/course-galley/shop/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/products/",
+      "status": 200,
+      "title": "Products | Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/products/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/blog/",
+      "status": 200,
+      "title": "Kenvision Voices",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/blog/"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/schedule/mpr-27-01",
+      "status": 200,
+      "title": "Mobile Phone Hardware & Software Repair Skills Training \u2014 Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/schedule/mpr-27-01"
+      ]
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/schedule/cctvd-27-01",
+      "status": 200,
+      "title": "Comprehensive CCTV Design & Installation Skills Training \u2014 Kenvision Techniks",
+      "h1_count": 1,
+      "canonical": [
+        "https://kenvisiontechniks.com/schedule/cctvd-27-01"
+      ]
+    },
+    {
+      "host": "cms.kenvisiontechniks.com",
+      "path": "/api/health",
+      "status": 200,
+      "location": null
+    },
+    {
+      "host": "cms.kenvisiontechniks.com",
+      "path": "/admin/login",
+      "status": 200,
+      "location": null
+    },
+    {
+      "host": "cms.kenvisiontechniks.com",
+      "path": "/api/students",
+      "status": 403,
+      "location": null
+    },
+    {
+      "host": "cms.kenvisiontechniks.com",
+      "path": "/api/payments",
+      "status": 403,
+      "location": null
+    },
+    {
+      "host": "www.kenvisiontechniks.com",
+      "path": "/",
+      "status": 301,
+      "location": "https://kenvisiontechniks.com/"
+    },
+    {
+      "host": "staging.kenvisiontechniks.com",
+      "path": "/",
+      "status": 301,
+      "location": "https://kenvisiontechniks.com/"
+    },
+    {
+      "host": "staging-cms.kenvisiontechniks.com",
+      "path": "/admin",
+      "status": 301,
+      "location": "https://cms.kenvisiontechniks.com/admin"
+    },
+    {
+      "host": "cms.kenvisiontechniks.com",
+      "path": "/api/tumizi/webhook",
+      "method": "POST",
+      "origin": null,
+      "status": 401
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/api/enquiries",
+      "method": "POST",
+      "origin": "https://kenvisiontechniks.com",
+      "status": 400
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/api/collections/collect",
+      "method": "POST",
+      "origin": "https://kenvisiontechniks.com",
+      "status": 400
+    },
+    {
+      "host": "kenvisiontechniks.com",
+      "path": "/api/collections/collect",
+      "method": "POST",
+      "origin": "https://example.invalid",
+      "status": 403
+    },
+    {
+      "host": "cms.kenvisiontechniks.com",
+      "path": "/api/media/file/make-v4-logo.png",
+      "status": 200,
+      "kind": "homepage-image"
+    },
+    {
+      "host": "cms.kenvisiontechniks.com",
+      "path": "/api/media/file/make-v4-hero-poster.jpg",
+      "status": 200,
+      "kind": "homepage-image"
+    },
+    {
+      "host": "cms.kenvisiontechniks.com",
+      "path": "/api/media/file/dec57d8fe4e9-278635435_5038262996260708_2033315584768609358_n-800x500.webp",
+      "status": 200,
+      "kind": "homepage-image"
+    },
+    {
+      "host": "cms.kenvisiontechniks.com",
+      "path": "/api/media/file/f4fcf6e2101d-IMG_20201223_132625_4-800x500.webp",
+      "status": 200,
+      "kind": "homepage-image"
+    },
+    {
+      "host": "cms.kenvisiontechniks.com",
+      "path": "/api/media/file/7e63418140c7-IMG_20231024_114937_236-scaled-800x500.webp",
+      "status": 200,
+      "kind": "homepage-image"
+    },
+    {
+      "host": "cms.kenvisiontechniks.com",
+      "path": "/api/media/file/b26859b42af0-jimeng-2025-05-13-913-fibre-optic_-Hands-on-training-in-kenya-e1747927397863-800x500.webp",
+      "status": 200,
+      "kind": "homepage-image"
+    },
+    {
+      "host": "cms.kenvisiontechniks.com",
+      "path": "/api/media/file/6e1681813ab0-Gemini_Generated_Image_bymujlbymujlbymu-scaled-800x500.webp",
+      "status": 200,
+      "kind": "homepage-image"
+    },
+    {
+      "host": "cms.kenvisiontechniks.com",
+      "path": "/api/media/file/make-v4-logo-white.png",
+      "status": 200,
+      "kind": "homepage-image"
+    }
+  ],
+  "count": 74,
+  "financial_transactions_performed": false,
+  "emails_sent": false,
+  "dns": {
+    "apex": "77.216.226.65",
+    "www": "CNAME kenvisiontechniks.com",
+    "mx": "0 mail.kenvisiontechniks.com",
+    "mail": "169.255.59.76",
+    "ttl_for_changed_records": 300,
+    "other_zone_records_unchanged": true,
+    "confirmed_by": [
+      "ns1.host-ww.net",
+      "ns2.host-ww.net",
+      "1.1.1.1",
+      "8.8.8.8"
+    ]
+  },
+  "browser": {
+    "application": "User existing Google Chrome",
+    "homepage_is_new_nuxt_site": true,
+    "homepage_canonical": "https://kenvisiontechniks.com/",
+    "all_homepage_images_loaded_after_scrolling": true,
+    "horizontal_overflow": false,
+    "footer_products_to_home_scroll_y": 0,
+    "footer_home_to_products_scroll_y": 0
+  },
+  "backups": [
+    {
+      "dump": "20261229-071332.site.database.dump",
+      "restored_tables_verified": 125
+    },
+    {
+      "dump": "20261229-072739.site.database.dump",
+      "restored_tables_verified": 125
+    }
+  ],
+  "mail_transition": {
+    "forwarded_tls_verified": true,
+    "inbound_local_recipient_status": 250,
+    "message_data_sent": false,
+    "automatic_cleanup_utc": "2026-12-30T07:18:04Z"
+  }
+}
